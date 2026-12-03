@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="记录待办的状态与进展，用优先级、看板和甘特图安排下一步。">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Daily · 事项工作台</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#dashboard" aria-label="Daily 工作总览">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span>Daily <small>事项工作台</small></span>
+        </a>
+        <nav class="main-nav" aria-label="主导航">
+          <a href="#dashboard" id="nav-dashboard"><i class="icon icon-grid" aria-hidden="true"></i>工作总览</a>
+          <a href="#editor" id="nav-editor"><i class="icon icon-note" aria-hidden="true"></i>事项编辑</a>
+        </nav>
+        <div class="topbar-actions">
+          <span class="storage-label"><i class="icon icon-device" aria-hidden="true"></i>本地保存</span>
+          <details class="data-menu" id="data-menu">
+            <summary class="button button-secondary"><i class="icon icon-data" aria-hidden="true"></i>数据</summary>
+            <div class="menu-popover">
+              <button type="button" id="import-button">导入 Markdown / JSON</button>
+              <button type="button" id="export-button">导出 JSON 备份</button>
+              <button type="button" id="remove-demo" hidden>移除剩余演示事项</button>
+              <button type="button" id="load-demo" hidden>载入演示事项</button>
+            </div>
+          </details>
+          <button type="button" class="button button-primary" data-new><i class="icon icon-plus" aria-hidden="true"></i>新建事项</button>
+          <input id="import-file" type="file" accept=".md,.txt,.json,text/markdown,text/plain,application/json" hidden>
+        </div>
+      </div>
+    </header>
+
+    <main id="dashboard" class="workspace dashboard-view" tabindex="-1">
+      <header class="page-heading">
+        <div><h1>工作总览</h1><p>先处理最紧迫的事项，再安排其余工作。</p></div>
+        <div class="heading-aside">
+          <button type="button" id="demo-badge" class="demo-badge" hidden>演示数据 · 导入我的事项</button>
+          <time class="today-label" id="today-label"></time>
+        </div>
+      </header>
+
+      <div id="stats" class="stats" aria-label="事项统计"></div>
+
+      <section class="priority-panel" aria-labelledby="priority-title">
+        <header class="section-heading priority-heading">
+          <div class="section-title">
+            <span class="section-icon priority-icon" aria-hidden="true">↯</span>
+            <div><h2 id="priority-title">优先处理</h2><p>结合截止时间、重要程度与当前状态排序。</p></div>
+          </div>
+          <button type="button" class="button button-secondary" id="toggle-ranking" aria-expanded="false" aria-controls="priority-cards" hidden>查看完整排序</button>
+        </header>
+        <div class="priority-cards" id="priority-cards"></div>
+        <div id="follow-up" class="follow-up" hidden></div>
+      </section>
+
+      <section class="planning-panel" aria-labelledby="planning-title">
+        <header class="section-heading">
+          <div class="section-title">
+            <span class="section-icon planning-icon" aria-hidden="true"><i class="icon icon-grid"></i></span>
+            <div><h2 id="planning-title">事项规划</h2><p id="filter-count" aria-live="polite"></p></div>
+          </div>
+          <div class="segmented" role="group" aria-label="规划视图">
+            <button type="button" data-planning="board" aria-pressed="true"><i class="icon icon-grid" aria-hidden="true"></i>看板</button>
+            <button type="button" data-planning="gantt" aria-pressed="false"><i class="icon icon-gantt" aria-hidden="true"></i>甘特图</button>
+          </div>
+        </header>
+        <form id="filters" class="filters" aria-label="规划筛选">
+          <label class="search-field"><i class="icon icon-search" aria-hidden="true"></i><input type="search" name="query" aria-label="搜索事项" placeholder="搜索标题、摘要或进展"></label>
+          <label class="filter-field"><span>状态</span><select name="status" id="board-status" aria-label="按状态筛选"></select></label>
+          <label class="filter-field"><span>截止</span><select name="due" aria-label="按截止日期筛选"><option value="">全部</option><option value="soon">三天内到期</option><option value="week">七天内到期</option><option value="overdue">已逾期</option><option value="undated">无截止日期</option></select></label>
+          <label class="filter-field"><span>重要程度</span><select name="importance" aria-label="按重要程度筛选"><option value="">全部</option><option value="high">高</option><option value="normal">中</option><option value="low">低</option></select></label>
+          <button type="reset" class="text-button" id="clear-filters" hidden>清除筛选</button>
+        </form>
+        <div id="board" class="board" aria-label="状态看板"></div>
+        <div id="gantt" class="gantt" aria-label="甘特图" hidden></div>
+      </section>
+    </main>
+
+    <main id="editor" class="workspace editor-view" tabindex="-1" hidden>
+      <header class="page-heading"><div><h1>事项编辑</h1><p>记录当前状态与进展，回看每次更新。</p></div></header>
+      <div class="editor-layout">
+        <aside class="editor-sidebar" aria-labelledby="list-title">
+          <header class="sidebar-heading"><h2 id="list-title">事项列表</h2><span id="list-count" class="counter"></span></header>
+          <label class="search-field"><i class="icon icon-search" aria-hidden="true"></i><input type="search" id="editor-search" aria-label="搜索编辑列表" placeholder="搜索事项"></label>
+          <select id="editor-status" aria-label="编辑列表状态"></select>
+          <div id="item-list" class="item-list"></div>
+        </aside>
+        <article class="editor-paper" id="editor-paper">
+          <div id="editor-empty" class="editor-empty"><span class="section-icon" aria-hidden="true"><i class="icon icon-note"></i></span><h2>选择一个事项开始编辑</h2><button type="button" class="button button-primary" data-new>新建事项</button></div>
+          <form id="item-form" hidden>
+            <header class="editor-paper-heading">
+              <div><h2 id="editor-title">新建事项</h2><p id="editor-meta" class="muted"></p></div>
+              <span id="editor-state" class="save-state" role="status"></span>
+            </header>
+            <div class="editor-fields">
+              <label class="field title-field"><span>标题 <span class="required" aria-hidden="true">*</span></span><input name="title" type="text" maxlength="120" required placeholder="给事项起个清楚的名字"></label>
+              <div class="field-row">
+                <label class="field"><span>状态 <span class="required" aria-hidden="true">*</span></span><select name="status" id="item-status" required></select></label>
+                <label class="field"><span>重要程度</span><select name="importance"><option value="normal">中</option><option value="high">高</option><option value="low">低</option></select></label>
+                <label class="field"><span>开始日期</span><input name="start" type="date" max="9999-12-31"></label>
+                <label class="field"><span>截止日期</span><input name="due" type="date" max="9999-12-31"></label>
+              </div>
+              <div class="field-row conditional-fields" id="waiting-fields" hidden>
+                <label class="field"><span>跟进日期</span><input name="followUp" type="date" max="9999-12-31"></label>
+              </div>
+              <div class="field-row conditional-fields" id="recurring-fields" hidden>
+                <label class="field"><span>重复间隔（天）</span><input name="repeatDays" type="number" min="1" max="365" placeholder="例如 7"></label>
+              </div>
+              <label class="field"><span>摘要 <span class="required" aria-hidden="true">*</span></span><textarea name="summary" rows="2" maxlength="1000" required placeholder="记录要达成什么、为什么要做"></textarea></label>
+              <label class="field"><span>最新进展 <span class="required" aria-hidden="true">*</span></span><textarea name="progress" rows="5" maxlength="6000" required placeholder="记录发生了什么，以及下一步准备做什么"></textarea></label>
+              <p class="form-error" id="form-error" role="alert" hidden></p>
+            </div>
+            <footer class="editor-actions">
+              <button type="button" class="text-button danger" id="delete-item" hidden>删除事项</button>
+              <button type="button" class="text-button" id="discard-draft" hidden>取消修改</button>
+              <span class="action-spacer"></span>
+              <button type="submit" class="button button-primary" value="save">保存事项</button>
+              <button type="submit" class="button button-secondary" id="complete-cycle" value="cycle" hidden>完成本轮</button>
+            </footer>
+          </form>
+          <section id="history" class="history" aria-labelledby="history-title" hidden>
+            <h3 id="history-title">进展记录</h3>
+            <ol id="history-list"></ol>
+          </section>
+        </article>
+      </div>
+    </main>
+
+    <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+      <form method="dialog">
+        <h2 id="confirm-title"></h2>
+        <p id="confirm-message"></p>
+        <div class="dialog-actions">
+          <button class="button button-secondary" value="cancel" autofocus>取消</button>
+          <button class="button button-danger" value="confirm" id="confirm-action">确认</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <noscript>请启用 JavaScript 以使用 Daily 事项工作台。</noscript>
+  </body>
+</html>
