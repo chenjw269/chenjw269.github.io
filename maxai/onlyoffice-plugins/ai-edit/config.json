@@ -1,0 +1,29 @@
+{
+  "name": "MaxAI 选区编辑",
+  "guid": "asc.{8CD0C1F0-E722-4F2C-9D3E-CE2B9A83F485}",
+  "version": "0.1.0",
+  "minVersion": "8.2.0",
+  "variations": [
+    {
+      "description": "在文档选区上方显示「AI 编辑」，把选区加入 MaxAI 聊天输入框。",
+      "url": "index.html",
+      "icons": [],
+      "isViewer": true,
+      "EditorsSupport": [
+        "word",
+        "cell",
+        "slide"
+      ],
+      "type": "background",
+      "initDataType": "none",
+      "buttons": [],
+      "events": [
+        "onContextMenuShow",
+        "onContextMenuClick",
+        "onClick",
+        "onKeyDown"
+      ],
+      "initOnSelectionChanged": true
+    }
+  ]
+}

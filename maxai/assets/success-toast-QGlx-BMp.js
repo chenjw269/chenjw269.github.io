@@ -1,0 +1,1 @@
+import{m as e}from"./auth-request-CKmqH0Kc.js";function t(t){t&&e.add({description:t,type:`success`})}export{t};

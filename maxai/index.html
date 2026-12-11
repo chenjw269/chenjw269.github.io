@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <script>
+      const route = new URLSearchParams(location.search).get('maxai-route');
+      if (route) {
+        const target = new URL(route, location.origin);
+        if (target.origin === location.origin && target.pathname.startsWith('/maxai/')) {
+          history.replaceState(history.state, '', target.pathname + target.search + target.hash);
+        }
+      }
+    </script>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/maxai/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>MaxAI</title>
+    <!-- Keep startup feedback available before the application assets load. -->
+    <style>@supports not selector(:where(*)){.maxai-no-flex-gap *{--compat-own-active:0;--compat-parent-active:0;--compat-own-wrap:0;--compat-parent-wrap:0;--compat-following:0;--compat-inflow:1;--compat-own-column-gap:0px;--compat-own-row-gap:0px;--compat-parent-column-gap:0px;--compat-parent-row-gap:0px;--compat-sibling-left:var(--compat-parent-column-gap);--compat-wrap-left:var(--compat-parent-column-gap);--compat-sibling-right:0px;--compat-wrap-right:0px;--compat-sibling-top:0px;--compat-wrap-top:var(--compat-parent-row-gap);--compat-sibling-bottom:0px;--compat-wrap-bottom:0px;--compat-own-wrap-left:var(--compat-own-column-gap);--compat-own-wrap-right:0px;--compat-own-wrap-top:var(--compat-own-row-gap);--compat-own-wrap-bottom:0px;--compat-original-margin-left:0px;--compat-auto-margin-left:initial;--compat-original-margin-right:0px;--compat-auto-margin-right:initial;--compat-original-margin-top:0px;--compat-auto-margin-top:initial;--compat-original-margin-bottom:0px;--compat-auto-margin-bottom:initial}}@supports not (translate:1px){*,:before,:after{--compat-translate:translate(0, 0);--compat-rotate:rotate(0deg);--compat-scale:scale(1);--compat-transform:translate(0, 0)}}.maxai-startup:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){text-align:center;background:#f8f9fc;justify-content:center;align-items:center;padding:1.5rem;font:.875rem/1.6 system-ui,-apple-system,Segoe UI,sans-serif;display:flex;position:fixed;top:0;bottom:0;left:0;right:0}@supports not selector(:where(*)){.maxai-no-flex-gap .maxai-startup:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){--compat-inflow:0;--compat-own-active:1}.maxai-no-flex-gap .maxai-startup:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#)>*{--compat-parent-active:1;margin-left:var(--compat-auto-margin-left,calc(var(--compat-original-margin-left) + var(--compat-inflow) * var(--compat-parent-active) * ( (1 - var(--compat-parent-wrap)) * var(--compat-following) * var(--compat-sibling-left) + var(--compat-parent-wrap) * var(--compat-wrap-left) ) - var(--compat-own-active) * var(--compat-own-wrap) * var(--compat-own-wrap-left)));margin-right:var(--compat-auto-margin-right,calc(var(--compat-original-margin-right) + var(--compat-inflow) * var(--compat-parent-active) * ( (1 - var(--compat-parent-wrap)) * var(--compat-following) * var(--compat-sibling-right) + var(--compat-parent-wrap) * var(--compat-wrap-right) ) - var(--compat-own-active) * var(--compat-own-wrap) * var(--compat-own-wrap-right)));margin-top:var(--compat-auto-margin-top,calc(var(--compat-original-margin-top) + var(--compat-inflow) * var(--compat-parent-active) * ( (1 - var(--compat-parent-wrap)) * var(--compat-following) * var(--compat-sibling-top) + var(--compat-parent-wrap) * var(--compat-wrap-top) ) - var(--compat-own-active) * var(--compat-own-wrap) * var(--compat-own-wrap-top)));margin-bottom:var(--compat-auto-margin-bottom,calc(var(--compat-original-margin-bottom) + var(--compat-inflow) * var(--compat-parent-active) * ( (1 - var(--compat-parent-wrap)) * var(--compat-following) * var(--compat-sibling-bottom) + var(--compat-parent-wrap) * var(--compat-wrap-bottom) ) - var(--compat-own-active) * var(--compat-own-wrap) * var(--compat-own-wrap-bottom)))}.maxai-no-flex-gap .maxai-startup:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#)>:not([hidden]):not([type=hidden]):not(.hidden)~:not([hidden]):not([type=hidden]):not(.hidden){--compat-following:1}}.maxai-startup-content:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){width:min(17.5rem,100%)}.maxai-startup-brand:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){place-items:center;width:7rem;height:7rem;margin:0 auto 1.5rem;display:grid;position:relative}@supports not selector(:where(*)){.maxai-no-flex-gap .maxai-startup-brand:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){--compat-inflow:1;--compat-own-active:0;--compat-auto-margin-top:initial;--compat-original-margin-top:0px;--compat-auto-margin-right:auto;--compat-original-margin-right:0px;--compat-auto-margin-bottom:initial;--compat-original-margin-bottom:1.5rem;--compat-auto-margin-left:auto;--compat-original-margin-left:0px}.maxai-no-flex-gap .maxai-startup-brand:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#)>*{--compat-parent-active:0}}.maxai-startup-brand:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):before{content:"";background:radial-gradient(circle,#e9e5ff 0%,#eeebff80 45%,#0000 70%);border-radius:50%;position:absolute;top:-1.5rem;bottom:-1.5rem;left:-1.5rem;right:-1.5rem}.maxai-startup-brand:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#) img{object-fit:contain;width:5.5rem;height:5.5rem;position:relative}@supports not selector(:where(*)){.maxai-no-flex-gap .maxai-startup-brand:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#) img{--compat-inflow:1}}.maxai-startup:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#) h1{color:#24243d;letter-spacing:-.0625rem;margin:0 0 1.75rem;font-size:1.75rem;font-weight:650}@supports not selector(:where(*)){.maxai-no-flex-gap .maxai-startup:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#) h1{--compat-auto-margin-top:initial;--compat-original-margin-top:0px;--compat-auto-margin-right:initial;--compat-original-margin-right:0px;--compat-auto-margin-bottom:initial;--compat-original-margin-bottom:1.75rem;--compat-auto-margin-left:initial;--compat-original-margin-left:0px}}.maxai-startup-track:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){background:#e4e5f0;border-radius:.1875rem;width:10rem;height:.1875rem;margin:0 auto;overflow:hidden}@supports not selector(:where(*)){.maxai-no-flex-gap .maxai-startup-track:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#){--compat-auto-margin-top:initial;--compat-original-margin-top:0px;--compat-auto-margin-right:auto;--compat-original-margin-right:0px;--compat-auto-margin-bottom:initial;--compat-original-margin-bottom:0px;--compat-auto-margin-left:auto;--compat-original-margin-left:0px}}.maxai-startup-track:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):after{content:"";border-radius:inherit;background:linear-gradient(90deg,#818cf8,#8b5cf6);width:4rem;height:100%;animation:1.8s ease-in-out infinite maxai-startup-slide;display:block}@keyframes maxai-startup-slide{0%{transform:translate(-4rem)}to{transform:translate(10rem)}}@media (prefers-reduced-motion:reduce){.maxai-startup-track:not(#\#):not(#\#):not(#\#):not(#\#):not(#\#):after{margin:0 auto;animation:none}}</style>
+    <script type="module" crossorigin src="/maxai/assets/index-CeAPkxlI.js"></script>
+    <link rel="modulepreload" crossorigin href="/maxai/assets/rolldown-runtime-Dqfqb5bO.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/createLucideIcon-BHAxfem1.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/useAnchoredPopupScrollLock-BO4fOM7x.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/useRegisterFieldControl-B3d5oiDt.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/input-Sxy-grNb.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/DialogTitle-DvZ6d7Vn.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/dialog-DnksP_AA.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/circle-alert-A4VYHAud.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/trash-CCHzMygT.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/alert-dialog-BHfe8A6t.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/action-dialog-BE5TrP7s.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/preload-helper-C-dt2L8-.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/chunk-LFPYN7LY-CmcsHMjl.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/CompositeList-BHUivMgZ.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/checkbox-CDCycwLt.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/getPseudoElementBounds-CahoAJlK.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/chevron-down-DFJy92JX.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/chevron-up-BgotkXwP.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/isElementDisabled-KSuuBj8D.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/select-DG2KIsF_.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/useCompositeItem-DXHp3sEF.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/CompositeItem-Cd7QZNIL.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/CompositeRoot-COiwC6Y3.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/radio-group-CPTJYWkm.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/auth-request-CKmqH0Kc.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/drawer-vc5GddcA.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/safePolygon-B_j1KtRg.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/tooltip-BFi8dh5C.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/auth-session-DdoyewsM.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/moon-CQIxZpeb.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/zap-CJyTGT7O.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/arrow-left-BqOrFB4n.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/circle-check-EyyWVQ64.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/bell-ring-DrEbpuTX.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/book-open-B5UKWw1_.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/waypoints-BChLZP1h.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/sparkles-DrG-z9XR.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/building-complex-bkGAxBub.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/calendar-days-5y5aflXZ.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/messages-square-RX2F0u1c.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/user-round-CGz87ys8.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/chevron-right-JXtMflqb.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/chevrons-up-down-djd5ndVa.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/circle-play-DOUiOUT0.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/circle-question-mark-ZWmSOJWQ.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/clipboard-check-BjynUFZ3.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/ellipsis-DHDFBZ1j.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/square-pen-C-c5R9Jh.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/copy-CPsQ7yvU.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/cpu-TD-fc0PP.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/download-Cs2girRH.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/eye-DLYeehbu.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/tag-DX354x9R.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/file-text-D8f0X6YP.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/inbox-tcynuymP.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/info-BELZTuX-.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/key-round-CigeGhkj.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/list-checks-BREFG2ub.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/loader-circle-DZWPQE8S.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/map-pin-CvfTDwsB.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/store-B1DvnZjS.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/bottom-sheet-DfFThU0M.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/panel-left-open-CsvIs2Dn.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/pin-DjdbVke1.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/plus-B2W0GOjT.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/refresh-cw-BAPSi5hf.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/rotate-ccw-CVjWjXpl.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/rotate-cw-DwQWQo4a.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/search-CQWwu4oO.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/settings-2-DRATvldG.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/shield-check-CqGff7fY.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/sliders-horizontal-PGpq0qwo.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/triangle-alert-Cfv8Shk7.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/upload-CAl7JEGQ.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/wand-sparkles-CTo-mHAw.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/scene-icon-CP7zooAj.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/minimize-2-BgNG6URr.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/lib-Dcj27qyA.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/list-skeleton-D25EK_rj.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/clipboard-wCKeP0Sl.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/picker-list-93HjrFpZ.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/success-toast-QGlx-BMp.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/useTriggerFocusGuards-BTXdV8jV.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/skeleton-C0pLTrdg.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/use-overlay-history-DGXP7f9h.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/dist-xmNcPXTn.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/textarea-B_dt-c_X.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/id-BRv32BQy.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/polled-count-store-Cf2YCJBE.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/file-type-icon-CFgdEJXK.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/popover-Nvk4uGRm.js">
+    <link rel="modulepreload" crossorigin href="/maxai/assets/date-picker-CYQBRuKn.js">
+    <link rel="stylesheet" crossorigin href="/maxai/assets/dialog-Bfvdpr-l.css">
+    <link rel="stylesheet" crossorigin href="/maxai/assets/index-C6csklOp.css"><script>(function(){var d=document,p=d.createElement('div');p.style.cssText='position:absolute;visibility:hidden;display:flex;flex-direction:column;row-gap:1px';p.appendChild(d.createElement('div'));p.appendChild(d.createElement('div'));d.documentElement.appendChild(p);var n=p.scrollHeight!==1;d.documentElement.removeChild(p);if(n)d.write("\u003clink rel=\"stylesheet\" href=\"/maxai/assets/legacy-flex-gap-8qO0-hAt.css\">")})()</script>
+  </head>
+  <body>
+    <div id="root">
+      <div class="maxai-startup" role="status" aria-label="正在加载 MaxAI">
+        <div class="maxai-startup-content">
+          <div class="maxai-startup-brand" aria-hidden="true">
+            <img src="/maxai/assets/maxai-logo-BW5r35-n.png" alt="" width="88" height="88" />
+          </div>
+          <h1>MaxAI</h1>
+          <div class="maxai-startup-track" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+    <script>window.__MAXAI_CONFIG_LOAD_STATE__ = 'pending'</script>
+    <script src="/maxai/config.js" onload="window.__MAXAI_CONFIG_LOAD_STATE__ = 'loaded'" onerror="window.__MAXAI_CONFIG_LOAD_STATE__ = 'failed'"></script>
+  </body>
+</html>
