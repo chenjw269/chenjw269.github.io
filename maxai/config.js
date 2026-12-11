@@ -1,6 +1,6 @@
 window.__MAXAI_CONFIG__ = {
   "appBase": "/maxai/",
-  "apiBase": "https://packet-stephen-utils-alberta.trycloudflare.com/maxai-backend",
+  "apiBase": "https://murray-dude-permitted-enquiry.trycloudflare.com/maxai-backend",
   "wsBase": "",
   "authMode": "local",
   "rsaPublicKey": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsTnCGYgkMfkm0Up+2SxTUFPzAvzCy4JxePPtMzKjnOmDLzjT9eGTmgbopyPcaiHtl01TyVsCxjluaLthfPy+aRgSFc5WL8QLq/BIqlXoHYYFo7X9E//69aBcXPeHTPAdzwxFo+ep42Lgooab2yafL8TBXsFMvmIUNZ6ID9mKWnH95qkdPiWGnqd5q42fK1GqbLHRMG+Tpqof7pzkbU4sqp/6KeiqPJP/Sm7tyIWd3PqlxLDU2odXhzDPGEFjftAP5AG17QCznIGsifjl7AOtlAgB1KIi1YG3qEojte0Z0NRxmNrA5bMKClAXHe+wfj8V3vDLtlA3yc6xMDrfpAN8gwIDAQAB"
