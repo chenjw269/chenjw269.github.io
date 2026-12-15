@@ -7,6 +7,6 @@ window.__MAXAI_CONFIG__ = {
 }
 const mode = new URLSearchParams(location.search).get('backend');
 if (mode === 'local' || mode === 'public') sessionStorage.setItem('maxai-pages-backend', mode);
-if ((mode || sessionStorage.getItem('maxai-pages-backend')) === 'local') {
+if (sessionStorage.getItem('maxai-pages-backend') !== 'public') {
   window.__MAXAI_CONFIG__.apiBase = 'http://127.0.0.1:25186/maxai-backend';
 }
