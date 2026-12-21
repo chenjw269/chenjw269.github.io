@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-85McCyETISFmyMGrWB8LflJGgGdDSKk0f0D6Ahn6Kw0=' 'sha256-L0gTZ8uFviGvSn70T11IGCYnjzhj0IuWZvAf440ZDOw=' 'sha256-mBsNPb5J0LIivswItMJ1ljmjRmsCsMuYrLUYyU2VeDY='; style-src 'unsafe-inline'; frame-src 'self'; connect-src https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/cmtoken-trace-route/route.json https://api.github.com/repos/chenjw269/chenjw269.github.io/contents/route.json https://*.lhr.life/view https://*.lhr.rocks/view; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LHUGOZ+Bp6yAQRtF2Yo3KHcHCMysZ79KSEOQPBc3yMo=' 'sha256-L0gTZ8uFviGvSn70T11IGCYnjzhj0IuWZvAf440ZDOw=' 'sha256-mBsNPb5J0LIivswItMJ1ljmjRmsCsMuYrLUYyU2VeDY='; style-src 'unsafe-inline'; frame-src 'self'; connect-src https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/cmtoken-trace-route/route.json https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/refs/heads/cmtoken-trace-route/route.json https://api.github.com/repos/chenjw269/chenjw269.github.io/contents/route.json https://*.lhr.life/view https://*.lhr.rocks/view; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>CMToken轨迹分析</title>
 <link rel="canonical" href="https://chenjw269.github.io/cmtoken-trace/">
 <style id="detail-css">
@@ -1024,10 +1024,11 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
   const answerHeader = b64(enc.encode('{"alg":"dir","enc":"A256GCM","zip":"DEF"}'));
   // 仅从本仓库读取地址。验证签名后才接受新的临时地址和本次进程的公钥。
   const raw='https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/cmtoken-trace-route/route.json';
+  const rawRef='https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/refs/heads/cmtoken-trace-route/route.json';
   const api='https://api.github.com/repos/chenjw269/chenjw269.github.io/contents/route.json?ref=cmtoken-trace-route';
   const trust=crypto.subtle.importKey('spki',bytes(config.verify),{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
   const cachedRoute='cmtoken-trace/signed-route-v1';
-  let current=null, refreshAt=0, pendingRoute=null;
+  let current=null, pendingRoute=null;
   async function validated(info){
     if(!info || typeof info.url!=='string' || !/^https:\/\/[a-z0-9-]+(?:\.app)?\.lhr\.(?:life|rocks)$/.test(info.url)
        || typeof info.spki!=='string' || !/^[A-Za-z0-9+/]{450,625}={0,2}$/.test(info.spki)
@@ -1037,9 +1038,23 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
       throw new Error('unsigned route');
     return {url:info.url,spki:info.spki,signature:info.signature};
   }
+  function routeConfirmed(route){
+    if(current?.signature!==route.signature) return;
+    try{localStorage.setItem(cachedRoute,JSON.stringify({route,until:Date.now()+600000}))}catch{}
+  }
   async function lookup(force){
+    if(!force){
+      try{
+        const saved=JSON.parse(localStorage.getItem(cachedRoute));
+        if(saved?.until>Date.now()){
+          current=await validated(saved.route);
+          return current;
+        }
+      }catch{}
+    }
     const version=force? Date.now(): Math.floor(Date.now()/30000);
-    for(const path of [raw+'?v='+version,api+'&v='+version]){
+    const primary=raw+'?v='+version, secondary=api+'&v='+version, alternate=rawRef+'?v='+version;
+    for(const path of (force?[secondary,alternate,primary]:[primary,alternate,secondary])){
       try{
         const response=await fetch(path,{method:'GET',cache:'no-store',redirect:'error',credentials:'omit',
           referrerPolicy:'no-referrer',signal:AbortSignal.timeout(7000),
@@ -1050,20 +1065,14 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
         const route=await validated(JSON.parse(text));
         if(force && route.signature===current?.signature)continue;
         current=route;
-        refreshAt=Date.now()+180000;
-        try{localStorage.setItem(cachedRoute,JSON.stringify(route))}catch{}
         return current;
       }catch{}
     }
-    if(!current){
-      try{current=await validated(JSON.parse(localStorage.getItem(cachedRoute)))}catch{}
-    }
     if(!current)throw new Error('route unavailable');
-    refreshAt=Date.now()+30000;
     return current;
   }
   async function routeForRequest(force=false){
-    if(!force && current && Date.now()<refreshAt) return current;
+    if(!force && current) return current;
     if(!pendingRoute)pendingRoute=lookup(force).finally(()=>{pendingRoute=null});
     return pendingRoute;
   }
@@ -1127,6 +1136,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
       {name:'AES-GCM',iv:bytes(parts[2]),additionalData:enc.encode(answerHeader)},await aes(reply,'decrypt'),buf);
     const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
     const result=JSON.parse(dec.decode(await new Response(stream).arrayBuffer()));
+    if(config.verify)routeConfirmed(route);
     if(result.clock) throw new Error('clock');
     if(session && token===session && action!=='logout'){
       if(result.status===401) remember('');
