@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0lJdZUXPorkdArjMLbEoUYmLKbEp57SyTkpEMPjAb9I=' 'sha256-L0gTZ8uFviGvSn70T11IGCYnjzhj0IuWZvAf440ZDOw=' 'sha256-mBsNPb5J0LIivswItMJ1ljmjRmsCsMuYrLUYyU2VeDY='; style-src 'unsafe-inline'; frame-src 'self'; connect-src https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/cmtoken-trace-route/route.json https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/refs/heads/cmtoken-trace-route/route.json https://api.github.com/repos/chenjw269/chenjw269.github.io/contents/route.json https://*.lhr.life/view https://*.lhr.rocks/view; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-i6AMv2BO3L1aM0SI6qJsULDkBhpFYJgO6g3nkW6qMgA=' 'sha256-L0gTZ8uFviGvSn70T11IGCYnjzhj0IuWZvAf440ZDOw=' 'sha256-mBsNPb5J0LIivswItMJ1ljmjRmsCsMuYrLUYyU2VeDY='; style-src 'unsafe-inline'; frame-src 'self'; connect-src https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/cmtoken-trace-route/route.json https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/refs/heads/cmtoken-trace-route/route.json https://api.github.com/repos/chenjw269/chenjw269.github.io/contents/route.json https://*.lhr.life/view https://*.lhr.rocks/view https://chenjw269.github.io/cmtoken-trace/data/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>CMToken轨迹分析</title>
 <link rel="canonical" href="https://chenjw269.github.io/cmtoken-trace/">
 <style id="detail-css">
@@ -1281,6 +1281,125 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
   });
 })();
 
+// 只有加密文件走 Pages。索引密钥来自登录后的网关，详情密钥只从已验证的索引读取。
+(() => {
+  'use strict';
+  const supported = (() => {
+    try {
+      if (!window.isSecureContext || !window.crypto?.subtle || typeof AbortController !== 'function' ||
+          typeof Blob.prototype.stream !== 'function') return false;
+      new DecompressionStream('gzip');
+      return true;
+    } catch { return false; }
+  })();
+  const invalid = () => new Error('snapshot unavailable');
+  const cancelled = () => new DOMException('请求已取消', 'AbortError');
+  function validAsset(asset) {
+    return typeof asset?.file === 'string' && /^[0-9a-f]{64}\.bin$/.test(asset.file) &&
+      typeof asset.key === 'string' && /^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$/.test(asset.key);
+  }
+
+  // 限制单个文件的内存占用，下载进度只统计密文字节。
+  async function read(stream, limit, signal, progress) {
+    const reader = stream.getReader();
+    const chunks = [];
+    let length = 0;
+    try {
+      while (true) {
+        const {value, done} = await reader.read();
+        if (signal.aborted) throw cancelled();
+        if (done) break;
+        if (!value.byteLength) continue;
+        length += value.byteLength;
+        if (length > limit) throw invalid();
+        chunks.push(value);
+        progress?.(length);
+      }
+    } catch (error) {
+      reader.cancel().catch(() => {});
+      throw error;
+    } finally {
+      reader.releaseLock();
+    }
+    const data = new Uint8Array(length);
+    let at = 0;
+    for (const chunk of chunks) {
+      data.set(chunk, at);
+      at += chunk.length;
+    }
+    return data;
+  }
+
+  async function load(asset, {signal, onProgress} = {}) {
+    if (signal?.aborted) throw cancelled();
+    if (!supported || !validAsset(asset)) throw invalid();
+    const {file, key} = asset;
+    const controller = new AbortController();
+    const stop = () => controller.abort();
+    signal?.addEventListener('abort', stop);
+    const deadline = setTimeout(stop, 30000);
+    let idle;
+    function progress() {
+      clearTimeout(idle);
+      idle = setTimeout(stop, 8000);
+    }
+    try {
+      progress();
+      const response = await fetch('/cmtoken-trace/data/' + file, {
+        method: 'GET', mode: 'same-origin', credentials: 'omit', redirect: 'error',
+        referrerPolicy: 'no-referrer', signal: controller.signal
+      });
+      const limit = 16 * 1024 * 1024;
+      const total = Number(response.headers.get('Content-Length'));
+      if (response.status !== 200 || response.redirected || !response.body || total > limit) throw invalid();
+      progress();
+      const data = await read(response.body, limit, controller.signal, n => {
+        progress();
+        onProgress?.(n, total);
+      });
+      clearTimeout(idle);
+      if (data.length <= 32 || String.fromCharCode(...data.subarray(0, 4)) !== 'CMT1') throw invalid();
+      const subtle = window.crypto.subtle;
+      const digest = new Uint8Array(await subtle.digest('SHA-256', data));
+      if (Array.from(digest, b => b.toString(16).padStart(2, '0')).join('') + '.bin' !== file) throw invalid();
+      const raw = atob(key.replace(/-/g, '+').replace(/_/g, '/') + '=');
+      const secret = await subtle.importKey('raw', Uint8Array.from(raw, c => c.charCodeAt(0)),
+        'AES-GCM', false, ['decrypt']);
+      const compressed = await subtle.decrypt({
+        name: 'AES-GCM', iv: data.subarray(4, 16), additionalData: data.subarray(0, 4)
+      }, secret, data.subarray(16));
+      const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'),
+        {signal: controller.signal});
+      const plain = await read(stream, 64 * 1024 * 1024, controller.signal);
+      if (!plain.length || controller.signal.aborted) throw invalid();
+      return new TextDecoder('utf-8', {fatal: true}).decode(plain);
+    } catch {
+      if (signal?.aborted) throw cancelled();
+      if (controller.signal.aborted) throw new Error('timeout');
+      throw invalid();
+    } finally {
+      clearTimeout(idle);
+      clearTimeout(deadline);
+      signal?.removeEventListener('abort', stop);
+    }
+  }
+
+  async function list(asset, revision, options) {
+    const text = await load(asset, options);
+    let data;
+    try { data = JSON.parse(text); } catch { throw invalid(); }
+    if (!revision || data?.revision !== revision || !data.previews || typeof data.previews !== 'object' ||
+        Array.isArray(data.previews)) throw invalid();
+    for (const source of ['test', 'production']) {
+      const rows = data.sources?.[source];
+      if (!Array.isArray(rows) || !rows.every(row => validAsset(row?.asset) &&
+          row.detailVersion === row.asset.file && Array.isArray(row.turns))) throw invalid();
+    }
+    return data;
+  }
+  window.snapshotClient = {supported, list, detail: load};
+})();
+
 // Match the local viewer's render_index layout using the shared snapshot only.
 (() => {
   'use strict';
@@ -1616,11 +1735,21 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
           (loaded / 1024).toFixed(1) + ' KB';
         status.textContent = label + ' 已接收 ' + amount;
       }
+      const options = {signal:request.controller.signal,onProgress};
       const fetchDetail = rev => window.viewerCall('detail',
-        {source:env, id, revision:rev, fragment:true}, undefined, {signal:request.controller.signal,onProgress});
+        {source:env, id, revision:rev, fragment:true}, undefined, options);
       let result;
       try {
-        result = await fetchDetail(revision);
+        if (record.asset && window.snapshotClient?.supported) {
+          try {
+            const body = await window.snapshotClient.detail(record.asset, options);
+            result = {status:200, fragment:body};
+          } catch {
+            if (current !== request || options.signal.aborted) return;
+            status.textContent = '快照暂不可用，正在从网关读取详情…';
+          }
+        }
+        if (!result) result = await fetchDetail(request.revision);
         if (current === request && result.status === 409 && revision !== request.revision) {
           result = await fetchDetail(request.revision);
         }
@@ -1748,12 +1877,17 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
 
 // GitHub 上的会话列表和路由由 portal.js 共用。下面只负责远程登录、退出和刷新。
   const auth=window.viewerAuth;
+  const assets=window.snapshotClient;
   let generation=0, pending=false, queuedUpdate=false;
+  let indexFile='', indexRead=null;
   let listProblem='';
   function loginView(){
     generation++;
     pending=false;
     queuedUpdate=false;
+    indexRead?.abort();
+    indexRead=null;
+    indexFile='';
     window.clearDetails();
     reset();
     window.resetLogin();
@@ -1776,7 +1910,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     }
   }
   window.viewerLoginError=networkError;
-  async function sync(action='status'){
+  async function sync(action='status',initial=null){
     if(pending || !auth.active) return false;
     const turn=generation;
     let completeList=false;
@@ -1784,16 +1918,38 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     try{
       // 首批只读最近会话。即使快照没变，补齐列表时也要请求完整数据。
       const fields={revision:payload?.totals?'':state?.revision||'',listOnly:true};
+      if(assets?.supported)Object.assign(fields,{assets:true,indexFile});
       if(!payload){
         const {env,id}=route();
         fields.recent=true;
         fields.includeDetail={source:env,id};
       }
-      let result=await window.viewerCall(action,fields);
+      let result=initial || await window.viewerCall(action,fields);
       if(turn!==generation) return false;
       // 生成列表时碰上快照切换，只重读状态，不重复提交更新。
       if(result.status===409)result=await window.viewerCall('status',fields);
       if(turn!==generation) return false;
+      let file='';
+      if(result.status===200 && result.index && assets?.supported){
+        const read=new AbortController();
+        indexRead=read;
+        try{
+          const data=await assets.list(result.index,result.state.revision,{signal:read.signal});
+          file=result.index.file;
+          result={status:200,state:result.state,data};
+        }catch{
+          if(turn!==generation || read.signal.aborted)return false;
+          // 静态文件不可用时仅重读列表，不重复登录或触发同步。
+          if(payload && !payload.totals && state.revision===result.state.revision){
+            result={status:200,state:result.state};
+          }else{
+            result=await window.viewerCall('status',{...fields,assets:false,revision:''});
+          }
+        }finally{
+          if(indexRead===read)indexRead=null;
+        }
+        if(turn!==generation)return false;
+      }
       if(result.status===401){loginView();return false}
       if(result.status===429){message.textContent='刚刚已请求同步，请稍后再试。';return true}
       if(result.status===409) return false;
@@ -1807,6 +1963,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
       document.body.classList.remove('signin');
       if(result.data){
         const refresh=!!payload;
+        indexFile=file;
         payload=result.data;
         if(result.detail)window.primeDetail(result.detail,payload,state.revision);
         display(refresh);
@@ -1837,13 +1994,13 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
   window.submitViewerLogin=async (user,password)=>{
     const turn=generation;
     try{
-      const result=await window.viewerCall('login',{user,password});
+      const result=await window.viewerCall('login',{user,password,assets:!!assets?.supported});
       if(turn!==generation)return {status:503};
       if(result.status!==200)return result;
       auth.remember(result.session);
       listProblem='';
       $('submit').textContent='正在加载会话…';
-      if(await sync())return result;
+      if(await sync('status',result.index ? result : null))return {status:200};
       return {status:503,message:listProblem};
     }catch(error){
       if(error?.message==='clock')return {status:400};
@@ -1870,6 +2027,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     display();
   });
   window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+  window.addEventListener('pagehide',loginView);
   function check(){
     if(!payload)return;
     if(!auth.active){auth.remember('');loginView();return}
