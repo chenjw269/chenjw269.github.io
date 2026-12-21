@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aVbsYehNv/sNtyzyrFt7hfHv3hlnTap8rxYVd0iShkk='; style-src 'unsafe-inline'; frame-src https://127.0.0.1:8765; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0M3KaYsoY4E+C6E1kBHC94cmOeDSOp6wxvEfVpX+m+M='; style-src 'unsafe-inline'; frame-src https://127.0.0.1:8765; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>CMToken轨迹分析</title>
 <link rel="canonical" href="https://chenjw269.github.io/cmtoken-trace/">
 <style>
@@ -112,11 +112,13 @@ table.list th.asc .sort-mark::before, table.list th.desc .sort-mark::after { col
 table.list tbody tr { cursor: pointer; }
 table.list tr:hover td { background: #fafbfc; }
 .meta { color: #3a3f4b; font-size: 15px; font-weight: 600; }
-table.list .when { min-width: 155px; max-width: 350px; }
-table.list .session-info { display: flex; gap: 4px 8px; align-items: center; flex-wrap: wrap; overflow-wrap: anywhere; }
-table.list .when a { color: #141414; font-weight: 700; }
-table.list .when .tag { margin: 0; white-space: nowrap; }
-table.list .model-name { font-weight: 700; }
+table.list .when { width: 37%; min-width: 285px; max-width: 430px; }
+table.list .session-info { display: flex; gap: 8px; align-items: center; contain: inline-size; }
+table.list .when a {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  color: #141414; font-weight: 600;
+}
+table.list .when .tag { flex: none; margin: 0; white-space: nowrap; }
 table.list .start-time, table.list td:nth-child(n+4) { white-space: nowrap; font-variant-numeric: tabular-nums; }
 table.list td:nth-child(3) { min-width: 180px; overflow-wrap: anywhere; }
 .tree { font-family: inherit; font-size: 15px; font-weight: 600; padding: 4px 12px 12px; }
@@ -511,6 +513,12 @@ tr.kind-cron td:first-child { box-shadow: inset 3px 0 0 #d97706; }
 .duration { text-align: right; }
 .ratio { text-align: center; border-radius: 5px; padding: 3px 0; font-weight: 700; }
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+@media (max-width: 960px) {
+  table.list td, table.list th button { padding: 11px 9px; }
+  table.list .when { min-width: 260px; }
+  table.list .start-time { min-width: 108px; white-space: normal; }
+  table.list td:nth-child(3) { min-width: 140px; }
+}
 @media (max-width: 860px) {
   header.top { flex-wrap: wrap; gap: 8px; padding: 12px 14px; }
   header.top h1 { font-size: 18px; }
@@ -528,9 +536,6 @@ tr.kind-cron td:first-child { box-shadow: inset 3px 0 0 #d97706; }
   .trace-head { padding: 10px; }
   .float-acts .btn { padding: 6px 10px; font-size: 13px; }
   .filters { gap: 8px; }
-  table.list td, table.list th button { padding: 11px 9px; }
-  table.list .start-time { min-width: 108px; white-space: normal; }
-  table.list td:nth-child(3) { min-width: 140px; }
 }
 @media (max-width: 600px) {
   .lvl-model > .row .sub.inline, .lvl-reply > .row .sub.inline { flex-basis: 100%; order: 1; }
@@ -619,12 +624,8 @@ tr.kind-cron td:first-child { box-shadow: inset 3px 0 0 #d97706; }
   font-variant-numeric: tabular-nums;
 }
 #log-sync:not([hidden]) + .wrap { padding-top: 14px; }
-.sync-sources { display: flex; flex: 1; flex-wrap: wrap; gap: 4px 20px; }
-.sync-sources span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-.sync-sources span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #a5b3c8; }
-.sync-sources .current { font-weight: 600; color: #233e61; }
-.sync-sources .synced::before { background: #16845c; }
-.sync-sources .failed::before { background: #c54530; }
+.sync-last { display: flex; flex: 1; flex-wrap: wrap; gap: 2px 8px; }
+#sync-time { white-space: nowrap; font-weight: 600; color: #233e61; }
 #log-sync .failed { color: var(--bad); }
 #sync-message { flex-basis: 100%; overflow-wrap: anywhere; }
 #sync-message:empty { display: none; }
@@ -699,10 +700,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
   </header>
   
 <div id="log-sync">
-  <div class="sync-sources">
-    <span id="sync-test">测试 · 获取同步时间…</span>
-    <span id="sync-production">正式 · 获取同步时间…</span>
-  </div>
+  <div class="sync-last">上一次同步日志时间 <span id="sync-time">获取中…</span></div>
   <button type="button" id="log-update" disabled title="同时更新测试和正式环境的日志">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -778,8 +776,8 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
 (() => {
   'use strict';
   const views = new Map();
-  const sessionIds = new Intl.Collator('zh', {numeric: true});
-  const columns = [['id', '会话'], ['start', '开始时间'], ['text', '模型'], ['dur', '耗时'],
+  const titles = new Intl.Collator('zh', {numeric: true});
+  const columns = [['preview', '会话'], ['start', '开始时间'], ['text', '模型'], ['dur', '耗时'],
     ['turns', 'Turn'], ['tools', '工具'], ['errn', '失败']];
   const headings = columns.map(([key, label]) => `
     <th data-key="${key}" scope="col"><button type="button" title="按${label}排序，点击切换升序或降序">${label}<span class="sort-mark" aria-hidden="true"></span></button></th>`).join('');
@@ -794,8 +792,9 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     parent.append(node);
   }
 
-  function sessionRow(source, session, index) {
+  function sessionRow(source, session, index, previews) {
     const {at, id, turns, ms} = session;
+    const preview = previews[id] || '未记录用户输入';
     const kind = session.kind === 'cron' ? 'cron' : 'chat';
     const models = [...new Set(turns.map(t => t.model))].join(' · ') || '未记录';
     let tools = 0, failures = 0, recorded = 0, firstError = 0, firstGap = 0;
@@ -816,7 +815,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     const href = '#' + source + '/' + encodeURIComponent(id);
     tr.className = 'kind-' + kind;
     Object.assign(tr.dataset, {
-      kind, err: firstError ? '1' : '0', href, n: index + 1, id, start: at, text: models,
+      kind, err: firstError ? '1' : '0', href, n: index + 1, start: at, text: models,
       dur: ms ?? -1, turns: turns.length, tools, errn: failures
     });
     const sessionCell = tr.insertCell();
@@ -826,7 +825,8 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     sessionCell.append(info);
     const link = document.createElement('a');
     link.href = href;
-    link.textContent = id;
+    link.textContent = preview;
+    link.title = preview;
     info.append(link);
     span(info, 'tag ' + kind, kind === 'cron' ? '定时任务' : '对话');
     if (firstError) span(info, 'tag bad', '执行异常', '第 ' + firstError + ' 轮 · 执行异常');
@@ -838,10 +838,10 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     const errors = tr.insertCell();
     if (failures) span(errors, 'bad', failures);
     else errors.textContent = '0';
-    return {tr, recorded, search: [at, id, models].join(' ').toLowerCase()};
+    return {tr, recorded, preview, search: [preview, at, id, models].join(' ').toLowerCase()};
   }
 
-  window.renderList = function renderList(root, sessions, source) {
+  window.renderList = function renderList(root, sessions, source, previews = {}) {
     if (source !== 'test' && source !== 'production') throw new TypeError('Unknown version');
     if (!sessions.length) {
       root.innerHTML = '<section class="card empty-list"><h2>暂无可展示的会话</h2><p>暂无日志记录。</p></section>';
@@ -859,7 +859,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     }
     root.innerHTML = `
 <p class="note"></p>
-<input class="q" id="q" type="search" aria-label="搜索会话" placeholder="搜索会话编号、开始时间或模型" autocomplete="off">
+<input class="q" id="q" type="search" aria-label="搜索会话" placeholder="搜索会话首句、开始时间或模型" autocomplete="off">
 <div class="filters">
   <span class="fname">类型</span>
   <div class="picks" data-filter="kind">
@@ -888,7 +888,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     const search = root.querySelector('#q');
     const shown = root.querySelector('#shown');
     const groups = root.querySelectorAll('.filters [data-filter]');
-    const rows = sessions.map((session, i) => sessionRow(source, session, i));
+    const rows = sessions.map((session, i) => sessionRow(source, session, i, previews));
     const days = sessions.map(session => session.at.slice(0, 10)).sort();
     const period = days[0] === days.at(-1) ? days[0] : days[0] + ' 至 ' + days.at(-1);
     const recorded = rows.reduce((n, row) => n + row.recorded, 0);
@@ -918,7 +918,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
       const {key, dir} = state;
       rows.sort((a, b) => {
         const left = a.tr.dataset, right = b.tr.dataset;
-        const diff = key === 'id' ? sessionIds.compare(left.id, right.id)
+        const diff = key === 'preview' ? titles.compare(a.preview, b.preview)
           : key === 'text' || key === 'start' ? left[key].localeCompare(right[key], 'zh')
           : Number(left[key]) - Number(right[key]);
         return (diff || left.n - right.n) * dir;
@@ -1021,13 +1021,8 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
       id:/^[PT]\d{5,}$/.test(raw||'')?raw:''};
   }
   function syncInfo(env){
-    for(const name of ['test','production']){
-      const cell=$('sync-'+name), time=state.updated[name];
-      cell.classList.toggle('current',name===env);
-      cell.classList.toggle('synced',!!time && state.ok[name]);
-      cell.classList.toggle('failed',!state.ok[name]);
-      cell.textContent=(name==='test'?'测试':'正式')+(time?'同步 '+time.slice(5):' · 暂无同步记录');
-    }
+    const time=state.updated[env];
+    $('sync-time').textContent=time?time.slice(5):'暂无记录';
     update.disabled=state.running;
     update.setAttribute('aria-busy',String(state.running));
     update.querySelector('span').textContent=state.running?'更新中':'更新日志';
@@ -1065,7 +1060,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
       window.scrollTo(0,same?lastY:0);
     }else{
       detail.replaceChildren();
-      window.renderList(list,sessions,env);
+      window.renderList(list,sessions,env,payload.previews);
       if(same) window.scrollTo(0,lastY);
     }
   }
