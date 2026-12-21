@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-i6AMv2BO3L1aM0SI6qJsULDkBhpFYJgO6g3nkW6qMgA=' 'sha256-L0gTZ8uFviGvSn70T11IGCYnjzhj0IuWZvAf440ZDOw=' 'sha256-mBsNPb5J0LIivswItMJ1ljmjRmsCsMuYrLUYyU2VeDY='; style-src 'unsafe-inline'; frame-src 'self'; connect-src https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/cmtoken-trace-route/route.json https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/refs/heads/cmtoken-trace-route/route.json https://api.github.com/repos/chenjw269/chenjw269.github.io/contents/route.json https://*.lhr.life/view https://*.lhr.rocks/view https://chenjw269.github.io/cmtoken-trace/data/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-M6zzCQzMokqXnZT6S4+8X9bzPFrB77pj8wclbO6XR+c=' 'sha256-L0gTZ8uFviGvSn70T11IGCYnjzhj0IuWZvAf440ZDOw=' 'sha256-mBsNPb5J0LIivswItMJ1ljmjRmsCsMuYrLUYyU2VeDY='; style-src 'unsafe-inline'; frame-src 'self'; connect-src https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/cmtoken-trace-route/route.json https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/refs/heads/cmtoken-trace-route/route.json https://api.github.com/repos/chenjw269/chenjw269.github.io/contents/route.json https://*.lhr.life/view https://*.lhr.rocks/view https://chenjw269.github.io/cmtoken-trace/data/ https://chenjw269.github.io/cmtoken-trace/latest.bin; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>CMToken轨迹分析</title>
 <link rel="canonical" href="https://chenjw269.github.io/cmtoken-trace/">
 <style id="detail-css">
@@ -1034,7 +1034,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
   }
   const replyFormat=supportedFormat();
   const cancelled=()=>new DOMException('请求已取消','AbortError');
-  // 详情允许慢速下载。响应头或非空数据块到达后重置等待时间，总限时不重置。
+  // 响应头或非空数据块到达后重置等待时间，慢速下载仍保留各自的总限时。
   async function fetchText(url, options, timeout, routeLookup=false, idleTimeout=0, onProgress) {
     const {signal}=options;
     if(signal?.aborted)throw cancelled();
@@ -1110,21 +1110,26 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     if(current?.signature!==route.signature) return;
     try{localStorage.setItem(cachedRoute,JSON.stringify({route,until:Date.now()+600000}))}catch{}
   }
-  async function lookup(force){
-    if(!force){
-      try{
-        const saved=JSON.parse(localStorage.getItem(cachedRoute));
-        if(saved?.until>Date.now()){
-          current=await validated(saved.route);
-          return current;
-        }
-      }catch{}
-    }
-    const version=force? Date.now(): Math.floor(Date.now()/30000);
+  // 只对已验签的地址预建匿名连接，不发送探测请求。
+  let connection;
+  function preconnect(route){
+    const href=route.url+'/view';
+    if(typeof document==='undefined' || !document.head || connection?.href===href)return;
+    const link=document.createElement('link');
+    link.rel='preconnect';
+    link.crossOrigin='anonymous';
+    link.href=href;
+    connection?.remove();
+    document.head.appendChild(link);
+    connection=link;
+  }
+  async function lookup(failedRoute){
+    const version=Date.now();
     const primary=raw+'?v='+version, secondary=api+'&v='+version, alternate=rawRef+'?v='+version;
     // 两个 raw 链接属于同一域名。优先为不同域名保留快速回退路径。
-    const paths=force?[secondary,alternate,primary]:[primary,secondary,alternate];
+    const paths=failedRoute?[secondary,alternate,primary]:[primary,secondary,alternate];
     const result=await new Promise((resolve,reject)=>{
+      const requests=new AbortController();
       let settled=false, started=0, finished=0, timer;
       let problem='route unavailable';
       async function next(){
@@ -1133,13 +1138,14 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
         clearTimeout(timer);
         if(started<paths.length)timer=setTimeout(next,600);
         try{
-          const text=await fetchText(path,{method:'GET',cache:'no-store',redirect:'error',credentials:'omit',
+          const text=await fetchText(path,{signal:requests.signal,method:'GET',cache:'no-store',redirect:'error',credentials:'omit',
             referrerPolicy:'no-referrer',headers:{Accept:'application/vnd.github.raw+json'}},7000,true);
           if(text.length>2048)throw new Error('unknown route');
           const info=await validated(JSON.parse(text));
-          if(!force || info.signature!==current?.signature){
+          if(!settled && info.signature!==failedRoute?.signature){
             settled=true;
             clearTimeout(timer);
+            requests.abort();
             resolve(info);
             return;
           }
@@ -1158,16 +1164,38 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
       next();
     });
     current=result;
+    preconnect(current);
     return current;
   }
-  async function routeForRequest(failedRoute){
-    // 其他并发请求可能已完成换址，直接复用新地址。
-    if(current && current.signature!==failedRoute?.signature) return current;
-    if(!pendingRoute)pendingRoute=lookup(!!failedRoute).finally(()=>{pendingRoute=null});
+  function refreshRoute(failedRoute){
+    if(!pendingRoute)pendingRoute=lookup(failedRoute).finally(()=>{pendingRoute=null});
     return pendingRoute;
   }
-  // 进入登录页时即检查当前地址，不传送账号信息。
-  routeForRequest().catch(()=>{});
+  async function warmRoute(){
+    try{
+      const saved=JSON.parse(localStorage.getItem(cachedRoute));
+      if(saved?.until>Date.now()){
+        current=await validated(saved.route);
+        preconnect(current);
+      }
+    }catch{}
+    const fresh=refreshRoute();
+    if(!current)return fresh;
+    // 立即恢复登录时给新地址一个短窗口。GitHub 较慢时先用已验签的缓存，核对仍在后台继续。
+    let timer;
+    try{
+      return await Promise.race([fresh,new Promise(resolve=>{timer=setTimeout(()=>resolve(current),600)})]);
+    }finally{clearTimeout(timer)}
+  }
+  function routeForRequest(failedRoute){
+    if(warming)return warming;
+    // 其他并发请求可能已完成换址，直接复用新地址。
+    if(current && current.signature!==failedRoute?.signature)return current;
+    return refreshRoute(failedRoute);
+  }
+  // 进入登录页时只查一次地址，不传送账号信息。
+  let warming=warmRoute().finally(()=>{warming=null});
+  warming.catch(()=>{});
 
   // 地址查询由所有请求共用。切换会话只停止当前请求的等待。
   async function waitForRoute(signal, previous, allowFallback=false) {
@@ -1178,7 +1206,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
       const stop=new Promise((resolve,reject)=>{
         abort=()=>reject(cancelled());
         signal?.addEventListener('abort',abort);
-        // GitHub 延迟时仍允许在已验证的原地址重试一次，查址在后台继续。
+        // GitHub 较慢时结束等待，查址在后台继续。只有详情允许在原地址重试。
         if(allowFallback)timer=setTimeout(()=>resolve(previous),2000);
       });
       return await Promise.race([routeForRequest(previous),stop]);
@@ -1208,6 +1236,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
       else localStorage.setItem(keyName,JSON.stringify({until:expires,session:value,endpoint:identity}));
     } catch {}
   }
+  const opening=(action,fields)=>action==='login' || (action==='status' && !fields.revision);
   async function call(action, fields={}, session=token, options={}) {
     if(!window.isSecureContext || !window.crypto || !window.crypto.subtle || typeof AbortController==='undefined'){
       throw new Error('compatibility');
@@ -1223,8 +1252,9 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
       const retryDetail=action==='detail' && transient;
       if(!transient && !['bad envelope','stale'].includes(error.message))throw error;
       if(!config.verify && !retryDetail)throw error;
-      const next=config.verify ? await waitForRoute(signal,route,retryDetail) : route;
-      if(action==='update' || (!retryDetail && next.signature===route.signature))throw error;
+      const next=config.verify ? await waitForRoute(signal,route,retryDetail || opening(action,fields)) : route;
+      const unchanged=next.signature===route.signature || (next.url===route.url && next.spki===route.spki);
+      if(action==='update' || (!retryDetail && unchanged))throw error;
       return exchange(next,action,fields,session,options);
     }
   }
@@ -1246,7 +1276,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
       headers:{'Content-Type':'text/plain'},cache:'no-store',referrerPolicy:'no-referrer',
       body:envelope,signal
     },action==='detail'?240000:action==='status'||action==='update'?(replyFormat==='json'?240000:90000):24000,
-      false,action==='detail'?15000:0,onProgress);
+      false,action==='detail'?15000:opening(action,fields)?8000:0,onProgress);
     const parts=answer.split('.');
     const header=parts[0];
     const expected=replyFormat==='gzip'?gzipHeader:replyFormat==='json'?jsonHeader:answerHeader;
@@ -1330,10 +1360,8 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     return data;
   }
 
-  async function load(asset, {signal, onProgress} = {}) {
+  async function download(path, {signal, onProgress} = {}) {
     if (signal?.aborted) throw cancelled();
-    if (!supported || !validAsset(asset)) throw invalid();
-    const {file, key} = asset;
     const controller = new AbortController();
     const stop = () => controller.abort();
     signal?.addEventListener('abort', stop);
@@ -1345,8 +1373,9 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     }
     try {
       progress();
-      const response = await fetch('/cmtoken-trace/data/' + file, {
+      const response = await fetch('/cmtoken-trace/' + path, {
         method: 'GET', mode: 'same-origin', credentials: 'omit', redirect: 'error',
+        cache: path === 'latest.bin' ? 'no-cache' : 'default',
         referrerPolicy: 'no-referrer', signal: controller.signal
       });
       const limit = 16 * 1024 * 1024;
@@ -1361,7 +1390,46 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
       if (data.length <= 32 || String.fromCharCode(...data.subarray(0, 4)) !== 'CMT1') throw invalid();
       const subtle = window.crypto.subtle;
       const digest = new Uint8Array(await subtle.digest('SHA-256', data));
-      if (Array.from(digest, b => b.toString(16).padStart(2, '0')).join('') + '.bin' !== file) throw invalid();
+      return {data, file:Array.from(digest, b => b.toString(16).padStart(2, '0')).join('') + '.bin'};
+    } catch {
+      if (signal?.aborted) throw cancelled();
+      if (controller.signal.aborted) throw new Error('timeout');
+      throw invalid();
+    } finally {
+      clearTimeout(idle);
+      clearTimeout(deadline);
+      signal?.removeEventListener('abort', stop);
+    }
+  }
+
+  // 预取只持有密文。只有登录响应给出的摘要与密文一致时才复用，旧版本和失败都不影响正常读取。
+  let warm = null;
+  function preload() {
+    if (!supported || warm) return;
+    const request = {controller:new AbortController()};
+    warm = request;
+    return download('latest.bin', {signal:request.controller.signal}).then(result => {
+      if (warm === request) request.result = result;
+    }, () => { if (warm === request) warm = null; });
+  }
+  function discard() {
+    warm?.controller.abort();
+    warm = null;
+  }
+  async function load(asset, {signal, onProgress} = {}, cached) {
+    if (signal?.aborted) throw cancelled();
+    if (!supported || !validAsset(asset)) throw invalid();
+    const {file, key} = asset;
+    const found = cached?.file === file ? cached : await download('data/' + file, {signal, onProgress});
+    if (found.file !== file) throw invalid();
+    if (signal?.aborted) throw cancelled();
+    const controller = new AbortController();
+    const stop = () => controller.abort();
+    signal?.addEventListener('abort', stop);
+    const deadline = setTimeout(stop, 30000);
+    try {
+      const {data} = found;
+      const subtle = window.crypto.subtle;
       const raw = atob(key.replace(/-/g, '+').replace(/_/g, '/') + '=');
       const secret = await subtle.importKey('raw', Uint8Array.from(raw, c => c.charCodeAt(0)),
         'AES-GCM', false, ['decrypt']);
@@ -1378,14 +1446,15 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
       if (controller.signal.aborted) throw new Error('timeout');
       throw invalid();
     } finally {
-      clearTimeout(idle);
       clearTimeout(deadline);
       signal?.removeEventListener('abort', stop);
     }
   }
 
   async function list(asset, revision, options) {
-    const text = await load(asset, options);
+    const cached = warm?.result;
+    discard();
+    const text = await load(asset, options, cached);
     let data;
     try { data = JSON.parse(text); } catch { throw invalid(); }
     if (!revision || data?.revision !== revision || !data.previews || typeof data.previews !== 'object' ||
@@ -1397,7 +1466,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     }
     return data;
   }
-  window.snapshotClient = {supported, list, detail: load};
+  window.snapshotClient = {supported, list, detail:(asset, options) => load(asset, options), preload, discard};
 })();
 
 // Match the local viewer's render_index layout using the shared snapshot only.
@@ -1994,13 +2063,16 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
   window.submitViewerLogin=async (user,password)=>{
     const turn=generation;
     try{
-      const result=await window.viewerCall('login',{user,password,assets:!!assets?.supported});
+      assets?.preload();
+      const {env,id}=route();
+      const result=await window.viewerCall('login',{user,password,assets:!!assets?.supported,
+        recent:true,includeDetail:id?{source:env,id}:undefined});
       if(turn!==generation)return {status:503};
       if(result.status!==200)return result;
       auth.remember(result.session);
       listProblem='';
       $('submit').textContent='正在加载会话…';
-      if(await sync('status',result.index ? result : null))return {status:200};
+      if(await sync('status',result.index || result.data ? result : null))return {status:200};
       return {status:503,message:listProblem};
     }catch(error){
       if(error?.message==='clock')return {status:400};
@@ -2027,7 +2099,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     display();
   });
   window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
-  window.addEventListener('pagehide',loginView);
+  window.addEventListener('pagehide',()=>{assets?.discard();loginView()});
   function check(){
     if(!payload)return;
     if(!auth.active){auth.remember('');loginView();return}
@@ -2037,6 +2109,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
   window.checkViewerStatus=check;
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
   setInterval(()=>{if(state?.running || Date.now()-lastContact>=12000)check()},5000);
+  assets?.preload();
   if(auth.active)sync().then(ok=>{if(!ok&&waiting.hidden===false)loginView()});
   else loginView();
 })();
