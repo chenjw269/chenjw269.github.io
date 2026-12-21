@@ -6,39 +6,17 @@
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex,nofollow">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
-  <title>Hermes 会话轨迹</title>
+  <title>CMToken轨迹分析</title>
+  <script>
+    const production = new URLSearchParams(location.hash.slice(1)).get('version') === 'production';
+    location.replace('https://cmtoken-traces-269.fabled-loom-5606.chatgpt.site/' + (production ? 'production/' : ''));
+  </script>
   <style>
-    body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f3f6fa;
-      color:#365578;font:15px/1.6 "Microsoft YaHei","PingFang SC",sans-serif}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f3f6fa;font:600 18px/1.6 "Microsoft YaHei",sans-serif}
     a{color:#1d4e89}
   </style>
 </head>
 <body>
-  <noscript><a href="https://127.0.0.1:8765/">打开 Hermes 会话轨迹</a></noscript>
-  <script>
-    (() => {
-      const params = new URLSearchParams(location.hash.slice(1));
-      const host = params.get('lan') ?? '127.0.0.1';
-      if (params.has('lan')) {
-        const parts = host.split('.');
-        const [a,b] = parts.map(Number);
-        const valid = parts.length === 4 && parts.every(v => /^(0|[1-9]\d{0,2})$/.test(v) && Number(v) <= 255);
-        const local = a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168);
-        if (!valid || !local) {
-          document.body.textContent = '查看器地址无效，请检查链接。';
-          return;
-        }
-      }
-      const path = params.get('version') === 'production' ? '/production/' : '/';
-      const target = 'https://' + host + ':8765' + path;
-      location.replace(target);
-      setTimeout(() => {
-        const link = document.createElement('a');
-        link.href = target;
-        link.textContent = '打开 Hermes 会话轨迹';
-        document.body.append(link);
-      }, 2500);
-    })();
-  </script>
+  <a href="https://cmtoken-traces-269.fabled-loom-5606.chatgpt.site/">打开 CMToken轨迹分析</a>
 </body>
 </html>
