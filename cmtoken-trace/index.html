@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mAbWlN3DA669h8PtgDon69V3o7ItrvhFL04h7cKDWTI='; style-src 'unsafe-inline'; frame-src https://127.0.0.1:8765; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4T/AWuZoMfCQlAC1rCkhlfvHSKtyVX0pfUVvAbDKE78='; style-src 'unsafe-inline'; frame-src https://127.0.0.1:8765; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>CMToken轨迹分析</title>
 <link rel="canonical" href="https://chenjw269.github.io/cmtoken-trace/">
 <style>
@@ -82,36 +82,6 @@ header.top .nav { display: flex; gap: 18px; align-items: center; font-size: 14px
   margin: 0 0 16px;
 }
 .empty-list { padding: 48px 16px; text-align: center; }
-.agent-bench {
-  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
-  margin: 0 0 14px; font-size: 13px; font-weight: 400; font-variant-numeric: tabular-nums;
-}
-.agent-bench summary { cursor: pointer; padding: 12px 14px; color: #204f89; }
-.agent-bench summary strong { font-size: 15px; margin-right: 12px; }
-.agent-bench summary span { display: inline-block; color: #495d78; }
-.agent-bench[open] summary { border-bottom: 1px solid var(--line); }
-.agent-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 14px; }
-.agent-cols section { min-width: 0; }
-.agent-cols h3 { font-size: 15px; margin: 0 0 10px; }
-.agent-cols table { width: 100%; border-spacing: 0; }
-.agent-cols th, .agent-cols td {
-  text-align: right; padding: 8px 6px; white-space: nowrap; border-bottom: 1px solid #edf1f7;
-}
-.agent-cols th { background: #f5f8fd; color: #455b7a; font-weight: 600; }
-.agent-cols tr > :first-child { text-align: left; white-space: normal; }
-.agent-cols .wb-ref { font-weight: 600; color: #174889; background: #eff6ff; }
-.agent-scope { padding: 12px 14px; border-top: 1px solid var(--line); color: #465a76; font-size: 13px; }
-.agent-scope b { color: #233d60; }
-.agent-cols a { text-decoration: underline; text-decoration-color: #a0bce0; text-underline-offset: 3px; }
-.agent-cols p { font-size: 12px; line-height: 1.6; color: #526685; margin: 8px 0 0; }
-@media (max-width: 980px) {
-  .agent-cols { grid-template-columns: 1fr; gap: 16px; }
-}
-@media (max-width: 540px) {
-  .agent-bench summary span { display: block; margin: 4px 0 0 14px; }
-  .agent-cols { padding: 10px; font-size: 12px; }
-  .agent-cols th, .agent-cols td { padding: 7px 3px; }
-}
 .empty-list h2 { margin: 0 0 8px; font-size: 18px; }
 .empty-list p { margin: 0; color: #526079; font-size: 14px; }
 .card {
@@ -766,33 +736,6 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     <div id="detail" hidden></div>
   </main>
 </div>
-<template id="bench-template">
-<details class="agent-bench" id="agent-benchmark">
-  <summary><strong>Agent 执行基准</strong><span>OfficeEval 30 题 · WorkBuddy 累计 3.77 小时</span></summary>
-  <div class="agent-cols">
-    <section>
-      <h3><a href="https://www.shaqiu.cn/officeeval" target="_blank" rel="noopener noreferrer">OfficeEval ↗</a>　30 题首跑</h3>
-      <table aria-label="OfficeEval 首跑累计耗时和综合得分">
-        <thead><tr><th>产品 · 推理档位</th><th>累计</th><th>约每题</th><th>综合分</th></tr></thead>
-        <tbody><tr><td>DeepSeek Harness <small>· High</small></td><td>3.51 h</td><td>7分01秒</td><td>81.96</td></tr><tr class="wb-ref"><td>WorkBuddy <small>· 默认</small></td><td>3.77 h</td><td>7分32秒</td><td>70.96</td></tr><tr><td>豆包工作 <small>· High</small></td><td>5.53 h</td><td>11分04秒</td><td>84.59</td></tr><tr><td>千问办公 <small>· 默认</small></td><td>7.80 h</td><td>15分36秒</td><td>77.30</td></tr></tbody>
-      </table>
-      <p>调研、数据分析、材料汇报各 10 题。在同一台电脑使用相同题目与附件，均选 DeepSeek-V4-Pro。各题只跑一次。均值由累计时间折算，耗时不计入分数。<a href="https://www.shaqiu.cn/article/insight-officeeval-deepseek-harness-6f22a0020d" target="_blank" rel="noopener noreferrer">评测方法 · 2026-12-02 ↗</a></p>
-    </section>
-    <section>
-      <h3><a href="https://evaldock.ai/results/articles/meeting-to-word-ppt-meeting-three-agents-20261111" target="_blank" rel="noopener noreferrer">EvalDock ↗</a>　会议逐字稿转 Word 和 PPT</h3>
-      <table aria-label="EvalDock 同题首次交付和自检耗时">
-        <thead><tr><th>产品 · 版本</th><th>首次交付</th><th>自检加时</th><th>首轮事实分</th></tr></thead>
-        <tbody>
-          <tr><td>豆包工作 <small>2.36.7</small></td><td>14分34秒</td><td>4分40秒</td><td>40 / 40</td></tr>
-          <tr><td>百度搭子 <small>1.0.90</small></td><td>约26分33秒</td><td>8分16秒</td><td>38 / 40</td></tr>
-          <tr class="wb-ref"><td>WorkBuddy <small>5.9.3</small></td><td>约27分45秒</td><td>9分56秒</td><td>38 / 40</td></tr>
-        </tbody>
-      </table>
-      <p>2026-11-11，同一份合成会议稿，每款产品交付一次并自检一次。豆包按界面显示计时，另两款按提交到完成记录计时。三款均为部分达成。事实分仅衡量事实准确性。</p>
-    </section>
-  </div>
-  <div class="agent-scope"><b>CMToken 暂无同题成绩</b>　日常对话和定时任务不参与排名。双方可另用<a href="https://workbuddybench.com/office.html" target="_blank" rel="noopener noreferrer">腾讯 WorkBuddy Bench Office 50 题 ↗</a>，比较同题交付时间和通过率。不同题集分开计分。</div>
-</details></template>
 <script>function labelDetails(node) {
   var summary = node.querySelector(":scope > summary");
   if (summary) summary.textContent = node.open ? "收起" : "展开";
@@ -1379,7 +1322,6 @@ const MODEL_REFERENCES = {"date": "2026-12-21", "method": "https://openrouter.ai
   const $=id=>document.getElementById(id);
   const frame=$('auth'), app=$('app'), version=$('version'), list=$('sessions'), detail=$('detail');
   const message=$('sync-message'), update=$('log-update'), waiting=$('waiting');
-  const benchmarks=new Map();
   let payload=null, state=null, lastContact=0, current='', ready=false;
   if(window.self!==window.top) return;
   if(location.search) history.replaceState(null,'',location.pathname+location.hash);
@@ -1442,11 +1384,6 @@ const MODEL_REFERENCES = {"date": "2026-12-21", "method": "https://openrouter.ai
     }else{
       detail.replaceChildren();
       window.renderList(list,sessions,env);
-      const note=list.querySelector('.note');
-      if(note){
-        if(!benchmarks.has(env)) benchmarks.set(env,$('bench-template').content.firstElementChild.cloneNode(true));
-        note.after(benchmarks.get(env));
-      }
       if(same) window.scrollTo(0,lastY);
     }
   }
@@ -1457,7 +1394,6 @@ const MODEL_REFERENCES = {"date": "2026-12-21", "method": "https://openrouter.ai
   }
   function reset(){
     payload=null;state=null;current='';
-    benchmarks.clear();
     detail.replaceChildren(); list.replaceChildren(); $('links').replaceChildren();
     app.hidden=true;frame.hidden=false;
     document.body.classList.add('signin');
