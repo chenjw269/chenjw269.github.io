@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-egUo8kWd0jNbCg1iBZznVw34hzulPbMRhiU6nFYXVa0=' 'sha256-L0gTZ8uFviGvSn70T11IGCYnjzhj0IuWZvAf440ZDOw=' 'sha256-mBsNPb5J0LIivswItMJ1ljmjRmsCsMuYrLUYyU2VeDY='; style-src 'unsafe-inline'; frame-src 'self'; connect-src https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/cmtoken-trace-route/route.json https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/refs/heads/cmtoken-trace-route/route.json https://api.github.com/repos/chenjw269/chenjw269.github.io/contents/route.json https://*.lhr.life/view https://*.lhr.rocks/view; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0lJdZUXPorkdArjMLbEoUYmLKbEp57SyTkpEMPjAb9I=' 'sha256-L0gTZ8uFviGvSn70T11IGCYnjzhj0IuWZvAf440ZDOw=' 'sha256-mBsNPb5J0LIivswItMJ1ljmjRmsCsMuYrLUYyU2VeDY='; style-src 'unsafe-inline'; frame-src 'self'; connect-src https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/cmtoken-trace-route/route.json https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/refs/heads/cmtoken-trace-route/route.json https://api.github.com/repos/chenjw269/chenjw269.github.io/contents/route.json https://*.lhr.life/view https://*.lhr.rocks/view; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>CMToken轨迹分析</title>
 <link rel="canonical" href="https://chenjw269.github.io/cmtoken-trace/">
 <style id="detail-css">
@@ -1034,25 +1034,57 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
   }
   const replyFormat=supportedFormat();
   const cancelled=()=>new DOMException('请求已取消','AbortError');
-  // 超时覆盖响应正文。旧版浏览器即使没有原生 timeout() 也可以发送请求。
-  async function fetchText(url, options, timeout, routeLookup=false) {
+  // 详情允许慢速下载。响应头或非空数据块到达后重置等待时间，总限时不重置。
+  async function fetchText(url, options, timeout, routeLookup=false, idleTimeout=0, onProgress) {
     const {signal}=options;
     if(signal?.aborted)throw cancelled();
     const controller=new AbortController();
     const abort=()=>controller.abort();
     signal?.addEventListener('abort',abort);
     const timer=setTimeout(abort,timeout);
+    let idle, received=false;
+    function progress(){
+      clearTimeout(idle);
+      idle=setTimeout(()=>controller.abort(),idleTimeout);
+    }
     try {
+      if(idleTimeout)progress();
       const response=await fetch(url,{...options,signal:controller.signal});
       if(!response.ok)throw new Error(routeLookup && response.status===403?'limited':'unavailable');
-      return await response.text();
+      if(!idleTimeout)return await response.text();
+      if(typeof response.body?.getReader!=='function'){
+        // 旧浏览器无法观测下载进度，收到响应头后只保留总限时，不自动重复下载。
+        clearTimeout(idle);
+        received=true;
+        return await response.text();
+      }
+      progress();
+      const reader=response.body.getReader(), decoder=new TextDecoder();
+      const total=Number(response.headers?.get('Content-Length'));
+      let text='', loaded=0;
+      try {
+        while(true){
+          const {value,done}=await reader.read();
+          if(done)return text+decoder.decode();
+          if(!value.byteLength)continue;
+          received=true;
+          progress();
+          loaded+=value.byteLength;
+          onProgress?.(loaded,total);
+          text+=decoder.decode(value,{stream:true});
+        }
+      } finally {
+        reader.releaseLock();
+      }
     } catch(error) {
       if(signal?.aborted)throw cancelled();
-      if(controller.signal.aborted)throw new Error('timeout');
       if(error.message==='limited'||error.message==='unavailable')throw error;
-      throw new Error('network');
+      const failure=new Error(controller.signal.aborted?'timeout':'network');
+      failure.received=received;
+      throw failure;
     } finally {
       clearTimeout(timer);
+      clearTimeout(idle);
       signal?.removeEventListener('abort',abort);
     }
   }
@@ -1183,19 +1215,20 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     const {signal}=options;
     const route=await waitForRoute(signal);
     try {
-      return await exchange(route,action,fields,session,signal);
+      return await exchange(route,action,fields,session,options);
     } catch(error) {
       if(signal?.aborted)throw cancelled();
+      if(error.received)throw error;
       const transient=['timeout','unavailable','network'].includes(error.message);
       const retryDetail=action==='detail' && transient;
       if(!transient && !['bad envelope','stale'].includes(error.message))throw error;
       if(!config.verify && !retryDetail)throw error;
       const next=config.verify ? await waitForRoute(signal,route,retryDetail) : route;
       if(action==='update' || (!retryDetail && next.signature===route.signature))throw error;
-      return exchange(next,action,fields,session,signal);
+      return exchange(next,action,fields,session,options);
     }
   }
-  async function exchange(route,action,fields,session,signal) {
+  async function exchange(route,action,fields,session,{signal,onProgress}) {
     if(signal?.aborted)throw cancelled();
     const remote=crypto.subtle.importKey('spki',bytes(route.spki),
       {name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);
@@ -1212,7 +1245,8 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
       method:'POST',mode:'cors',credentials:'omit',redirect:'error',
       headers:{'Content-Type':'text/plain'},cache:'no-store',referrerPolicy:'no-referrer',
       body:envelope,signal
-    },action==='detail'?15000:action==='status'||action==='update'?(replyFormat==='json'?240000:90000):24000);
+    },action==='detail'?240000:action==='status'||action==='update'?(replyFormat==='json'?240000:90000):24000,
+      false,action==='detail'?15000:0,onProgress);
     const parts=answer.split('.');
     const header=parts[0];
     const expected=replyFormat==='gzip'?gzipHeader:replyFormat==='json'?jsonHeader:answerHeader;
@@ -1325,7 +1359,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     return {tr, recorded, preview, search: [preview, at, id, models].join(' ').toLowerCase()};
   }
 
-  window.renderList = function renderList(root, sessions, source, previews = {}) {
+  window.renderList = function renderList(root, sessions, source, previews = {}, total = sessions.length) {
     if (source !== 'test' && source !== 'production') throw new TypeError('Unknown version');
     if (!sessions.length) {
       root.innerHTML = '<section class="card empty-list"><h2>暂无可展示的会话</h2><p>暂无日志记录。</p></section>';
@@ -1376,8 +1410,9 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     const days = sessions.map(session => session.at.slice(0, 10)).sort();
     const period = days[0] === days[days.length-1] ? days[0] : days[0] + ' 至 ' + days[days.length-1];
     const recorded = rows.reduce((n, row) => n + row.recorded, 0);
-    root.querySelector('.note').textContent = period + ' · ' +
-      (recorded ? recorded + ' 次模型调用记录了耗时。' : '') + '点击会话查看每轮执行时间轴。';
+    root.querySelector('.note').textContent = total > sessions.length
+      ? '共 ' + total + ' 条会话，已加载最近 ' + sessions.length + ' 条，可先查看。其余会话加载后将自动纳入搜索和筛选。'
+      : period + ' · ' + (recorded ? recorded + ' 次模型调用记录了耗时。' : '') + '点击会话查看每轮执行时间轴。';
 
     function filterRows() {
       const query = state.query.trim().toLowerCase();
@@ -1518,6 +1553,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     info.append(title, status);
     box.append(info);
     root.replaceChildren(box);
+    return status;
   }
 
   function failure(request, status) {
@@ -1560,9 +1596,10 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     current = request;
     let fragment = cache.get(key);
     if (!fragment) {
+      let status;
       if (old) {
         // 不移动现有 iframe，避免浏览器卸载它并丢失正在阅读的位置。
-        const status = document.createElement('div');
+        status = document.createElement('div');
         status.className = 'note';
         status.setAttribute('role', 'status');
         status.textContent = '正在更新会话详情，下方暂时保留上次内容。';
@@ -1570,10 +1607,17 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
         else root.firstElementChild.replaceWith(status);
       } else {
         tools.hidden = true;
-        loading(record, preview);
+        status = loading(record, preview);
+      }
+      const label = status.textContent;
+      function onProgress(loaded, total) {
+        if (request !== current) return;
+        const amount = total >= loaded ? Math.floor(100 * loaded / total) + '%' :
+          (loaded / 1024).toFixed(1) + ' KB';
+        status.textContent = label + ' 已接收 ' + amount;
       }
       const fetchDetail = rev => window.viewerCall('detail',
-        {source:env, id, revision:rev, fragment:true}, undefined, {signal:request.controller.signal});
+        {source:env, id, revision:rev, fragment:true}, undefined, {signal:request.controller.signal,onProgress});
       let result;
       try {
         result = await fetchDetail(revision);
@@ -1691,7 +1735,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     }else{
       window.hideDetail?.();
       detail.replaceChildren();
-      window.renderList(list,sessions,env,payload.previews);
+      window.renderList(list,sessions,env,payload.previews,payload.totals?.[env]);
       if(same) window.scrollTo(0,lastY);
     }
   }
@@ -1735,12 +1779,14 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
   async function sync(action='status'){
     if(pending || !auth.active) return false;
     const turn=generation;
+    let completeList=false;
     pending=true;
     try{
-      const fields={revision:state?.revision||'',listOnly:true};
-      // 仅首次请求合并一个小详情。后续检查不携带正文，也不触发日志下载。
+      // 首批只读最近会话。即使快照没变，补齐列表时也要请求完整数据。
+      const fields={revision:payload?.totals?'':state?.revision||'',listOnly:true};
       if(!payload){
         const {env,id}=route();
+        fields.recent=true;
         fields.includeDetail={source:env,id};
       }
       let result=await window.viewerCall(action,fields);
@@ -1764,6 +1810,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
         payload=result.data;
         if(result.detail)window.primeDetail(result.detail,payload,state.revision);
         display(refresh);
+        completeList=!refresh && !!payload.totals;
       }else syncInfo(route().env);
       return true;
     }catch(error){
@@ -1783,6 +1830,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
           queuedUpdate=false;
           if(payload && auth.active && !state?.running) requestUpdate();
         }
+        if(completeList && !pending)sync();
       }
     }
   }
