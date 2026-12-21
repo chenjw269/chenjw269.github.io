@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lBoqcI06PRThhhlQUkYTXQ4+Y/mJE863sI5KK/JntGw='; style-src 'unsafe-inline'; frame-src https://127.0.0.1:8765; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mAbWlN3DA669h8PtgDon69V3o7ItrvhFL04h7cKDWTI='; style-src 'unsafe-inline'; frame-src https://127.0.0.1:8765; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>CMToken轨迹分析</title>
 <link rel="canonical" href="https://chenjw269.github.io/cmtoken-trace/">
 <style>
@@ -121,26 +121,34 @@ header.top .nav { display: flex; gap: 18px; align-items: center; font-size: 14px
   padding: 8px 8px 16px;
 }
 table.list { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; }
-table.list th, table.list td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 16px; font-weight: 600; }
-table.list th { font-size: 16px; color: #3a3f4b; font-weight: 700; background: #fafbfc; cursor: pointer; user-select: none; }
-table.list th:hover, table.list th.asc, table.list th.desc { color: var(--ink); }
-table.list th.asc::after, table.list th.desc::after {
-  content: "";
-  display: inline-block;
-  margin-left: 8px;
-  vertical-align: 2px;
-  border-left: 7px solid transparent;
-  border-right: 7px solid transparent;
+table.list :is(th, td) { text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 14px; }
+table.list td { padding: 12px; }
+table.list th { padding: 0; color: #3a3f4b; font-weight: 700; background: #fafbfc; user-select: none; }
+table.list th button {
+  display: flex; width: 100%; align-items: center; gap: 6px; padding: 12px;
+  font: inherit; color: inherit; border: 0; background: transparent; cursor: pointer; white-space: nowrap;
 }
-table.list th.asc::after { border-bottom: 11px solid currentColor; }
-table.list th.desc::after { border-top: 11px solid currentColor; vertical-align: -1px; }
+table.list th button:hover { background: #edf3fc; }
+table.list th button:focus-visible { outline: 2px solid #4074cd; outline-offset: -3px; }
+table.list .sort-mark { display: inline-grid; gap: 2px; color: #8392a8; }
+table.list .sort-mark::before, table.list .sort-mark::after {
+  content: ""; border-inline: 4px solid transparent;
+}
+table.list .sort-mark::before { border-bottom: 5px solid currentColor; }
+table.list .sort-mark::after { border-top: 5px solid currentColor; }
+table.list th:is(.asc, .desc) { color: #164e96; background: #f1f6ff; }
+table.list th:is(.asc, .desc) .sort-mark { color: #bac9df; }
+table.list th.asc .sort-mark::before, table.list th.desc .sort-mark::after { color: #164e96; }
 table.list tbody tr { cursor: pointer; }
 table.list tr:hover td { background: #fafbfc; }
 .meta { color: #3a3f4b; font-size: 15px; font-weight: 600; }
-.when { white-space: nowrap; }
-.when a { color: #141414; font-weight: 700; }
-.when .tag { margin-left: 8px; }
-.model-name { margin-left: 8px; font-weight: 700; }
+table.list .when { min-width: 155px; max-width: 350px; }
+table.list .session-info { display: flex; gap: 4px 8px; align-items: center; flex-wrap: wrap; overflow-wrap: anywhere; }
+table.list .when a { color: #141414; font-weight: 700; }
+table.list .when .tag { margin: 0; white-space: nowrap; }
+table.list .model-name { font-weight: 700; }
+table.list .start-time, table.list td:nth-child(n+4) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+table.list td:nth-child(3) { min-width: 180px; overflow-wrap: anywhere; }
 .tree { font-family: inherit; font-size: 15px; font-weight: 600; padding: 4px 12px 12px; }
 .row {
   display: flex;
@@ -279,7 +287,6 @@ button.btn:hover { background: #f4f6f9; }
   padding-top: 4px;
 }
 .piece { white-space: nowrap; }
-table.list th { white-space: nowrap; }
 details.body { margin: 6px 0 4px; }
 details.body summary {
   cursor: pointer;
@@ -549,10 +556,6 @@ tr.kind-cron td:first-child { box-shadow: inset 3px 0 0 #d97706; }
 .duration { text-align: right; }
 .ratio { text-align: center; border-radius: 5px; padding: 3px 0; font-weight: 700; }
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
-table.list :is(td, th) { font-size: 14px; }
-table.list td { font-weight: 400; }
-table.list td:nth-child(2) { min-width: 200px; overflow-wrap: anywhere; }
-table.list td:nth-child(n+3) { white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media (max-width: 860px) {
   header.top { flex-wrap: wrap; gap: 8px; padding: 12px 14px; }
   header.top h1 { font-size: 18px; }
@@ -570,9 +573,9 @@ table.list td:nth-child(n+3) { white-space: nowrap; font-variant-numeric: tabula
   .trace-head { padding: 10px; }
   .float-acts .btn { padding: 6px 10px; font-size: 13px; }
   .filters { gap: 8px; }
-  table.list .when { white-space: normal; min-width: 178px; }
-  .when a { display: block; }
-  .when .tag, .model-name { margin-left: 0; }
+  table.list td, table.list th button { padding: 11px 9px; }
+  table.list .start-time { min-width: 108px; white-space: normal; }
+  table.list td:nth-child(3) { min-width: 140px; }
 }
 @media (max-width: 600px) {
   .lvl-model > .row .sub.inline, .lvl-reply > .row .sub.inline { flex-basis: 100%; order: 1; }
@@ -763,6 +766,33 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     <div id="detail" hidden></div>
   </main>
 </div>
+<template id="bench-template">
+<details class="agent-bench" id="agent-benchmark">
+  <summary><strong>Agent 执行基准</strong><span>OfficeEval 30 题 · WorkBuddy 累计 3.77 小时</span></summary>
+  <div class="agent-cols">
+    <section>
+      <h3><a href="https://www.shaqiu.cn/officeeval" target="_blank" rel="noopener noreferrer">OfficeEval ↗</a>　30 题首跑</h3>
+      <table aria-label="OfficeEval 首跑累计耗时和综合得分">
+        <thead><tr><th>产品 · 推理档位</th><th>累计</th><th>约每题</th><th>综合分</th></tr></thead>
+        <tbody><tr><td>DeepSeek Harness <small>· High</small></td><td>3.51 h</td><td>7分01秒</td><td>81.96</td></tr><tr class="wb-ref"><td>WorkBuddy <small>· 默认</small></td><td>3.77 h</td><td>7分32秒</td><td>70.96</td></tr><tr><td>豆包工作 <small>· High</small></td><td>5.53 h</td><td>11分04秒</td><td>84.59</td></tr><tr><td>千问办公 <small>· 默认</small></td><td>7.80 h</td><td>15分36秒</td><td>77.30</td></tr></tbody>
+      </table>
+      <p>调研、数据分析、材料汇报各 10 题。在同一台电脑使用相同题目与附件，均选 DeepSeek-V4-Pro。各题只跑一次。均值由累计时间折算，耗时不计入分数。<a href="https://www.shaqiu.cn/article/insight-officeeval-deepseek-harness-6f22a0020d" target="_blank" rel="noopener noreferrer">评测方法 · 2026-12-02 ↗</a></p>
+    </section>
+    <section>
+      <h3><a href="https://evaldock.ai/results/articles/meeting-to-word-ppt-meeting-three-agents-20261111" target="_blank" rel="noopener noreferrer">EvalDock ↗</a>　会议逐字稿转 Word 和 PPT</h3>
+      <table aria-label="EvalDock 同题首次交付和自检耗时">
+        <thead><tr><th>产品 · 版本</th><th>首次交付</th><th>自检加时</th><th>首轮事实分</th></tr></thead>
+        <tbody>
+          <tr><td>豆包工作 <small>2.36.7</small></td><td>14分34秒</td><td>4分40秒</td><td>40 / 40</td></tr>
+          <tr><td>百度搭子 <small>1.0.90</small></td><td>约26分33秒</td><td>8分16秒</td><td>38 / 40</td></tr>
+          <tr class="wb-ref"><td>WorkBuddy <small>5.9.3</small></td><td>约27分45秒</td><td>9分56秒</td><td>38 / 40</td></tr>
+        </tbody>
+      </table>
+      <p>2026-11-11，同一份合成会议稿，每款产品交付一次并自检一次。豆包按界面显示计时，另两款按提交到完成记录计时。三款均为部分达成。事实分仅衡量事实准确性。</p>
+    </section>
+  </div>
+  <div class="agent-scope"><b>CMToken 暂无同题成绩</b>　日常对话和定时任务不参与排名。双方可另用<a href="https://workbuddybench.com/office.html" target="_blank" rel="noopener noreferrer">腾讯 WorkBuddy Bench Office 50 题 ↗</a>，比较同题交付时间和通过率。不同题集分开计分。</div>
+</details></template>
 <script>function labelDetails(node) {
   var summary = node.querySelector(":scope > summary");
   if (summary) summary.textContent = node.open ? "收起" : "展开";
@@ -845,10 +875,16 @@ document.querySelectorAll("details.body").forEach(function (node) {
   });
 })();
 
+const MODEL_REFERENCES = {"date": "2026-12-21", "method": "https://openrouter.ai/blog/insights/evaluate-llm-provider-performance/", "providers": ["DeepInfra", "Parasail", "SiliconFlow"], "refs": {"deepseek/deepseek-v4-flash": {"name": "DeepSeek V4 Flash 0423", "url": "https://openrouter.ai/deepseek/deepseek-v4-flash", "samples": [[440, 147], [1330, 83], [1550, 38]]}, "deepseek/deepseek-v4-flash-0731": {"name": "DeepSeek V4 Flash 0731", "url": "https://openrouter.ai/deepseek/deepseek-v4-flash-0731", "samples": [[320, 140], [300, 117], [1820, 19]]}, "deepseek/deepseek-v4.1-flash-1017": {"name": "DeepSeek V4.1 Flash 1017", "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017", "samples": [[380, 170], [590, 249], [860, 70]]}, "qwen/qwen3.6-35b-a3b": {"name": "Qwen3.6 35B A3B", "url": "https://openrouter.ai/qwen/qwen3.6-35b-a3b", "samples": [[400, 42], [460, 150], [730, 54]]}, "z-ai/glm-5.3-flash": {"name": "GLM-5.3-Flash", "url": "https://openrouter.ai/z-ai/glm-5.3-flash", "samples": [[550, 114], [510, 80], [1670, 54]]}}};
 // Match the local viewer's render_index layout using the shared snapshot only.
 (() => {
   'use strict';
   const views = new Map();
+  const sessionIds = new Intl.Collator('zh', {numeric: true});
+  const columns = [['id', '会话'], ['start', '开始时间'], ['text', '模型'], ['dur', '耗时'],
+    ['turns', 'Turn'], ['tools', '工具'], ['errn', '失败']];
+  const headings = columns.map(([key, label]) => `
+    <th data-key="${key}" scope="col"><button type="button" title="按${label}排序，点击切换升序或降序">${label}<span class="sort-mark" aria-hidden="true"></span></button></th>`).join('');
   const duration = ms => ms == null ? '未记录' :
     ms < 1000 ? ms + 'ms' : Number((ms / 1000).toFixed(2)) + 's';
 
@@ -882,19 +918,24 @@ document.querySelectorAll("details.body").forEach(function (node) {
     const href = '#' + source + '/' + encodeURIComponent(id);
     tr.className = 'kind-' + kind;
     Object.assign(tr.dataset, {
-      kind, err: firstError ? '1' : '0', href, n: index + 1, start: at, text: models,
+      kind, err: firstError ? '1' : '0', href, n: index + 1, id, start: at, text: models,
       dur: ms ?? -1, turns: turns.length, tools, errn: failures
     });
-    const when = tr.insertCell();
-    when.className = 'when';
+    const sessionCell = tr.insertCell();
+    sessionCell.className = 'when';
+    const info = document.createElement('div');
+    info.className = 'session-info';
+    sessionCell.append(info);
     const link = document.createElement('a');
     link.href = href;
-    link.textContent = at;
-    when.append(link);
-    span(when, 'tag ' + kind, kind === 'cron' ? '定时任务' : '对话');
-    if (firstError) span(when, 'tag bad', '执行异常', '第 ' + firstError + ' 轮 · 执行异常');
-    if (firstGap) span(when, 'tag gap', '日志缺失', '第 ' + firstGap + ' 轮 · 日志缺失');
-    span(when, 'model-name', id);
+    link.textContent = id;
+    info.append(link);
+    span(info, 'tag ' + kind, kind === 'cron' ? '定时任务' : '对话');
+    if (firstError) span(info, 'tag bad', '执行异常', '第 ' + firstError + ' 轮 · 执行异常');
+    if (firstGap) span(info, 'tag gap', '日志缺失', '第 ' + firstGap + ' 轮 · 日志缺失');
+    const start = tr.insertCell();
+    start.className = 'start-time';
+    start.textContent = at;
     for (const value of [models, duration(ms), turns.length, tools]) tr.insertCell().textContent = value;
     const errors = tr.insertCell();
     if (failures) span(errors, 'bad', failures);
@@ -920,7 +961,7 @@ document.querySelectorAll("details.body").forEach(function (node) {
     }
     root.innerHTML = `
 <p class="note"></p>
-<input class="q" id="q" type="search" aria-label="搜索会话" placeholder="搜索会话时间、会话编号或模型" autocomplete="off">
+<input class="q" id="q" type="search" aria-label="搜索会话" placeholder="搜索会话编号、开始时间或模型" autocomplete="off">
 <div class="filters">
   <span class="fname">类型</span>
   <div class="picks" data-filter="kind">
@@ -938,14 +979,7 @@ document.querySelectorAll("details.body").forEach(function (node) {
 </div>
 <div class="table-wrap">
 <table class="list" id="list">
-<thead><tr>
-<th data-key="start" title="点击切换升序降序">会话</th>
-<th data-key="text" title="点击切换升序降序">模型</th>
-<th data-key="dur" title="点击切换升序降序">耗时</th>
-<th data-key="turns" title="点击切换升序降序">Turn</th>
-<th data-key="tools" title="点击切换升序降序">工具</th>
-<th data-key="errn" title="点击切换升序降序">失败</th>
-</tr></thead>
+<thead><tr>${headings}</tr></thead>
 <tbody></tbody>
 </table>
 </div>`;
@@ -986,8 +1020,9 @@ document.querySelectorAll("details.body").forEach(function (node) {
       const {key, dir} = state;
       rows.sort((a, b) => {
         const left = a.tr.dataset, right = b.tr.dataset;
-        const diff = key === 'text' || key === 'start'
-          ? left[key].localeCompare(right[key], 'zh') : Number(left[key]) - Number(right[key]);
+        const diff = key === 'id' ? sessionIds.compare(left.id, right.id)
+          : key === 'text' || key === 'start' ? left[key].localeCompare(right[key], 'zh')
+          : Number(left[key]) - Number(right[key]);
         return (diff || left.n - right.n) * dir;
       });
       tbody.replaceChildren(...rows.map(row => row.tr));
@@ -1085,14 +1120,85 @@ document.querySelectorAll("details.body").forEach(function (node) {
       ${extent ? '' : `<span class="event-time">${offset(ms)}</span>`}</div>`;
   }
 
+  // Only the local backend sees the log. The bundle contains public provider snapshots.
+  function bounds(p) {
+    const refs = (p.refs || []).filter(slug => Object.hasOwn(MODEL_REFERENCES.refs, slug))
+      .map(slug => MODEL_REFERENCES.refs[slug]);
+    const samples = refs.flatMap(r => r.samples);
+    const times = samples.map(row => row[0]), rates = samples.map(row => row[1]);
+    return {refs, low:Math.min(...times), high:Math.max(...times),
+      slow:Math.min(...rates), fast:Math.max(...rates)};
+  }
+
+  function performanceValues(p, detail=false) {
+    if (!p) return '';
+    const {refs,high,slow} = bounds(p);
+    const chunks=[];
+    if (timed(p.ttftMs)) {
+      const outside=refs.length && p.ttftMs>high;
+      const value=outside && fmt(p.ttftMs)===fmt(high) ? p.ttftMs+'ms' : fmt(p.ttftMs);
+      const hint='以首个响应块的到达时间估算，可能包括排队、输入处理和网络传输' +
+        (refs.length ? ' · 参考上界 '+fmt(high) : '');
+      chunks.push(`<span class="perf-first${outside?' outside':''}" title="${hint}"><span class="metric-name">首Token延迟 </span>${value}${outside?' ↑':''}</span>`);
+    }
+    if (Number.isFinite(p.throughput)) {
+      const outside=refs.length && p.throughput<slow;
+      const rate=p.throughput.toFixed(1);
+      const value=outside && rate===slow.toFixed(1) ? '&lt;'+slow : rate;
+      const hint='输出 Token 数 ÷ 请求总秒数，包含首块等待' +
+        (refs.length ? ' · 参考下界 '+slow+' tok/s' : '');
+      chunks.push(`<span class="perf-rate${outside?' outside':''}" title="${hint}"><span class="metric-name">全程吞吐 </span>${value}<span class="metric-unit"> tok/s</span>${outside?' ↓':''}</span>`);
+    }
+    if (detail && Number.isFinite(p.decode)) {
+      chunks.push(`<span class="perf-decode" title="扣除等待首块的时间，按首块含 1 个 Token 估算">首 Token 后生成速度 ≈ ${p.decode.toFixed(1)} tok/s</span>`);
+    }
+    return chunks.length ? `<span class="${detail?'perf-detail':'perf-cells'}">${chunks.join('')}</span>` : '';
+  }
+
+  function modelReference(metrics) {
+    if (!metrics.length) return '';
+    const groups=new Map(metrics.map(p => [JSON.stringify([p.model,p.refs]),p]));
+    const lines=[], sources=new Set();
+    for (const p of groups.values()) {
+      const {refs,low,high,slow,fast}=bounds(p);
+      const model=esc(p.model);
+      if (!refs.length) { lines.push(model+' · 暂无竞品参考'); continue }
+      lines.push(`${model} <span class="ref-range">首 Token ${fmt(low)}–${fmt(high)} · 吞吐 ${slow}–${fast} tok/s</span>`);
+      for (const ref of refs) {
+        const values=ref.samples.map(([ms,rate],i)=>esc(MODEL_REFERENCES.providers[i])+' '+fmt(ms)+' / '+rate+' tok/s');
+        sources.add(`<p><a href="${esc(ref.url)}" target="_blank" rel="noopener noreferrer">${esc(ref.name)} ↗</a>　${values.join(' · ')}</p>`);
+      }
+    }
+    return `<details class="perf-reference">
+      <summary>模型服务参考　${lines.join('<br>')}</summary>
+      <div>${sources.size?`<p>参考 OpenRouter 在 ${esc(MODEL_REFERENCES.date)} 展示的同系列常规端点范围。↑ 表示首 Token 等待高于上界，↓ 表示吞吐低于下界。两者均不计为执行失败。</p>`:''}
+      ${[...sources].join('')}
+      <p>首Token延迟按请求发出至首个响应块到达的时间估算，可能早于可见正文。排队、网络和<a href="https://docs.nvidia.com/nim/benchmarking/llm/metrics" target="_blank" rel="noopener noreferrer">未缓存的输入长度</a>都会影响等待时间。可在执行详情核对输入量和缓存命中量。</p>
+      <p><a href="${esc(MODEL_REFERENCES.method)}" target="_blank" rel="noopener noreferrer">全程吞吐</a>用输出 Token 数除以请求总秒数，包含等待首块的时间。详情中首 Token 后的生成速度按首块含 1 个 Token 估算。</p></div>
+    </details>`;
+  }
+
+  function usageBits(u) {
+    if (!u) return {counts:'',total:''};
+    const show=n=>timed(n)?n:'未记录';
+    const split=timed(u.cached)&&timed(u.fresh)&&u.prompt===u.cached+u.fresh
+      ? `（未缓存 ${u.fresh}，缓存命中 ${u.cached}）`:'';
+    return {
+      counts:`<span class="sub inline">输入 ${show(u.prompt??u.fresh)}${split} | 推理 ${show(u.reasoning)} | 输出 ${show(u.output)}</span>`,
+      total:`<span class="pill${timed(u.total)?'':' miss'}">总消耗 ${show(u.total)}</span>`
+    };
+  }
+
   function stageRow(s, ms, extent) {
     const type = s.kind === 'tool' ? 'tool' : s.kind === 'prep' ? 'before-request' :
       s.kind === 'approval' ? 'approval' : 'model';
     const label = (type === 'approval' ? '↳ ' : '') + esc(s.name);
     const bad = s.failed ? '<span class="bad">失败</span>' : '';
+    const perf = !s.estimated && !s.failed ? s.perf : null;
+    const cells = performanceValues(perf);
     if (!extent || !timed(s.ms) || !Number.isSafeInteger(s.start)) {
       return `<div class="trace-row ${type}"><span class="module"><span>${label}</span>${bad}</span>
-        <span class="track"></span><span class="duration">${fmt(s.ms,'')}</span><span class="ratio"></span></div>`;
+        <span class="track"></span>${cells}<span class="duration">${fmt(s.ms,'')}</span><span class="ratio"></span></div>`;
     }
     const {pct, style} = share(s.ms, ms);
     const start = Math.max(0, Math.min(ms, s.start));
@@ -1102,11 +1208,18 @@ document.querySelectorAll("details.body").forEach(function (node) {
     if (s.estimated) title = '相邻事件间隔估算，可能含准备和等待时间 · ' + title;
     if (type === 'before-request') title = `从本轮开始到首个模型请求发起共 ${s.ms} ms，日志未记录具体操作。`;
     const tag = s.estimated ? '<span class="estimate-tag">估算</span>' : '';
+    let split = '';
+    if (end>start && timed(perf?.ttftMs)) {
+      const boundary=Math.min(end,Math.max(start,s.start+perf.ttftMs));
+      split=';--first:'+((boundary-start)*100/(end-start)).toFixed(5)+'%';
+      title+=' · 首 Token 约 '+perf.ttftMs+' ms';
+    }
+    if (Number.isFinite(perf?.throughput)) title+=' · 全程吞吐 '+perf.throughput.toFixed(1)+' tok/s';
     const bar = end > start ?
-      `<i style="left:${(100 * start / extent).toFixed(5)}%;width:${(100 * (end-start) / extent).toFixed(5)}%"></i>` : '';
+      `<i style="left:${(100 * start / extent).toFixed(5)}%;width:${(100 * (end-start) / extent).toFixed(5)}%${split}"></i>` : '';
     return `<div class="trace-row ${type}${s.estimated ? ' estimated' : ''}" title="${title}" style="${style}">
       <span class="module"><span>${label}</span>${tag}${bad}</span>
-      <span class="track">${bar}</span><span class="duration">${fmt(s.ms)}</span><span class="ratio heat">${pct}</span>
+      <span class="track">${bar}</span>${cells}<span class="duration">${fmt(s.ms)}</span><span class="ratio heat">${pct}</span>
     </div>`;
   }
 
@@ -1124,11 +1237,17 @@ document.querySelectorAll("details.body").forEach(function (node) {
       const reason = extent ? '未记录单次调用耗时' : '本轮起止时间不完整，无法计算占比';
       return `<div class="timeline empty">执行时间轴 <span>${reason}</span>${pre}${post}</div>`;
     }
-    return `<section class="timeline" id="timeline-${index}" aria-label="第 ${index} 轮执行时间轴">
-      <div class="trace-head"><h3>执行时间轴 <small>${calls.length ? calls.length + ' 次调用' : '仅记录事件'}</small></h3>${peak}</div>
+    const metrics=calls.filter(s=>s.perf && !s.failed && !s.estimated).map(s=>s.perf);
+    const legend=metrics.some(p=>timed(p.ttftMs))?
+      '<span class="perf-key"><span>首Token延迟</span><span>模型生成</span></span>':'';
+    const header=metrics.length?
+      '<span class="metric-head">首Token延迟</span><span class="metric-head">全程吞吐 tok/s</span>':'';
+    return `<section class="timeline${metrics.length?' has-perf':''}" id="timeline-${index}" aria-label="第 ${index} 轮执行时间轴">
+      <div class="trace-head"><h3>执行时间轴 <small>${calls.length ? calls.length + ' 次调用' : '仅记录事件'}</small></h3>${legend}${peak}</div>
+      ${modelReference(metrics)}
       <div class="trace-scroll" style="--intervals:${count}">
         <div class="trace-row axis"><span>执行阶段</span><span class="ticks${wide}">${ticks}</span>
-          <span class="duration">耗时</span><span class="ratio">占本轮</span></div>
+          ${header}<span class="duration">耗时</span><span class="ratio">占本轮</span></div>
         ${pre}${t.stages.map(s => stageRow(s,t.ms,extent)).join('')}${post}
       </div></section>`;
   }
@@ -1191,20 +1310,23 @@ document.querySelectorAll("details.body").forEach(function (node) {
     const calls = t.stages.filter(isCall);
     for (let i=0; i<calls.length; i++) {
       const s = calls[i];
+      const {counts,total} = usageBits(s.usage);
+      const performance = performanceValues(s.perf,true);
       if (s.kind === 'tool') {
         blocks.push(tool(s,t.ms));
       } else if (s.kind === 'reply') {
         blocks.push(`<div class="lvl lvl-reply"><div class="row"><span class="name">回复</span>
-          ${failure(s)}<span class="muted-line">原文已隐藏</span><span class="pills">${pill(s,t.ms)}</span></div></div>`);
+          ${failure(s)}${counts}<span class="pills">${total}${pill(s,t.ms)}</span>${performance}</div>
+          <span class="muted-line">原文已隐藏</span></div>`);
       } else {
         const tools = [];
         while (calls[i+1]?.kind === 'tool') tools.push(tool(calls[++i],t.ms));
         blocks.push(`<div class="lvl lvl-model"><div class="row">
-          <span class="name">${esc(s.name)}</span>${failure(s)}</div>
+          <span class="name">${esc(s.name)}</span>${failure(s)}${counts}${total}</div>
           <div class="lvl lvl-said"><div class="row">
             <span class="name">模型输出</span>
             <span class="muted-line">${s.failed ? '请求失败' : '原文已隐藏'}</span>
-            ${pill(s,t.ms)}</div></div>${tools.join('')}</div>`);
+            ${performance}${pill(s,t.ms)}</div></div>${tools.join('')}</div>`);
       }
     }
     if (timed(t.post) && !calls.some(s => s.kind === 'reply')) {
@@ -1257,6 +1379,7 @@ document.querySelectorAll("details.body").forEach(function (node) {
   const $=id=>document.getElementById(id);
   const frame=$('auth'), app=$('app'), version=$('version'), list=$('sessions'), detail=$('detail');
   const message=$('sync-message'), update=$('log-update'), waiting=$('waiting');
+  const benchmarks=new Map();
   let payload=null, state=null, lastContact=0, current='', ready=false;
   if(window.self!==window.top) return;
   if(location.search) history.replaceState(null,'',location.pathname+location.hash);
@@ -1319,6 +1442,11 @@ document.querySelectorAll("details.body").forEach(function (node) {
     }else{
       detail.replaceChildren();
       window.renderList(list,sessions,env);
+      const note=list.querySelector('.note');
+      if(note){
+        if(!benchmarks.has(env)) benchmarks.set(env,$('bench-template').content.firstElementChild.cloneNode(true));
+        note.after(benchmarks.get(env));
+      }
       if(same) window.scrollTo(0,lastY);
     }
   }
@@ -1329,6 +1457,7 @@ document.querySelectorAll("details.body").forEach(function (node) {
   }
   function reset(){
     payload=null;state=null;current='';
+    benchmarks.clear();
     detail.replaceChildren(); list.replaceChildren(); $('links').replaceChildren();
     app.hidden=true;frame.hidden=false;
     document.body.classList.add('signin');
