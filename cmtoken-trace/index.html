@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-k2USv3vb86oIn7KD4+Q4Jz14e4oOPNKOoXwiEo/C0Yk=' 'sha256-L0gTZ8uFviGvSn70T11IGCYnjzhj0IuWZvAf440ZDOw=' 'sha256-mBsNPb5J0LIivswItMJ1ljmjRmsCsMuYrLUYyU2VeDY='; style-src 'unsafe-inline'; frame-src 'self'; connect-src https://cf233a7ed696b0.app.lhr.life; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-85McCyETISFmyMGrWB8LflJGgGdDSKk0f0D6Ahn6Kw0=' 'sha256-L0gTZ8uFviGvSn70T11IGCYnjzhj0IuWZvAf440ZDOw=' 'sha256-mBsNPb5J0LIivswItMJ1ljmjRmsCsMuYrLUYyU2VeDY='; style-src 'unsafe-inline'; frame-src 'self'; connect-src https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/cmtoken-trace-route/route.json https://api.github.com/repos/chenjw269/chenjw269.github.io/contents/route.json https://*.lhr.life/view https://*.lhr.rocks/view; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>CMToken轨迹分析</title>
 <link rel="canonical" href="https://chenjw269.github.io/cmtoken-trace/">
 <style id="detail-css">
@@ -1011,7 +1011,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
 // 中转地址仅处理 JWE，不能设置登录页或返回可执行的登录脚本。
 (() => {
   'use strict';
-  const config = {"url":"https://cf233a7ed696b0.app.lhr.life","spki":"MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA0lx8cQzL6/kClbI4vBqS+a6p3JGsQru8fZ3MXTU163ep3i0maPFXpnJVMah3y9ui4o89gPWp8l7SPbrLJk9IrcF33JQNOp9nkQgQ73kiA5Wn+XBU/P+hLaPTGZk5CGlt/GEgFmwTsvZ21LHOMX/3hKTiZQYb1RsquQDWBeb48T6M8jFsh5O2GDNfbMfXQCkh9A9uxXhOyiJupmASw7webUZrBbGMa8RDKYab0HIYEKvCVqjwx4a/hAjClcQghHRMrT2P6RZ+X8BNzryQ/m/t0qfC3xN/zS7fgF+TmdNuIxEKVMBov5+DqPe+7NzoNtvsPdZeCn5NAN4/RtVIlp+pGb/3RF2+4LxT3GfJH43DZog6ZXLLynIFVxwBKMHLw1ohBV/zYCbV5OSy9+TMCHWqnmNSL+Zejq4aXz/FTDKwmQrvJSXAuZtKZw7nxnUrGM28q+5z79pA5yrdj+09f6D7wBBbic2x/BkrDimXBY2k4a6KMC+lI+kyDjDU+L287APXAgMBAAE="};
+  const config = {"verify":"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEj1gWPAD7yKOD+QPMGLdKPKE53R4gXhCR65JUU5qqHSfZvm5Cede1UfceWQueadc2TlRwFopkW1BXuyhqkoRGcA=="};
   const enc = new TextEncoder(), dec = new TextDecoder();
   const b64 = bytes => btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
   function bytes(text) {
@@ -1022,8 +1022,55 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
   }
   const requestHeader = b64(enc.encode('{"alg":"RSA-OAEP-256","enc":"A256GCM"}'));
   const answerHeader = b64(enc.encode('{"alg":"dir","enc":"A256GCM","zip":"DEF"}'));
-  const remote = crypto.subtle.importKey('spki',bytes(config.spki),
-    {name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);
+  // 仅从本仓库读取地址。验证签名后才接受新的临时地址和本次进程的公钥。
+  const raw='https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/cmtoken-trace-route/route.json';
+  const api='https://api.github.com/repos/chenjw269/chenjw269.github.io/contents/route.json?ref=cmtoken-trace-route';
+  const trust=crypto.subtle.importKey('spki',bytes(config.verify),{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+  const cachedRoute='cmtoken-trace/signed-route-v1';
+  let current=null, refreshAt=0, pendingRoute=null;
+  async function validated(info){
+    if(!info || typeof info.url!=='string' || !/^https:\/\/[a-z0-9-]+(?:\.app)?\.lhr\.(?:life|rocks)$/.test(info.url)
+       || typeof info.spki!=='string' || !/^[A-Za-z0-9+/]{450,625}={0,2}$/.test(info.spki)
+       || typeof info.signature!=='string' || info.signature.length!==88) throw new Error('unknown route');
+    const signed=enc.encode(info.url+'\n'+info.spki);
+    if(!(await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},await trust,bytes(info.signature),signed)))
+      throw new Error('unsigned route');
+    return {url:info.url,spki:info.spki,signature:info.signature};
+  }
+  async function lookup(force){
+    const version=force? Date.now(): Math.floor(Date.now()/30000);
+    for(const path of [raw+'?v='+version,api+'&v='+version]){
+      try{
+        const response=await fetch(path,{method:'GET',cache:'no-store',redirect:'error',credentials:'omit',
+          referrerPolicy:'no-referrer',signal:AbortSignal.timeout(7000),
+          headers:{Accept:'application/vnd.github.raw+json'}});
+        if(!response.ok)continue;
+        const text=await response.text();
+        if(text.length>2048)continue;
+        const route=await validated(JSON.parse(text));
+        if(force && route.signature===current?.signature)continue;
+        current=route;
+        refreshAt=Date.now()+180000;
+        try{localStorage.setItem(cachedRoute,JSON.stringify(route))}catch{}
+        return current;
+      }catch{}
+    }
+    if(!current){
+      try{current=await validated(JSON.parse(localStorage.getItem(cachedRoute)))}catch{}
+    }
+    if(!current)throw new Error('route unavailable');
+    refreshAt=Date.now()+30000;
+    return current;
+  }
+  async function routeForRequest(force=false){
+    if(!force && current && Date.now()<refreshAt) return current;
+    if(!pendingRoute)pendingRoute=lookup(force).finally(()=>{pendingRoute=null});
+    return pendingRoute;
+  }
+  // 进入登录页时即检查当前地址，不传送账号信息。
+  routeForRequest().catch(()=>{});
+
+  const identity=config.verify || config.url;
   const aes = (key,op) => crypto.subtle.importKey('raw',key,'AES-GCM',false,[op]);
   const random = n => crypto.getRandomValues(new Uint8Array(n));
   const keyName = 'cmtoken-trace/session-v1';
@@ -1031,7 +1078,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
   function read() {
     try {
       const saved=JSON.parse(localStorage.getItem(keyName));
-      if(saved && saved.until>Date.now() && saved.endpoint===config.url) {
+      if(saved && saved.until>Date.now() && saved.endpoint===identity) {
         token=saved.session;expires=saved.until;
       } else if(saved) localStorage.removeItem(keyName);
     } catch {}
@@ -1041,10 +1088,23 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     expires=value?Date.now()+300000:0;
     try {
       if (!value) localStorage.removeItem(keyName);
-      else localStorage.setItem(keyName,JSON.stringify({until:expires,session:value,endpoint:config.url}));
+      else localStorage.setItem(keyName,JSON.stringify({until:expires,session:value,endpoint:identity}));
     } catch {}
   }
   async function call(action, fields={}, session=token) {
+    const route=await routeForRequest();
+    try {
+      return await exchange(route,action,fields,session);
+    } catch(error) {
+      if(!config.verify || error.message==='clock') throw error;
+      const next=await routeForRequest(true);
+      if(next.signature===route.signature || action==='update')throw error;
+      return exchange(next,action,fields,session);
+    }
+  }
+  async function exchange(route,action,fields,session) {
+    const remote=crypto.subtle.importKey('spki',bytes(route.spki),
+      {name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);
     const key=random(32), reply=random(32), iv=random(12);
     const request = {action, ...fields, session, reply:b64(reply), at:Math.floor(Date.now()/1000)};
     const wrapped = await crypto.subtle.encrypt({name:'RSA-OAEP'},await remote,key);
@@ -1053,7 +1113,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
       enc.encode(JSON.stringify(request))));
     const envelope = [requestHeader,b64(new Uint8Array(wrapped)),b64(iv),
       b64(cipher.slice(0,-16)),b64(cipher.slice(-16))].join('.');
-    const response = await fetch(config.url+'/view',{
+    const response = await fetch(route.url+'/view',{
       method:'POST',mode:'cors',credentials:'omit',redirect:'error',
       headers:{'Content-Type':'text/plain'},cache:'no-store',referrerPolicy:'no-referrer',
       body:envelope,signal:AbortSignal.timeout(action==='detail'?240000:action==='status'||action==='update'?90000:24000)
