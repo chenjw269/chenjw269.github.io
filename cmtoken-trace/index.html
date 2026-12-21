@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4T/AWuZoMfCQlAC1rCkhlfvHSKtyVX0pfUVvAbDKE78='; style-src 'unsafe-inline'; frame-src https://127.0.0.1:8765; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aVbsYehNv/sNtyzyrFt7hfHv3hlnTap8rxYVd0iShkk='; style-src 'unsafe-inline'; frame-src https://127.0.0.1:8765; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>CMToken轨迹分析</title>
 <link rel="canonical" href="https://chenjw269.github.io/cmtoken-trace/">
 <style>
@@ -505,22 +505,7 @@ tr.kind-cron td:first-child { box-shadow: inset 3px 0 0 #d97706; }
   background-color: var(--heat, #cfd8e6);
   box-shadow: inset 0 0 0 1px rgba(27, 77, 157, .23);
 }
-.trace-row.marker { color: #68509b; background: #fbfaff; min-height: 34px; }
-.timeline.empty .marker { width: 100%; }
-.timeline.empty .marker .track { visibility: hidden; }
-.marker .module::before, .approval .module::before { display: none; }
-.marker .module { overflow-wrap: anywhere; }
-.marker .track i {
-  width: 8px;
-  height: 8px;
-  transform: translateX(-50%) rotate(45deg);
-  background: #805eb7;
-  border-radius: 1px;
-  box-shadow: none;
-}
-.marker .track span { position: absolute; white-space: nowrap; font-weight: 500; font-size: 12px; }
-.marker .event-time { grid-column: 3 / 5; font-weight: 500; text-align: right; font-size: 12px; }
-.marker .event-time::before { content: "时刻 "; }
+.approval .module::before { display: none; }
 .approval .module { color: #925312; }
 .approval .track i { height: 10px; background: #f6c77d; box-shadow: inset 0 0 0 1px #d69338; }
 .duration { text-align: right; }
@@ -551,8 +536,6 @@ tr.kind-cron td:first-child { box-shadow: inset 3px 0 0 #d97706; }
   .lvl-model > .row .sub.inline, .lvl-reply > .row .sub.inline { flex-basis: 100%; order: 1; }
   .lvl-said .muted-line { order: 1; flex-basis: 100%; }
   .lvl-said > .row, .lvl-model > .row, .lvl-reply > .row { row-gap: 4px; }
-  .marker .event-time::before { content: ""; }
-  .marker .module, .marker .track span { font-size: 11px; }
   .audit :is(th,td) { padding: 7px; }
   .trace-row { grid-template-columns: 26% minmax(0, 1fr) 52px 49px; gap: 5px; font-size: 12px; padding: 0 5px; }
   .module { gap: 4px; flex-wrap: wrap; }
@@ -604,7 +587,6 @@ tr.kind-cron td:first-child { box-shadow: inset 3px 0 0 #d97706; }
   }
   .trace-row .duration { grid-column: 5; }
   .trace-row .ratio { grid-column: 6; }
-  .marker .event-time { grid-column: 3 / -1; }
   .perf-cells { display: contents; }
   .perf-cells .metric-name, .perf-cells .metric-unit { display: none; }
   .perf-cells > span, .metric-head { text-align: right; }
@@ -682,6 +664,7 @@ header.top .nav { flex-wrap:wrap; gap:8px 15px; }
 body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#f3f6fa;min-height:100dvh}
 #links{display:contents}
 #auth{border:0;width:100%;height:100vh;height:100dvh;display:block}
+#trace-content{border:0;width:100%;height:70vh;display:block}
 #waiting{display:grid;place-items:center;min-height:100dvh;padding:20px;color:#365578}
 #offline{width:min(100%,475px);background:white;border:1px solid #dbe5f2;border-radius:16px;padding:30px;box-shadow:0 12px 40px #203e6810}
 #offline h1{font-size:21px;color:#162e50;margin:0 0 24px}
@@ -736,34 +719,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     <div id="detail" hidden></div>
   </main>
 </div>
-<script>function labelDetails(node) {
-  var summary = node.querySelector(":scope > summary");
-  if (summary) summary.textContent = node.open ? "收起" : "展开";
-}
-function toggleAll(btn) {
-  var open = btn.getAttribute("data-open") !== "1";
-  document.querySelectorAll("details").forEach(function (node) {
-    node.open = open;
-    if (node.classList.contains("body")) labelDetails(node);
-  });
-  btn.setAttribute("data-open", open ? "1" : "0");
-  btn.textContent = open ? "全部收起" : "全部展开";
-}
-function initDetail(){ const eventFilter = document.getElementById("event-filter");
-if (eventFilter) {
-  eventFilter.addEventListener("change", function () {
-    document.querySelectorAll(".audit tr[data-event]").forEach(function (row) {
-      row.hidden = !!this.value && row.dataset.event !== this.value;
-    }, this);
-    document.querySelector(".audit-scroll").scrollTop = 0;
-  });
-}
-document.querySelectorAll("details.body").forEach(function (node) {
-  labelDetails(node);
-  node.addEventListener("toggle", function () { labelDetails(node); });
-});
-}
-(function () {
+<script>(function () {
   var box = document.querySelector(".float-acts");
   if (!box) return;
   var btn = box.querySelector("button");
@@ -818,7 +774,6 @@ document.querySelectorAll("details.body").forEach(function (node) {
   });
 })();
 
-const MODEL_REFERENCES = {"date": "2026-12-21", "method": "https://openrouter.ai/blog/insights/evaluate-llm-provider-performance/", "providers": ["DeepInfra", "Parasail", "SiliconFlow"], "refs": {"deepseek/deepseek-v4-flash": {"name": "DeepSeek V4 Flash 0423", "url": "https://openrouter.ai/deepseek/deepseek-v4-flash", "samples": [[440, 147], [1330, 83], [1550, 38]]}, "deepseek/deepseek-v4-flash-0731": {"name": "DeepSeek V4 Flash 0731", "url": "https://openrouter.ai/deepseek/deepseek-v4-flash-0731", "samples": [[320, 140], [300, 117], [1820, 19]]}, "deepseek/deepseek-v4.1-flash-1017": {"name": "DeepSeek V4.1 Flash 1017", "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017", "samples": [[380, 170], [590, 249], [860, 70]]}, "qwen/qwen3.6-35b-a3b": {"name": "Qwen3.6 35B A3B", "url": "https://openrouter.ai/qwen/qwen3.6-35b-a3b", "samples": [[400, 42], [460, 150], [730, 54]]}, "z-ai/glm-5.3-flash": {"name": "GLM-5.3-Flash", "url": "https://openrouter.ai/z-ai/glm-5.3-flash", "samples": [[550, 114], [510, 80], [1670, 54]]}}};
 // Match the local viewer's render_index layout using the shared snapshot only.
 (() => {
   'use strict';
@@ -1004,316 +959,50 @@ const MODEL_REFERENCES = {"date": "2026-12-21", "method": "https://openrouter.ai
   };
 })();
 
-/* Shareable counterpart of render_session_page, using the same classes and stylesheet. */
+// GitHub Pages 保留导航和展开按钮。本机渲染原文，消息只包含布局与折叠状态。
 (() => {
   'use strict';
-  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  })[c]);
-  const timed = n => Number.isSafeInteger(n) && n >= 0;
-  const fmt = (ms, empty = '未记录') => !timed(ms) ? empty :
-    ms < 1000 ? ms + 'ms' : +(ms / 1000).toFixed(2) + 's';
-  const offset = ms => Number.isSafeInteger(ms) ? (ms >= 0 ? '+' : '−') + fmt(Math.abs(ms)) : '';
-  const isCall = s => ['model', 'reply', 'tool'].includes(s.kind);
-  const failure = s => s.failed ? '<span class="flag bad">失败</span>' : '';
-
-  function share(ms, total) {
-    if (!timed(ms) || !timed(total) || !total || ms > total) return {pct:'—', style:''};
-    const r = ms / total;
-    const pct = r > 0 && r < .001 ? '&lt;0.1%' :
-      r >= .9995 && r < 1 ? '&gt;99.9%' : (r * 100).toFixed(1) + '%';
-    const w = r ** .55;
-    const rgb = [226,239,255].map((a,i) => Math.round(a + ([19,60,142][i] - a) * w));
-    return {pct, style:`--heat:rgb(${rgb.join(',')});--fg:${w >= .68 ? '#fff' : '#0a1b36'}`};
-  }
-
-  function pill(s, total, turn = false) {
-    if (!timed(s.ms)) return turn ? '<span class="pill miss">本轮耗时未记录</span>' : '';
-    const {pct, style} = share(s.ms, total);
-    const label = turn ? '本轮 ' : s.estimated ? '估算 ' : '';
-    const subject = turn ? '占会话' : '占本轮';
-    const note = s.estimated ? '相邻事件间隔估算，可能含准备和等待时间 · ' : '';
-    return `<span class="pill heat" style="${style}" title="${note}${s.ms} ms · ${subject} ${pct}">
-      ${label}${fmt(s.ms)} <span class="pct">${style ? (turn ? '占会话 ' : '') + pct : '占比未知'}</span></span>`;
-  }
-
-  function axis(ms) {
-    if (!timed(ms) || !ms) return {extent:0, count:1, ticks:''};
-    const steps = [1,2,5,10,20,50,100,200,250,500,1000,2000,5000,10000,15000,20000,30000,
-      60000,90000,120000,180000,300000,600000,900000,1200000,1800000];
-    const step = steps.find(s => s * 5 >= ms) || Math.ceil(ms / 18000000) * 3600000;
-    const count = Math.ceil(ms / step);
-    const ticks = Array.from({length:count + 1}, (_,i) => {
-      const label = step >= 1000 ? i * step / 1000 + 's' : i * step + 'ms';
-      return `<span style="left:${(i / count * 100).toFixed(6)}%">${label}</span>`;
-    }).join('');
-    return {extent:count * step, count, ticks};
-  }
-
-  // The snapshot records relative offsets only. Avoid inferring absolute turn timestamps.
-  function marker(name, ms, extent) {
-    if (!timed(ms)) return '';
-    const x = extent ? Math.min(100, ms / extent * 100) : 0;
-    const side = x < 50 ? 'left' : 'right';
-    const inset = Math.min(x, 100 - x);
-    const point = extent ? `<i style="left:${x.toFixed(5)}%"></i>
-      <span style="${side}:calc(${inset.toFixed(5)}% + 10px)">${offset(ms)}</span>` : '';
-    return `<div class="trace-row marker" title="${esc(name)} · 本轮 +${ms} ms">
-      <span class="module">${esc(name)}</span><span class="track">${point}</span>
-      ${extent ? '' : `<span class="event-time">${offset(ms)}</span>`}</div>`;
-  }
-
-  // Only the local backend sees the log. The bundle contains public provider snapshots.
-  function bounds(p) {
-    const refs = (p.refs || []).filter(slug => Object.hasOwn(MODEL_REFERENCES.refs, slug))
-      .map(slug => MODEL_REFERENCES.refs[slug]);
-    const samples = refs.flatMap(r => r.samples);
-    const times = samples.map(row => row[0]), rates = samples.map(row => row[1]);
-    return {refs, low:Math.min(...times), high:Math.max(...times),
-      slow:Math.min(...rates), fast:Math.max(...rates)};
-  }
-
-  function performanceValues(p, detail=false) {
-    if (!p) return '';
-    const {refs,high,slow} = bounds(p);
-    const chunks=[];
-    if (timed(p.ttftMs)) {
-      const outside=refs.length && p.ttftMs>high;
-      const value=outside && fmt(p.ttftMs)===fmt(high) ? p.ttftMs+'ms' : fmt(p.ttftMs);
-      const hint='以首个响应块的到达时间估算，可能包括排队、输入处理和网络传输' +
-        (refs.length ? ' · 参考上界 '+fmt(high) : '');
-      chunks.push(`<span class="perf-first${outside?' outside':''}" title="${hint}"><span class="metric-name">首Token延迟 </span>${value}${outside?' ↑':''}</span>`);
-    }
-    if (Number.isFinite(p.throughput)) {
-      const outside=refs.length && p.throughput<slow;
-      const rate=p.throughput.toFixed(1);
-      const value=outside && rate===slow.toFixed(1) ? '&lt;'+slow : rate;
-      const hint='输出 Token 数 ÷ 请求总秒数，包含首块等待' +
-        (refs.length ? ' · 参考下界 '+slow+' tok/s' : '');
-      chunks.push(`<span class="perf-rate${outside?' outside':''}" title="${hint}"><span class="metric-name">全程吞吐 </span>${value}<span class="metric-unit"> tok/s</span>${outside?' ↓':''}</span>`);
-    }
-    if (detail && Number.isFinite(p.decode)) {
-      chunks.push(`<span class="perf-decode" title="扣除等待首块的时间，按首块含 1 个 Token 估算">首 Token 后生成速度 ≈ ${p.decode.toFixed(1)} tok/s</span>`);
-    }
-    return chunks.length ? `<span class="${detail?'perf-detail':'perf-cells'}">${chunks.join('')}</span>` : '';
-  }
-
-  function modelReference(metrics) {
-    if (!metrics.length) return '';
-    const groups=new Map(metrics.map(p => [JSON.stringify([p.model,p.refs]),p]));
-    const lines=[], sources=new Set();
-    for (const p of groups.values()) {
-      const {refs,low,high,slow,fast}=bounds(p);
-      const model=esc(p.model);
-      if (!refs.length) { lines.push(model+' · 暂无竞品参考'); continue }
-      lines.push(`${model} <span class="ref-range">首 Token ${fmt(low)}–${fmt(high)} · 吞吐 ${slow}–${fast} tok/s</span>`);
-      for (const ref of refs) {
-        const values=ref.samples.map(([ms,rate],i)=>esc(MODEL_REFERENCES.providers[i])+' '+fmt(ms)+' / '+rate+' tok/s');
-        sources.add(`<p><a href="${esc(ref.url)}" target="_blank" rel="noopener noreferrer">${esc(ref.name)} ↗</a>　${values.join(' · ')}</p>`);
-      }
-    }
-    return `<details class="perf-reference">
-      <summary>模型服务参考　${lines.join('<br>')}</summary>
-      <div>${sources.size?`<p>参考 OpenRouter 在 ${esc(MODEL_REFERENCES.date)} 展示的同系列常规端点范围。↑ 表示首 Token 等待高于上界，↓ 表示吞吐低于下界。两者均不计为执行失败。</p>`:''}
-      ${[...sources].join('')}
-      <p>首Token延迟按请求发出至首个响应块到达的时间估算，可能早于可见正文。排队、网络和<a href="https://docs.nvidia.com/nim/benchmarking/llm/metrics" target="_blank" rel="noopener noreferrer">未缓存的输入长度</a>都会影响等待时间。可在执行详情核对输入量和缓存命中量。</p>
-      <p><a href="${esc(MODEL_REFERENCES.method)}" target="_blank" rel="noopener noreferrer">全程吞吐</a>用输出 Token 数除以请求总秒数，包含等待首块的时间。详情中首 Token 后的生成速度按首块含 1 个 Token 估算。</p></div>
-    </details>`;
-  }
-
-  function usageBits(u) {
-    if (!u) return {counts:'',total:''};
-    const show=n=>timed(n)?n:'未记录';
-    const split=timed(u.cached)&&timed(u.fresh)&&u.prompt===u.cached+u.fresh
-      ? `（未缓存 ${u.fresh}，缓存命中 ${u.cached}）`:'';
-    return {
-      counts:`<span class="sub inline">输入 ${show(u.prompt??u.fresh)}${split} | 推理 ${show(u.reasoning)} | 输出 ${show(u.output)}</span>`,
-      total:`<span class="pill${timed(u.total)?'':' miss'}">总消耗 ${show(u.total)}</span>`
-    };
-  }
-
-  function stageRow(s, ms, extent) {
-    const type = s.kind === 'tool' ? 'tool' : s.kind === 'prep' ? 'before-request' :
-      s.kind === 'approval' ? 'approval' : 'model';
-    const label = (type === 'approval' ? '↳ ' : '') + esc(s.name);
-    const bad = s.failed ? '<span class="bad">失败</span>' : '';
-    const perf = !s.estimated && !s.failed ? s.perf : null;
-    const cells = performanceValues(perf);
-    if (!extent || !timed(s.ms) || !Number.isSafeInteger(s.start)) {
-      return `<div class="trace-row ${type}"><span class="module"><span>${label}</span>${bad}</span>
-        <span class="track"></span>${cells}<span class="duration">${fmt(s.ms,'')}</span><span class="ratio"></span></div>`;
-    }
-    const {pct, style} = share(s.ms, ms);
-    const start = Math.max(0, Math.min(ms, s.start));
-    const end = Math.min(ms, Math.max(start, s.start + s.ms));
-    const signed = n => (n >= 0 ? '+' : '') + n;
-    let title = `${label} · 起点 ${signed(s.start)} ms · 终点 ${signed(s.start+s.ms)} ms · 耗时 ${s.ms} ms · 占本轮 ${pct}`;
-    if (s.estimated) title = '相邻事件间隔估算，可能含准备和等待时间 · ' + title;
-    if (type === 'before-request') title = `从本轮开始到首个模型请求发起共 ${s.ms} ms，日志未记录具体操作。`;
-    const tag = s.estimated ? '<span class="estimate-tag">估算</span>' : '';
-    let split = '';
-    if (end>start && timed(perf?.ttftMs)) {
-      const boundary=Math.min(end,Math.max(start,s.start+perf.ttftMs));
-      split=';--first:'+((boundary-start)*100/(end-start)).toFixed(5)+'%';
-      title+=' · 首 Token 约 '+perf.ttftMs+' ms';
-    }
-    if (Number.isFinite(perf?.throughput)) title+=' · 全程吞吐 '+perf.throughput.toFixed(1)+' tok/s';
-    const bar = end > start ?
-      `<i style="left:${(100 * start / extent).toFixed(5)}%;width:${(100 * (end-start) / extent).toFixed(5)}%${split}"></i>` : '';
-    return `<div class="trace-row ${type}${s.estimated ? ' estimated' : ''}" title="${title}" style="${style}">
-      <span class="module"><span>${label}</span>${tag}${bad}</span>
-      <span class="track">${bar}</span>${cells}<span class="duration">${fmt(s.ms)}</span><span class="ratio heat">${pct}</span>
-    </div>`;
-  }
-
-  function timeline(t, index) {
-    const {extent, count, ticks} = axis(t.ms);
-    const wide = extent < count * 1000 || extent >= 1000000 ? ' long-labels' : '';
-    const calls = t.stages.filter(isCall);
-    const longest = calls.reduce((a,s) => timed(s.ms) && s.ms > (a?.ms || 0) ? s : a, null);
-    const caption = calls.some(s => !timed(s.ms)) ? '已计时调用中最长' : '最耗时';
-    const peak = extent && longest ? `<span class="peak">${caption}<b>${esc(longest.name)}</b>
-      ${longest.estimated ? '估算 ' : ''}${fmt(longest.ms)} · ${share(longest.ms,t.ms).pct}</span>` : '';
-    const pre = marker('pre_llm_call',t.pre,extent);
-    const post = marker('post_llm_call',t.post,extent);
-    if (!t.stages.length && (!extent || !(pre || post))) {
-      const reason = extent ? '未记录单次调用耗时' : '本轮起止时间不完整，无法计算占比';
-      return `<div class="timeline empty">执行时间轴 <span>${reason}</span>${pre}${post}</div>`;
-    }
-    const metrics=calls.filter(s=>s.perf && !s.failed && !s.estimated).map(s=>s.perf);
-    const legend=metrics.some(p=>timed(p.ttftMs))?
-      '<span class="perf-key"><span>首Token延迟</span><span>模型生成</span></span>':'';
-    const header=metrics.length?
-      '<span class="metric-head">首Token延迟</span><span class="metric-head">全程吞吐 tok/s</span>':'';
-    return `<section class="timeline${metrics.length?' has-perf':''}" id="timeline-${index}" aria-label="第 ${index} 轮执行时间轴">
-      <div class="trace-head"><h3>执行时间轴 <small>${calls.length ? calls.length + ' 次调用' : '仅记录事件'}</small></h3>${legend}${peak}</div>
-      ${modelReference(metrics)}
-      <div class="trace-scroll" style="--intervals:${count}">
-        <div class="trace-row axis"><span>执行阶段</span><span class="ticks${wide}">${ticks}</span>
-          ${header}<span class="duration">耗时</span><span class="ratio">占本轮</span></div>
-        ${pre}${t.stages.map(s => stageRow(s,t.ms,extent)).join('')}${post}
-      </div></section>`;
-  }
-
-  function stageTable(turns) {
-    const rows = [];
-    turns.forEach((t,i) => {
-      const append = (name, start, end, method) => {
-        rows.push(`<tr><td>第 ${i+1} 轮</td><td>${esc(name)}</td><td>${offset(start)}</td>
-          <td>${offset(end)}</td><td>${method}</td></tr>`);
-      };
-      if (timed(t.pre)) append('pre_llm_call', t.pre, null, '事件时刻');
-      for (const s of t.stages) {
-        const end = timed(s.ms) && Number.isSafeInteger(s.start) ? s.start + s.ms : null;
-        const method = !timed(s.ms) ? '' : s.estimated ? '相邻事件估算' :
-          isCall(s) ? '日志计时' : '事件间隔';
-        append(s.name, s.start, end, method);
-      }
-      if (timed(t.post)) append('post_llm_call', t.post, null, '事件时刻');
-    });
-    if (!rows.length) return '';
-    return `<details class="audit"><summary>执行阶段明细 <span>${rows.length} 条</span></summary>
-      <div class="audit-scroll"><table>
-        <thead><tr><th>范围</th><th>阶段或事件</th><th>本轮起点</th><th>本轮终点</th><th>计时方式</th></tr></thead>
-        <tbody>${rows.join('')}</tbody></table></div></details>`;
-  }
-
-  function notices(t) {
-    const errors = [], gaps = [];
-    let model = '';
-    for (const s of t.stages) {
-      if (s.kind === 'model') model = esc(s.name);
-      if (s.failed) {
-        const prefix = model && s.kind === 'tool' ? model + ' 的 ' : '';
-        errors.push(prefix + esc(s.name) + ' 失败');
-      }
-    }
-    if (t.status === 'error' && !errors.length) errors.push('本轮异常结束或中断');
-    if (!timed(t.pre)) gaps.push('pre_llm_call（用户输入事件）');
-    if (!timed(t.post)) gaps.push('post_llm_call（助手回复事件）');
-    const missing = gaps.length ? '本轮未见 ' + gaps.join('、') :
-      t.status === 'missing' ? '本轮日志不完整' : '';
-    const error = errors.length ? `<div class="turn-issue error">
-      <span class="tag bad">执行异常</span><span>${errors.join('、')}</span></div>` : '';
-    return error + (missing ? `<div class="turn-issue"><span class="tag gap">日志缺失</span>
-      <span>${missing}</span></div>` : '');
-  }
-
-  function tool(s, total) {
-    return `<div class="lvl lvl-tool${s.failed ? ' is-err' : ''}"><div class="row">
-      <span class="name">工具调用 ${esc(s.name)}</span>${failure(s)}${pill(s,total)}</div></div>`;
-  }
-
-  function execution(t, index) {
-    const blocks = [];
-    if (timed(t.pre)) {
-      blocks.push('<div class="lvl lvl-user"><div class="row"><span class="name">用户输入</span>' +
-        '<span class="muted-line">原文已隐藏</span></div></div>');
-    }
-    const calls = t.stages.filter(isCall);
-    for (let i=0; i<calls.length; i++) {
-      const s = calls[i];
-      const {counts,total} = usageBits(s.usage);
-      const performance = performanceValues(s.perf,true);
-      if (s.kind === 'tool') {
-        blocks.push(tool(s,t.ms));
-      } else if (s.kind === 'reply') {
-        blocks.push(`<div class="lvl lvl-reply"><div class="row"><span class="name">回复</span>
-          ${failure(s)}${counts}<span class="pills">${total}${pill(s,t.ms)}</span>${performance}</div>
-          <span class="muted-line">原文已隐藏</span></div>`);
-      } else {
-        const tools = [];
-        while (calls[i+1]?.kind === 'tool') tools.push(tool(calls[++i],t.ms));
-        blocks.push(`<div class="lvl lvl-model"><div class="row">
-          <span class="name">${esc(s.name)}</span>${failure(s)}${counts}${total}</div>
-          <div class="lvl lvl-said"><div class="row">
-            <span class="name">模型输出</span>
-            <span class="muted-line">${s.failed ? '请求失败' : '原文已隐藏'}</span>
-            ${performance}${pill(s,t.ms)}</div></div>${tools.join('')}</div>`);
-      }
-    }
-    if (timed(t.post) && !calls.some(s => s.kind === 'reply')) {
-      blocks.push('<div class="lvl lvl-reply"><div class="row"><span class="name">回复</span>' +
-        '<span class="muted-line">原文已隐藏</span></div></div>');
-    }
-    // A failed intermediate call may be followed by a successful retry.
-    const [cls, label] = t.status === 'ok' ? ['normal','正常结束'] :
-      t.status === 'error' ? ['abnormal','执行异常'] : ['unknown','日志缺失'];
-    return `<section class="execution" aria-labelledby="execution-${index}">
-      <h3 id="execution-${index}">执行详情</h3>${blocks.join('')}
-      <div class="turn-end ${cls}">${label}</div></section>`;
-  }
-
-  function turn(t, index, session) {
-    const model = t.model ? ' · ' + esc(t.model) : '';
-    const timing = session.turns.length > 1 ? pill(t, session.ms, true) :
-      `<span class="pill">本轮 ${fmt(t.ms)}</span>`;
-    return `<div class="lvl lvl-turn">
-      <div class="row"><span class="name">Turn ${index}${model}</span>${timing}</div>
-      ${notices(t)}${timeline(t,index)}${execution(t,index)}</div>`;
-  }
-
-  window.renderDetail = function renderDetail(session) {
-    const kind = session.kind === 'cron' ? 'cron' : 'chat';
-    const label = kind === 'cron' ? '定时任务' : '对话';
-    const turns = session.turns;
-    const models = [...new Set(turns.map(t => t.model).filter(Boolean))].map(esc).join(' / ');
-    const firstError = turns.findIndex(t => t.status === 'error');
-    const firstGap = turns.findIndex(t => t.status === 'missing' || !timed(t.pre) || !timed(t.post));
-    const tags = (firstError < 0 ? '' : `<span class="tag bad" title="第 ${firstError+1} 轮">执行异常</span>`) +
-      (firstGap < 0 ? '' : `<span class="tag gap" title="第 ${firstGap+1} 轮">日志缺失</span>`);
-    const body = turns.map((t,i) => turn(t,i+1,session)).join('') || '<div class="sub">没有可展示的回合</div>';
-    return `<div class="card">
-      <div class="session-head">
-        <h2><span class="tag ${kind}">${label}</span>${tags}${esc(session.id)}</h2>
-        <div class="kvs">${models ? '<span>模型 ' + models + '</span>' : ''}<span>${esc(session.at)}</span></div>
-      </div>
-      <div class="tree"><div class="lvl lvl-session is-${kind}">
-        <div class="row"><span class="name">${label}</span><span class="pill">会话总耗时 ${fmt(session.ms)}</span></div>
-        ${stageTable(turns)}${body}
-      </div></div>
-    </div>`;
+  const origin = 'https://127.0.0.1:8765';
+  const root = document.getElementById('detail');
+  const tools = document.getElementById('expand-tools');
+  const button = document.getElementById('expand');
+  let active = null, snapshot = null, restore = null;
+  window.showDetail = function(env, id, revision, same) {
+    const frame = document.createElement('iframe');
+    frame.title = '会话详情';
+    frame.id = 'trace-content';
+    frame.referrerPolicy = 'unsafe-url';
+    frame.allow = 'local-network-access; loopback-network';
+    frame.src = origin + '/pages/detail/' + revision + '/' + env + '/' + id;
+    if (same && active?.isConnected) frame.style.height = active.style.height;
+    restore = same ? snapshot : null;
+    snapshot = null;
+    active = frame;
+    tools.hidden = true;
+    root.replaceChildren(frame);
   };
+  window.toggleAll = function() {
+    if (active?.isConnected) active.contentWindow.postMessage({
+      type:'expand', open:button.dataset.open !== '1'
+    }, origin);
+  };
+  window.addEventListener('message', event => {
+    if (event.origin !== origin || !active?.isConnected || event.source !== active.contentWindow) return;
+    const packet = event.data;
+    if (packet?.type !== 'layout' || !Number.isFinite(packet.height) ||
+        !Array.isArray(packet.opened) || !Array.isArray(packet.offsets)) return;
+    if (restore) {
+      active.contentWindow.postMessage({type:'restore', ...restore}, origin);
+      restore = null;
+      return;
+    }
+    snapshot = {opened:packet.opened, offsets:packet.offsets};
+    active.style.height = packet.height + 'px';
+    const all = packet.opened.every(Boolean);
+    tools.hidden = !packet.opened.length;
+    button.textContent = all ? '全部收起' : '全部展开';
+    button.dataset.open = all ? '1' : '0';
+  });
 })();
 
 'use strict';
@@ -1361,8 +1050,6 @@ const MODEL_REFERENCES = {"date": "2026-12-21", "method": "https://openrouter.ai
     const key=env+'/'+(record?.id||'');
     const same=refresh&&current===key;
     const lastY=scrollY;
-    const opened=same?[...detail.querySelectorAll('details')].map(d=>d.open):[];
-    const panePos=same?[...detail.querySelectorAll('.trace-scroll,.audit-scroll')].map(d=>d.scrollTop):[];
     current=key;
     $('links').replaceChildren();
     syncInfo(env);
@@ -1374,23 +1061,13 @@ const MODEL_REFERENCES = {"date": "2026-12-21", "method": "https://openrouter.ai
       if(sessions[index+1]) navLink('上一条',env+'/'+sessions[index+1].id);
       if(sessions[index-1]) navLink('下一条',env+'/'+sessions[index-1].id);
       list.replaceChildren();
-      detail.innerHTML=window.renderDetail(record);
-      initDetail();
-      detail.querySelectorAll('details').forEach((d,i)=>{if(i<opened.length) d.open=opened[i]});
-      detail.querySelectorAll('.trace-scroll,.audit-scroll').forEach((d,i)=>d.scrollTop=panePos[i]||0);
-      $('expand-tools').hidden=!detail.querySelector('details');
-      syncExpand();
+      window.showDetail(env,record.id,state.revision,same);
       window.scrollTo(0,same?lastY:0);
     }else{
       detail.replaceChildren();
       window.renderList(list,sessions,env);
       if(same) window.scrollTo(0,lastY);
     }
-  }
-  function syncExpand(){
-    const all=[...detail.querySelectorAll('details')].every(el=>el.open);
-    $('expand').textContent=all?'全部收起':'全部展开';
-    $('expand').dataset.open=all?'1':'0';
   }
   function reset(){
     payload=null;state=null;current='';
@@ -1432,7 +1109,6 @@ const MODEL_REFERENCES = {"date": "2026-12-21", "method": "https://openrouter.ai
   $('logout').onclick=()=>send('exit');
   update.onclick=()=>{update.disabled=true;message.textContent='正在请求更新…';send('refresh')};
   $('retry').onclick=()=>location.reload();
-  detail.addEventListener('toggle',syncExpand,true);
   setInterval(()=>{
     if(!payload)return;
     if(Date.now()-lastContact>=300000) unavailable();
