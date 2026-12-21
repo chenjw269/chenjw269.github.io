@@ -5,11 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-H2xkMSsUI5I/mPUa1lioDxyM39mAmkF4UyFJiwHr2jk='; style-src 'unsafe-inline'; frame-src https://127.0.0.1:8765; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-k2USv3vb86oIn7KD4+Q4Jz14e4oOPNKOoXwiEo/C0Yk=' 'sha256-L0gTZ8uFviGvSn70T11IGCYnjzhj0IuWZvAf440ZDOw=' 'sha256-mBsNPb5J0LIivswItMJ1ljmjRmsCsMuYrLUYyU2VeDY='; style-src 'unsafe-inline'; frame-src 'self'; connect-src https://cf233a7ed696b0.app.lhr.life; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>CMToken轨迹分析</title>
 <link rel="canonical" href="https://chenjw269.github.io/cmtoken-trace/">
-<style>
-
+<style id="detail-css">
 :root {
   --bg: #f3f6fa;
   --card: #ffffff;
@@ -611,6 +610,8 @@ tr.kind-cron td:first-child { box-shadow: inset 3px 0 0 #d97706; }
 @container perf (min-width: 471px) {
   .perf-reference .ref-range::before { content: "· "; }
 }
+</style>
+<style>
 
 #log-sync:not([hidden]) {
   max-width: 1200px;
@@ -661,7 +662,92 @@ tr.kind-cron td:first-child { box-shadow: inset 3px 0 0 #d97706; }
   cursor:pointer; border:none; white-space:nowrap; }
 #logout:hover { color:#a52a21; text-decoration:underline; }
 header.top .nav { flex-wrap:wrap; gap:8px 15px; }
+#auth[hidden] { display: none !important; }
+#auth:not([hidden]) { box-sizing: border-box; height: auto; }
 
+    #auth * { box-sizing: border-box; }
+    #auth:not([hidden]) {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 24px 16px;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(ellipse at top, #e1ecfc, transparent 70%), #f3f6fa;
+      color: #162e50;
+      font: 15px/1.6 "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+    }
+    #auth main {
+      width: min(100%, 440px);
+      padding: 36px;
+      background: #fff;
+      border: 1px solid #dbe5f2;
+      border-radius: 18px;
+      box-shadow: 0 18px 56px #203e6810, 0 3px 10px #203e6806;
+    }
+    #auth header, #auth h1, #auth .field, #auth #reveal, #auth #submit { display: flex; align-items: center; }
+    #auth header { margin-bottom: 28px; }
+    #auth h1 { margin: 0; gap: 11px; font-size: 21px; line-height: 1.3; }
+    #auth label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+    #auth .field {
+      height: 48px;
+      border: 1px solid #cbd7e6;
+      border-radius: 9px;
+      color: #607392;
+      padding-left: 14px;
+      gap: 10px;
+    }
+    #auth .field + label { margin-top: 18px; }
+    #auth .field:focus-within {
+      color: #1e57a9;
+      border-color: #497ec7;
+      box-shadow: 0 0 0 3px #e8f1ff;
+    }
+    #auth svg { flex: none; }
+    #auth input, #auth button { font: inherit; border: none; background: none; }
+    #auth input {
+      flex: 1;
+      width: 0;
+      min-width: 0;
+      height: 100%;
+      padding: 0 10px 0 0;
+      outline: 0;
+      font-size: 16px;
+      color: #162e50;
+    }
+    #auth input::placeholder { color: #8190a6; font-size: 14px; }
+    #auth #access:not(.visible) { -webkit-text-security: disc; }
+    #auth #access:placeholder-shown { -webkit-text-security: none; }
+    #auth button { cursor: pointer; justify-content: center; border-radius: 8px; }
+    #auth button:focus-visible { outline: 3px solid #759fe2; outline-offset: 2px; }
+    #auth #reveal { width: 44px; height: 44px; color: #586e8d; }
+    #auth #reveal:hover { color: #154d96; }
+    #auth #reveal[aria-pressed="false"] .slash { display: none; }
+    #auth #submit {
+      margin-top: 24px;
+      width: 100%;
+      height: 48px;
+      background: #1d4e89;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    #auth #submit:hover { background: #153f75; }
+    #auth #submit:disabled { opacity: .75; cursor: progress; }
+    #auth #error { margin: 12px 0 0; color: #ae2d20; font-size: 14px; }
+    #auth #error:empty { display: none; }
+    @media (max-width: 460px) {
+      #auth main { padding: 26px 20px 22px; }
+      #auth h1 { font-size: 18px; gap: 8px; }
+      #auth h1 svg { width: 32px; height: 32px; }
+    }
+    @media (max-width: 350px) {
+      #auth:not([hidden]) { padding: 12px 8px; }
+      #auth main { padding: 22px 14px 18px; }
+      #auth h1 { font-size: 16px; gap: 6px; }
+      #auth h1 svg { width: 28px; height: 28px; }
+    }
+  
 [hidden]{display:none!important}
 body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#f3f6fa;min-height:100dvh}
 #links{display:contents}
@@ -679,16 +765,52 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
 </head>
 <body class="signin">
 <div id="waiting">
-  <span id="loading" role="status">正在连接本机服务…</span>
-  <section id="offline" hidden>
-    <h1>CMToken轨迹分析</h1>
-    <h2>暂时无法连接这台电脑的查看器</h2>
-    <p>请确认本机 HTTPS 服务已启动，浏览器已允许访问本地网络并信任本机证书。</p>
-    <button type="button" id="retry">重新连接</button>
-    <a href="https://127.0.0.1:8765/" target="_blank" rel="noopener noreferrer">检查本机服务</a>
-  </section>
+  <span id="loading" role="status">正在连接日志服务…</span>
+  <button id="retry" hidden>重试</button>
 </div>
-<iframe title="本机登录" id="auth" referrerpolicy="unsafe-url" allow="local-network-access; loopback-network" hidden></iframe>
+<div id="auth" hidden>
+<main>
+    <header>
+      <h1>
+        <svg aria-hidden="true" width="38" height="38" viewBox="0 0 38 38">
+          <rect width="38" height="38" rx="10" fill="#1d4e89"/>
+          <path d="M10 11v7q0 2 2 2h5q2 0 2 2v5" stroke="#a7c8f2" stroke-width="1.7" fill="none"/>
+          <rect x="7" y="8" width="13" height="5" rx="2.5" fill="#fff"/>
+          <rect x="15" y="16" width="16" height="5" rx="2.5" fill="#a7c8f2"/>
+          <rect x="17" y="25" width="10" height="5" rx="2.5" fill="#fff"/>
+        </svg>
+        CMToken轨迹分析
+      </h1>
+    </header>
+    <div id="login" role="group" aria-label="登录">
+      <label for="username">账号</label>
+      <div class="field">
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="7.5" r="4"/>
+          <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>
+        </svg>
+        <input id="username" placeholder="请输入账号" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+      </div>
+      <label for="access">密码</label>
+      <div class="field">
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/>
+          <rect x="4" y="10" width="16" height="11" rx="3"/>
+        </svg>
+        <input id="access" type="text" placeholder="请输入密码" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="512" required>
+        <button id="reveal" type="button" aria-label="显示密码" aria-pressed="false">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+            <circle cx="12" cy="12" r="3"/>
+            <path class="slash" d="M3 3l18 18"/>
+          </svg>
+        </button>
+      </div>
+      <p id="error" role="alert"></p>
+      <button id="submit" type="button">登录</button>
+    </div>
+  </main>
+</div>
 <div id="app" hidden>
   <header class="top">
     <div class="viewer-title">
@@ -773,6 +895,194 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
   });
 })();
 
+(() => {
+    'use strict';
+    const auth = document.getElementById('auth');
+    const form = auth.querySelector('#login');
+    const username = auth.querySelector('#username');
+    const access = auth.querySelector('#access');
+    const reveal = auth.querySelector('#reveal');
+    const button = auth.querySelector('#submit');
+    const error = auth.querySelector('#error');
+
+    // 共享访问密码不交给浏览器表单保存。遮罩时控件里只放圆点。
+    const entry = (() => {
+      let value = '', visible = false;
+      function draw(start, end = start) {
+        access.value = visible ? value : '•'.repeat(value.length);
+        access.setSelectionRange(start, end);
+      }
+      function show(on) {
+        visible = on;
+        access.classList.toggle('visible', on);
+        reveal.setAttribute('aria-label', on ? '隐藏密码' : '显示密码');
+        reveal.setAttribute('aria-pressed', String(on));
+        draw(access.selectionStart, access.selectionEnd);
+      }
+      function insert(text) {
+        const start = access.selectionStart, end = access.selectionEnd;
+        const part = text.replace(/[\r\n]/g, '').slice(0, access.maxLength - value.length + end - start);
+        value = value.slice(0, start) + part + value.slice(end);
+        draw(start + part.length);
+        error.textContent = '';
+      }
+      access.addEventListener('beforeinput', event => {
+        if (event.isComposing || !event.cancelable || event.inputType !== 'insertText' || event.data == null) return;
+        event.preventDefault();
+        insert(event.data);
+      });
+      access.addEventListener('paste', event => {
+        event.preventDefault();
+        if (event.clipboardData) insert(event.clipboardData.getData('text/plain'));
+      });
+      // 删除、输入法提交和辅助输入保留原生选区，按光标位置合并未改动的前后缀。
+      access.addEventListener('input', event => {
+        if (event.isComposing) return;
+        const text = access.value, end = access.selectionEnd;
+        if (visible) value = text;
+        else {
+          const tail = text.length - end;
+          const start = text.slice(0,end).match(/^•*/)[0].length;
+          value = value.slice(0,start) + text.slice(start,end) + value.slice(value.length-tail);
+        }
+        draw(end);
+      });
+      access.addEventListener('compositionend', () => access.dispatchEvent(new Event('input')));
+      access.addEventListener('drop', event => event.preventDefault());
+      access.addEventListener('dragstart', event => event.preventDefault());
+      access.addEventListener('copy', event => event.preventDefault());
+      access.addEventListener('cut', event => { event.preventDefault(); insert(''); });
+      reveal.addEventListener('click', () => {
+        show(!visible);
+        access.focus();
+      });
+      access.parentElement.addEventListener('focusout', event => {
+        if (visible && !access.parentElement.contains(event.relatedTarget)) show(false);
+      });
+      window.addEventListener('blur', () => { if (visible) show(false); });
+      function clear() { value = ''; show(false); }
+      return {clear, take() { const current = value; clear(); return current; }};
+    })();
+    form.addEventListener('input', () => { error.textContent = ''; });
+    form.addEventListener('keydown', event => {
+      if (event.key !== 'Enter' || event.isComposing || event.target.tagName !== 'INPUT') return;
+      event.preventDefault();
+      if (event.target === username && !access.value) access.focus();
+      else button.click();
+    });
+    button.addEventListener('click', async () => {
+      if (button.disabled || !username.reportValidity() || !access.reportValidity()) return;
+      button.disabled = true;
+      button.textContent = '正在登录…';
+      error.textContent = '';
+      try {
+        const response = await window.submitViewerLogin(username.value.trim(), entry.take());
+        if (response.status === 200) {
+          window.resetLogin();
+          return;
+        }
+        if (response.status === 401) {
+          error.textContent = '账号或密码不正确，请重新输入。';
+          access.focus();
+        } else if (response.status === 400) {
+          error.textContent = '设备时间与服务器相差超过 5 分钟，请校准后重试。';
+        } else if (response.status === 429) {
+          error.textContent = '登录尝试过于频繁，请稍后再试。';
+        } else {
+          error.textContent = '登录服务暂时不可用，请稍后再试。';
+        }
+      } catch {
+        error.textContent = '无法连接登录服务，请检查网络后重试。';
+      } finally {
+        
+        button.disabled = false;
+        button.textContent = '登录';
+      }
+    });
+    window.resetLogin = () => {
+      username.value = '';
+      entry.clear();
+      error.textContent = '';
+    };
+    window.loginMessage = text => { error.textContent = text; };
+    window.addEventListener('pagehide', window.resetLogin);
+})();
+// 固定登录服务器的公钥。浏览器每次生成独立的请求密钥和回复密钥。
+// 中转地址仅处理 JWE，不能设置登录页或返回可执行的登录脚本。
+(() => {
+  'use strict';
+  const config = {"url":"https://cf233a7ed696b0.app.lhr.life","spki":"MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA0lx8cQzL6/kClbI4vBqS+a6p3JGsQru8fZ3MXTU163ep3i0maPFXpnJVMah3y9ui4o89gPWp8l7SPbrLJk9IrcF33JQNOp9nkQgQ73kiA5Wn+XBU/P+hLaPTGZk5CGlt/GEgFmwTsvZ21LHOMX/3hKTiZQYb1RsquQDWBeb48T6M8jFsh5O2GDNfbMfXQCkh9A9uxXhOyiJupmASw7webUZrBbGMa8RDKYab0HIYEKvCVqjwx4a/hAjClcQghHRMrT2P6RZ+X8BNzryQ/m/t0qfC3xN/zS7fgF+TmdNuIxEKVMBov5+DqPe+7NzoNtvsPdZeCn5NAN4/RtVIlp+pGb/3RF2+4LxT3GfJH43DZog6ZXLLynIFVxwBKMHLw1ohBV/zYCbV5OSy9+TMCHWqnmNSL+Zejq4aXz/FTDKwmQrvJSXAuZtKZw7nxnUrGM28q+5z79pA5yrdj+09f6D7wBBbic2x/BkrDimXBY2k4a6KMC+lI+kyDjDU+L287APXAgMBAAE="};
+  const enc = new TextEncoder(), dec = new TextDecoder();
+  const b64 = bytes => btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+  function bytes(text) {
+    const raw = atob(text.replaceAll('-','+').replaceAll('_','/'));
+    const array = new Uint8Array(raw.length);
+    for(let i=0;i<raw.length;i++) array[i] = raw.charCodeAt(i);
+    return array;
+  }
+  const requestHeader = b64(enc.encode('{"alg":"RSA-OAEP-256","enc":"A256GCM"}'));
+  const answerHeader = b64(enc.encode('{"alg":"dir","enc":"A256GCM","zip":"DEF"}'));
+  const remote = crypto.subtle.importKey('spki',bytes(config.spki),
+    {name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);
+  const aes = (key,op) => crypto.subtle.importKey('raw',key,'AES-GCM',false,[op]);
+  const random = n => crypto.getRandomValues(new Uint8Array(n));
+  const keyName = 'cmtoken-trace/session-v1';
+  let token = '', expires = 0;
+  function read() {
+    try {
+      const saved=JSON.parse(localStorage.getItem(keyName));
+      if(saved && saved.until>Date.now() && saved.endpoint===config.url) {
+        token=saved.session;expires=saved.until;
+      } else if(saved) localStorage.removeItem(keyName);
+    } catch {}
+  }
+  function remember(value) {
+    token=value;
+    expires=value?Date.now()+300000:0;
+    try {
+      if (!value) localStorage.removeItem(keyName);
+      else localStorage.setItem(keyName,JSON.stringify({until:expires,session:value,endpoint:config.url}));
+    } catch {}
+  }
+  async function call(action, fields={}, session=token) {
+    const key=random(32), reply=random(32), iv=random(12);
+    const request = {action, ...fields, session, reply:b64(reply), at:Math.floor(Date.now()/1000)};
+    const wrapped = await crypto.subtle.encrypt({name:'RSA-OAEP'},await remote,key);
+    const cipher = new Uint8Array(await crypto.subtle.encrypt(
+      {name:'AES-GCM',iv,additionalData:enc.encode(requestHeader)},await aes(key,'encrypt'),
+      enc.encode(JSON.stringify(request))));
+    const envelope = [requestHeader,b64(new Uint8Array(wrapped)),b64(iv),
+      b64(cipher.slice(0,-16)),b64(cipher.slice(-16))].join('.');
+    const response = await fetch(config.url+'/view',{
+      method:'POST',mode:'cors',credentials:'omit',redirect:'error',
+      headers:{'Content-Type':'text/plain'},cache:'no-store',referrerPolicy:'no-referrer',
+      body:envelope,signal:AbortSignal.timeout(action==='detail'?240000:action==='status'||action==='update'?90000:24000)
+    });
+    if(!response.ok) throw new Error('unavailable');
+    const parts=(await response.text()).split('.');
+    if(parts.length!==5 || parts[0]!==answerHeader || parts[1]!=='') throw new Error('bad envelope');
+    const payload=bytes(parts[3]), tag=bytes(parts[4]), buf=new Uint8Array(payload.length+tag.length);
+    buf.set(payload);buf.set(tag,payload.length);
+    const compressed=await crypto.subtle.decrypt(
+      {name:'AES-GCM',iv:bytes(parts[2]),additionalData:enc.encode(answerHeader)},await aes(reply,'decrypt'),buf);
+    const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    const result=JSON.parse(dec.decode(await new Response(stream).arrayBuffer()));
+    if(result.clock) throw new Error('clock');
+    if(session && token===session && action!=='logout'){
+      if(result.status===401) remember('');
+      else if(result.status===200) remember(session);
+    }
+    return result;
+  }
+  read();
+  window.viewerCall=call;
+  window.viewerAuth={remember, get active(){return !!token && expires>Date.now()},
+    signout(){const old=token;remember('');return call('logout',{},old);}};
+  window.addEventListener('storage',e=>{
+    if(e.key===keyName && !e.newValue && token) location.reload();
+  });
+})();
+
 // Match the local viewer's render_index layout using the shared snapshot only.
 (() => {
   'use strict';
@@ -803,6 +1113,14 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     turns.forEach((turn, n) => {
       if (turn.status === 'error') firstError ||= n + 1;
       if (turn.status === 'missing') firstGap ||= n + 1;
+      if (turn.counts) {
+        const [timed, toolCount, failed] = turn.counts;
+        recorded += timed;
+        tools += toolCount;
+        failures += failed;
+        if (failed) firstError ||= n + 1;
+        return;
+      }
       for (const stage of turn.stages) {
         const model = stage.kind === 'model' || stage.kind === 'reply';
         if (model && stage.ms != null && !stage.estimated) recorded++;
@@ -961,45 +1279,111 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
   };
 })();
 
-// GitHub Pages 保留导航和展开按钮。本机渲染原文，消息只包含布局与折叠状态。
+// 详情限于当前沙箱。父页与子页之间只交换尺寸、滚动和展开状态。
 (() => {
   'use strict';
-  const origin = 'https://127.0.0.1:8765';
   const root = document.getElementById('detail');
+  const app = document.getElementById('app');
   const tools = document.getElementById('expand-tools');
   const button = document.getElementById('expand');
-  let active = null, snapshot = null, restore = null;
-  window.showDetail = function(env, id, revision, same) {
+  const [opening, bodyStart, ending] = ["\u003c!DOCTYPE html>\n\u003chtml lang=\"zh-CN\">\n\u003chead>\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'sha256-L0gTZ8uFviGvSn70T11IGCYnjzhj0IuWZvAf440ZDOw=' 'sha256-mBsNPb5J0LIivswItMJ1ljmjRmsCsMuYrLUYyU2VeDY='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'\">\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\u003ctitle>CMToken轨迹分析\u003c/title>\n\u003cstyle>", "\u003c/style>\n\u003cstyle>\n    header.top,.float-acts{display:none}\n    html,body{margin:0;padding:0;overflow:hidden}\n    .wrap{display:flow-root;padding:0;max-width:none}\n    .session-head h2,.session-head .kvs span{overflow-wrap:anywhere;min-width:0}\n    \u003c/style>\u003c/head>\n\u003cbody>\n\n\u003cdiv class=\"wrap\">\n", "\n\u003c/div>\n\u003cscript>\nconst versionSelect = document.getElementById(\"version\");\nif (versionSelect) {\n  versionSelect.addEventListener(\"change\", () => location.assign(versionSelect.value));\n  window.addEventListener(\"pageshow\", () => {\n    versionSelect.value = versionSelect.querySelector(\"option[selected]\").value;\n  });\n}\nfunction labelDetails(node) {\n  var summary = node.querySelector(\":scope > summary\");\n  if (summary) summary.textContent = node.open ? \"收起\" : \"展开\";\n}\nconst eventFilter = document.getElementById(\"event-filter\");\nif (eventFilter) {\n  eventFilter.addEventListener(\"change\", function () {\n    document.querySelectorAll(\".audit tr[data-event]\").forEach(function (row) {\n      row.hidden = !!this.value && row.dataset.event !== this.value;\n    }, this);\n    document.querySelector(\".audit-scroll\").scrollTop = 0;\n  });\n}\nfunction toggleAll(btn) {\n  var open = btn.getAttribute(\"data-open\") !== \"1\";\n  document.querySelectorAll(\"details\").forEach(function (node) {\n    node.open = open;\n    if (node.classList.contains(\"body\")) labelDetails(node);\n  });\n  btn.setAttribute(\"data-open\", open ? \"1\" : \"0\");\n  btn.textContent = open ? \"全部收起\" : \"全部展开\";\n}\ndocument.querySelectorAll(\"details.body\").forEach(function (node) {\n  labelDetails(node);\n  node.addEventListener(\"toggle\", function () { labelDetails(node); });\n});\n(function () {\n  var box = document.querySelector(\".float-acts\");\n  if (!box) return;\n  var btn = box.querySelector(\"button\");\n  var drag = null;\n  box.addEventListener(\"pointerdown\", function (ev) {\n    if (ev.button !== 0) return;\n    var rect = box.getBoundingClientRect();\n    drag = {\n      id: ev.pointerId,\n      x: ev.clientX,\n      y: ev.clientY,\n      left: rect.left,\n      top: rect.top,\n      moved: false\n    };\n  });\n  box.addEventListener(\"pointermove\", function (ev) {\n    if (!drag || ev.pointerId !== drag.id || ev.buttons !== 1) return;\n    var dx = ev.clientX - drag.x;\n    var dy = ev.clientY - drag.y;\n    if (!drag.moved && Math.hypot(dx, dy) \u003c 10) return;\n    if (!drag.moved) {\n      drag.moved = true;\n      box.classList.add(\"is-drag\");\n      box.setPointerCapture(ev.pointerId);\n    }\n    var x = Math.max(8, Math.min(window.innerWidth - box.offsetWidth - 8, drag.left + dx));\n    var y = Math.max(8, Math.min(window.innerHeight - box.offsetHeight - 8, drag.top + dy));\n    box.style.left = x + \"px\";\n    box.style.top = y + \"px\";\n    box.style.right = \"auto\";\n    box.style.bottom = \"auto\";\n    box.style.transform = \"none\";\n  });\n  function finish(ev) {\n    if (!drag || ev.pointerId !== drag.id) return;\n    var wasDrag = drag.moved;\n    drag = null;\n    box.classList.remove(\"is-drag\");\n    if (!wasDrag) toggleAll(btn);\n  }\n  box.addEventListener(\"pointerup\", finish);\n  box.addEventListener(\"pointercancel\", function (ev) {\n    if (!drag || ev.pointerId !== drag.id) return;\n    drag = null;\n    box.classList.remove(\"is-drag\");\n  });\n  btn.addEventListener(\"click\", function (ev) {\n    if (ev.detail === 0) toggleAll(btn);\n    ev.preventDefault();\n    ev.stopPropagation();\n  });\n})();\ndocument.addEventListener(\"click\", function (ev) {\n  var btn = ev.target.closest(\"[data-pick]\");\n  if (!btn) return;\n  var dual = btn.closest(\".dual\");\n  var mode = btn.getAttribute(\"data-pick\");\n  dual.querySelectorAll(\"[data-pick]\").forEach(function (item) {\n    item.classList.toggle(\"on\", item === btn);\n  });\n  dual.querySelectorAll(\"[data-pane]\").forEach(function (pane) {\n    pane.hidden = pane.getAttribute(\"data-pane\") !== mode;\n  });\n});\n\u003c/script>\n\u003cscript>// 原文、会话 ID 和工具数据只在本机展示，父页仅管理高度、滚动和展开状态。\n(() => {\n  'use strict';\n  const origin = \"https://chenjw269.github.io\";\n  if (parent === window) return;\n  const wrap = document.querySelector('.wrap');\n  const sections = [...wrap.querySelectorAll('details')];\n  const panes = [...wrap.querySelectorAll('.trace-scroll,.audit-scroll')];\n  let pending = false;\n  function layout() {\n    if (pending) return;\n    pending = true;\n    requestAnimationFrame(() => {\n      pending = false;\n      parent.postMessage({\n        type: 'layout', height: Math.ceil(wrap.getBoundingClientRect().height) + 1,\n        opened: sections.map(node => node.open), offsets: panes.map(node => node.scrollTop)\n      }, origin);\n    });\n  }\n  window.addEventListener('message', event => {\n    if (event.origin !== origin || event.source !== parent || !event.data) return;\n    const {type, open, opened, offsets} = event.data;\n    if (type === 'expand' && typeof open === 'boolean') {\n      sections.forEach(node => { node.open = open; });\n    } else if (type === 'restore' && Array.isArray(opened) && Array.isArray(offsets)) {\n      sections.forEach((node,i) => { if (typeof opened[i] === 'boolean') node.open = opened[i]; });\n      panes.forEach((node,i) => { if (Number.isFinite(offsets[i])) node.scrollTop = offsets[i]; });\n    } else return;\n    layout();\n  });\n  new ResizeObserver(layout).observe(wrap);\n  panes.forEach(node => node.addEventListener('scroll', layout, {passive:true}));\n  wrap.addEventListener('toggle', layout, true);\n  layout();\n})();\n\u003c/script>\u003c/body>\n\u003c/html>\n"];
+  const head = opening + document.getElementById('detail-css').textContent + bodyStart;
+  let current = null;
+
+  function visible() {
+    return root.isConnected && !root.hidden && !app.hidden;
+  }
+
+  function activeFrame() {
+    if (!current || !visible()) return null;
+    return root.querySelector('iframe#trace-content');
+  }
+
+  function clear() {
+    current = null;
+    tools.hidden = true;
+    root.replaceChildren();
+  }
+  document.getElementById('logout').addEventListener('click', clear, true);
+  window.addEventListener('pagehide', clear);
+
+  function failure(request, status) {
+    const box = document.createElement('section');
+    box.className = 'card';
+    const note = document.createElement('p');
+    note.setAttribute('role', 'alert');
+    note.textContent = status === 409 ? '日志已更新，请刷新会话。' :
+      status === 401 ? '登录已过期，请重新登录。' : '暂时无法加载会话详情。';
+    const retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'btn';
+    retry.textContent = status === 409 ? '刷新会话' : status === 401 ? '重新登录' : '重试';
+    retry.onclick = () => {
+      if (current !== request || !visible() || box.parentElement !== root) return;
+      if (status === 409 || status === 401) return location.reload();
+      window.showDetail(request.env, request.id, request.revision, true);
+    };
+    box.append(note, retry);
+    root.replaceChildren(box);
+  }
+
+  window.showDetail = async function(env, id, revision, same) {
+    if (!visible()) return;
+    const keep = same && current?.env === env && current.id === id && root.firstElementChild;
+    const request = {env, id, revision, restore: keep ? current.layout || current.restore : null};
+    const height = keep ? root.firstElementChild.style.height : '';
+    const loading = document.createElement('div');
+    loading.className = 'note';
+    loading.setAttribute('role', 'status');
+    loading.textContent = '正在加载会话详情…';
+    loading.style.height = height;
+    current = request;
+    tools.hidden = true;
+    root.replaceChildren(loading);
+
+    let result;
+    try {
+      result = await window.viewerCall('detail', {source:env, id, revision, fragment:true});
+    } catch {
+      result = null;
+    }
+    // 切换会话、返回列表、登出甚至再次登录都会使原占位节点失效。
+    if (current !== request || !visible() || loading.parentElement !== root) return;
+    if (result?.status !== 200 || typeof result.fragment !== 'string' || !result.fragment) {
+      return failure(request, result?.status);
+    }
     const frame = document.createElement('iframe');
     frame.title = '会话详情';
     frame.id = 'trace-content';
-    frame.referrerPolicy = 'unsafe-url';
-    frame.allow = 'local-network-access; loopback-network';
-    frame.src = origin + '/pages/detail/' + revision + '/' + env + '/' + id;
-    if (same && active?.isConnected) frame.style.height = active.style.height;
-    restore = same ? snapshot : null;
-    snapshot = null;
-    active = frame;
-    tools.hidden = true;
+    frame.referrerPolicy = 'no-referrer';
+    frame.setAttribute('sandbox', 'allow-scripts allow-popups allow-popups-to-escape-sandbox');
+    frame.style.height = height;
+    frame.srcdoc = head + result.fragment + ending;
     root.replaceChildren(frame);
   };
+
+  // 无 allow-same-origin 的 srcdoc 来源为 null，发送时必须用 *，仅向当前窗口发送布局。
   window.toggleAll = function() {
-    if (active?.isConnected) active.contentWindow.postMessage({
-      type:'expand', open:button.dataset.open !== '1'
-    }, origin);
+    const frame = activeFrame();
+    if (frame && current.layout) {
+      frame.contentWindow.postMessage({type:'expand', open:button.dataset.open !== '1'}, '*');
+    }
   };
   window.addEventListener('message', event => {
-    if (event.origin !== origin || !active?.isConnected || event.source !== active.contentWindow) return;
+    if (event.origin !== 'null') return;
+    const frame = activeFrame();
+    if (!frame || !event.source || event.source !== frame.contentWindow) return;
     const packet = event.data;
-    if (packet?.type !== 'layout' || !Number.isFinite(packet.height) ||
-        !Array.isArray(packet.opened) || !Array.isArray(packet.offsets)) return;
-    if (restore) {
-      active.contentWindow.postMessage({type:'restore', ...restore}, origin);
-      restore = null;
+    if (packet?.type !== 'layout' || !Number.isFinite(packet.height) || packet.height <= 0 ||
+        !Array.isArray(packet.opened) || !packet.opened.every(v => typeof v === 'boolean') ||
+        !Array.isArray(packet.offsets) || !packet.offsets.every(Number.isFinite)) return;
+    if (current.restore) {
+      frame.contentWindow.postMessage({type:'restore', ...current.restore}, '*');
+      current.restore = null;
       return;
     }
-    snapshot = {opened:packet.opened, offsets:packet.offsets};
-    active.style.height = packet.height + 'px';
+    current.layout = {opened:packet.opened, offsets:packet.offsets};
+    frame.style.height = packet.height + 'px';
     const all = packet.opened.every(Boolean);
     tools.hidden = !packet.opened.length;
     button.textContent = all ? '全部收起' : '全部展开';
@@ -1009,14 +1393,14 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
 
 'use strict';
 (() => {
-  const backend='https://127.0.0.1:8765';
+
   const $=id=>document.getElementById(id);
   const frame=$('auth'), app=$('app'), version=$('version'), list=$('sessions'), detail=$('detail');
   const message=$('sync-message'), update=$('log-update'), waiting=$('waiting');
   let payload=null, state=null, lastContact=0, current='', ready=false;
   if(window.self!==window.top) return;
   if(location.search) history.replaceState(null,'',location.pathname+location.hash);
-  function send(cmd){frame.contentWindow.postMessage(cmd,backend)}
+
   function route() {
     const [env,raw]=location.hash.slice(1).split('/');
     return {env:['production','version=production'].includes(env)?'production':'test',
@@ -1072,47 +1456,106 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     app.hidden=true;frame.hidden=false;
     document.body.classList.add('signin');
   }
-  function unavailable(){
-    reset();frame.hidden=true;waiting.hidden=false;
-    $('loading').hidden=true;$('offline').hidden=false;
-  }
-  function receive(event){
-    if(event.origin!==backend||event.source!==frame.contentWindow||!event.data) return;
-    const packet=event.data;
-    if(packet.type==='problem'){
-      message.textContent='本机服务连接中断，正在重试。';
-      update.disabled=false;
-      return;
-    }
-    if(packet.type!=='login' && packet.type!=='view') return;
-    lastContact=Date.now();
+
+// GitHub 上的会话列表和路由由 portal.js 共用。下面只负责远程登录、退出和刷新。
+  const auth=window.viewerAuth;
+  let generation=0, pending=false, queuedUpdate=false;
+  function loginView(){
+    generation++;
+    pending=false;
+    queuedUpdate=false;
+    reset();
+    window.resetLogin();
     ready=true;
     waiting.hidden=true;
-    if(packet.type==='login') return reset();
-    state=packet.state;
-    if(!payload && !packet.data) return location.reload();
-    app.hidden=false;frame.hidden=true;document.body.classList.remove('signin');
-    if(packet.data){
-      const refresh=!!payload;
-      payload=packet.data;
-      display(refresh);
-    }else syncInfo(route().env);
   }
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden && payload) send('check')});
-  window.addEventListener('message',receive);
-  window.addEventListener('pageshow',e=>{if(e.persisted) location.reload()});
-  window.addEventListener('hashchange',()=>display());
+  function networkError(error){
+    if(error?.message==='clock') return '请检查设备的日期和时间。';
+    return '暂时无法连接日志服务器，请稍后重试。';
+  }
+  async function sync(action='status'){
+    if(pending || !auth.active) return false;
+    const turn=generation;
+    pending=true;
+    try{
+      const result=await window.viewerCall(action,{revision:state?.revision||'',listOnly:true});
+      if(turn!==generation) return false;
+      if(result.status===401){loginView();return false}
+      if(result.status===429){message.textContent='刚刚已请求同步，请稍后再试。';return true}
+      if(result.status===409) return false;
+      if(result.status!==200 || !result.state || (!payload && !result.data)) throw new Error('sync');
+      lastContact=Date.now();
+      state=result.state;
+      waiting.hidden=true;
+      ready=true;
+      app.hidden=false;
+      frame.hidden=true;
+      document.body.classList.remove('signin');
+      if(result.data){
+        const refresh=!!payload;
+        payload=result.data;
+        display(refresh);
+      }else syncInfo(route().env);
+      return true;
+    }catch(error){
+      if(turn===generation){
+        if(!payload){loginView();window.loginMessage(networkError(error))}
+        else message.textContent=networkError(error);
+      }
+      return false;
+    }finally{
+      if(turn===generation){
+        pending=false;
+        update.disabled=!!state?.running;
+        if(queuedUpdate){
+          queuedUpdate=false;
+          if(payload && auth.active && !state?.running) requestUpdate();
+        }
+      }
+    }
+  }
+  window.submitViewerLogin=async (user,password)=>{
+    const turn=generation;
+    try{
+      const result=await window.viewerCall('login',{user,password});
+      if(turn!==generation)return {status:503};
+      if(result.status!==200)return result;
+      auth.remember(result.session);
+      $('submit').textContent='正在加载会话…';
+      if(await sync())return result;
+      return {status:503};
+    }catch(error){
+      if(error?.message==='clock')return {status:400};
+      throw error;
+    }
+  };
   version.onchange=()=>{location.hash=version.value};
-  $('logout').onclick=()=>send('exit');
-  update.onclick=()=>{update.disabled=true;message.textContent='正在请求更新…';send('refresh')};
+  $('logout').onclick=async ()=>{
+    const done=auth.signout();
+    loginView();
+    try{await done}catch{window.loginMessage('已退出当前浏览器，未能确认服务器注销。')}
+  };
+  function requestUpdate(){
+    if(!auth.active)return;
+    update.disabled=true;
+    message.textContent='正在请求更新…';
+    if(pending)queuedUpdate=true;
+    else sync('update');
+  }
+  update.onclick=requestUpdate;
   $('retry').onclick=()=>location.reload();
-  setInterval(()=>{
+  window.addEventListener('hashchange',()=>display());
+  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+  function check(){
     if(!payload)return;
-    if(Date.now()-lastContact>=300000) unavailable();
-    else if(Date.now()-lastContact>20000) message.textContent='正在重新连接本机服务…';
-  },5000);
-  setTimeout(()=>{if(!ready) unavailable()},9000);
-  frame.src=backend+'/pages/frame';
+    if(!auth.active){auth.remember('');loginView();return}
+    if(Date.now()-lastContact>40000)message.textContent='正在重新连接日志服务器…';
+    sync();
+  }
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+  setInterval(()=>{if(state?.running || Date.now()-lastContact>=12000)check()},5000);
+  if(auth.active)sync().then(ok=>{if(!ok&&waiting.hidden===false)loginView()});
+  else loginView();
 })();
 </script>
 </body>
