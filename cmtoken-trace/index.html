@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0M3KaYsoY4E+C6E1kBHC94cmOeDSOp6wxvEfVpX+m+M='; style-src 'unsafe-inline'; frame-src https://127.0.0.1:8765; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-i/zfVPZLkm49mCrcU2mz6n9En8IBBRhye8uciAACiPw='; style-src 'unsafe-inline'; frame-src https://127.0.0.1:8765; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>CMToken轨迹分析</title>
 <link rel="canonical" href="https://chenjw269.github.io/cmtoken-trace/">
 <style>
@@ -558,6 +558,7 @@ tr.kind-cron td:first-child { box-shadow: inset 3px 0 0 #d97706; }
 }
 .timeline.has-perf { container: perf / inline-size; }
 .perf-key { display: flex; gap: 12px; color: #536580; font-size: 12px; font-weight: 500; }
+.perf-key span { white-space: nowrap; }
 .perf-key span::before {
   display: inline-block; content: ""; width: 12px; height: 9px; margin-right: 5px;
   background: #efb760; border-radius: 2px;
@@ -587,7 +588,7 @@ tr.kind-cron td:first-child { box-shadow: inset 3px 0 0 #d97706; }
 .perf-first.outside, .perf-rate.outside { color: #9b460a; font-weight: 700; }
 @container perf (min-width: 670px) {
   .trace-row {
-    grid-template-columns: minmax(150px, 18%) minmax(0, 1fr) 82px 88px 62px 57px;
+    grid-template-columns: minmax(150px, 18%) minmax(0, 1fr) 74px 88px 62px 57px;
     gap: 9px; padding: 0 10px;
   }
   .trace-row .duration { grid-column: 5; }
@@ -796,7 +797,8 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     const {at, id, turns, ms} = session;
     const preview = previews[id] || '未记录用户输入';
     const kind = session.kind === 'cron' ? 'cron' : 'chat';
-    const models = [...new Set(turns.map(t => t.model))].join(' · ') || '未记录';
+    const names = turns.map(t => t.model).filter(name => name && name !== '未记录');
+    const models = [...new Set(names)].join(' · ') || '未记录';
     let tools = 0, failures = 0, recorded = 0, firstError = 0, firstGap = 0;
     turns.forEach((turn, n) => {
       if (turn.status === 'error') firstError ||= n + 1;
