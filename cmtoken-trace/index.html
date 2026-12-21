@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LHUGOZ+Bp6yAQRtF2Yo3KHcHCMysZ79KSEOQPBc3yMo=' 'sha256-L0gTZ8uFviGvSn70T11IGCYnjzhj0IuWZvAf440ZDOw=' 'sha256-mBsNPb5J0LIivswItMJ1ljmjRmsCsMuYrLUYyU2VeDY='; style-src 'unsafe-inline'; frame-src 'self'; connect-src https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/cmtoken-trace-route/route.json https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/refs/heads/cmtoken-trace-route/route.json https://api.github.com/repos/chenjw269/chenjw269.github.io/contents/route.json https://*.lhr.life/view https://*.lhr.rocks/view; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-egUo8kWd0jNbCg1iBZznVw34hzulPbMRhiU6nFYXVa0=' 'sha256-L0gTZ8uFviGvSn70T11IGCYnjzhj0IuWZvAf440ZDOw=' 'sha256-mBsNPb5J0LIivswItMJ1ljmjRmsCsMuYrLUYyU2VeDY='; style-src 'unsafe-inline'; frame-src 'self'; connect-src https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/cmtoken-trace-route/route.json https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/refs/heads/cmtoken-trace-route/route.json https://api.github.com/repos/chenjw269/chenjw269.github.io/contents/route.json https://*.lhr.life/view https://*.lhr.rocks/view; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>CMToken轨迹分析</title>
 <link rel="canonical" href="https://chenjw269.github.io/cmtoken-trace/">
 <style id="detail-css">
@@ -989,10 +989,10 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
         } else if (response.status === 429) {
           error.textContent = '登录尝试过于频繁，请稍后再试。';
         } else {
-          error.textContent = '登录服务暂时不可用，请稍后再试。';
+          error.textContent = response.message || '登录服务暂时不可用，请稍后再试。';
         }
-      } catch {
-        error.textContent = '无法连接登录服务，请检查网络后重试。';
+      } catch (problem) {
+        error.textContent = window.viewerLoginError ? window.viewerLoginError(problem) : '登录组件未加载，请刷新页面或更新浏览器。';
       } finally {
         
         button.disabled = false;
@@ -1013,26 +1013,62 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
   'use strict';
   const config = {"verify":"MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEj1gWPAD7yKOD+QPMGLdKPKE53R4gXhCR65JUU5qqHSfZvm5Cede1UfceWQueadc2TlRwFopkW1BXuyhqkoRGcA=="};
   const enc = new TextEncoder(), dec = new TextDecoder();
-  const b64 = bytes => btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+  const b64 = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   function bytes(text) {
-    const raw = atob(text.replaceAll('-','+').replaceAll('_','/'));
+    const raw = atob(text.replace(/-/g,'+').replace(/_/g,'/'));
     const array = new Uint8Array(raw.length);
     for(let i=0;i<raw.length;i++) array[i] = raw.charCodeAt(i);
     return array;
   }
   const requestHeader = b64(enc.encode('{"alg":"RSA-OAEP-256","enc":"A256GCM"}'));
   const answerHeader = b64(enc.encode('{"alg":"dir","enc":"A256GCM","zip":"DEF"}'));
+  const gzipHeader = b64(enc.encode('{"alg":"dir","enc":"A256GCM","cty":"application/gzip"}'));
+  const jsonHeader = b64(enc.encode('{"alg":"dir","enc":"A256GCM","cty":"application/json"}'));
+  function supportedFormat(){
+    if(typeof Blob.prototype.stream==='function' && typeof DecompressionStream==='function'){
+      for(const format of ['deflate-raw','gzip']){
+        try{new DecompressionStream(format);return format}catch{}
+      }
+    }
+    return 'json';
+  }
+  const replyFormat=supportedFormat();
+  const cancelled=()=>new DOMException('请求已取消','AbortError');
+  // 超时覆盖响应正文。旧版浏览器即使没有原生 timeout() 也可以发送请求。
+  async function fetchText(url, options, timeout, routeLookup=false) {
+    const {signal}=options;
+    if(signal?.aborted)throw cancelled();
+    const controller=new AbortController();
+    const abort=()=>controller.abort();
+    signal?.addEventListener('abort',abort);
+    const timer=setTimeout(abort,timeout);
+    try {
+      const response=await fetch(url,{...options,signal:controller.signal});
+      if(!response.ok)throw new Error(routeLookup && response.status===403?'limited':'unavailable');
+      return await response.text();
+    } catch(error) {
+      if(signal?.aborted)throw cancelled();
+      if(controller.signal.aborted)throw new Error('timeout');
+      if(error.message==='limited'||error.message==='unavailable')throw error;
+      throw new Error('network');
+    } finally {
+      clearTimeout(timer);
+      signal?.removeEventListener('abort',abort);
+    }
+  }
   // 仅从本仓库读取地址。验证签名后才接受新的临时地址和本次进程的公钥。
   const raw='https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/cmtoken-trace-route/route.json';
   const rawRef='https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/refs/heads/cmtoken-trace-route/route.json';
   const api='https://api.github.com/repos/chenjw269/chenjw269.github.io/contents/route.json?ref=cmtoken-trace-route';
-  const trust=crypto.subtle.importKey('spki',bytes(config.verify),{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+  let trust;
   const cachedRoute='cmtoken-trace/signed-route-v1';
   let current=null, pendingRoute=null;
   async function validated(info){
     if(!info || typeof info.url!=='string' || !/^https:\/\/[a-z0-9-]+(?:\.app)?\.lhr\.(?:life|rocks)$/.test(info.url)
        || typeof info.spki!=='string' || !/^[A-Za-z0-9+/]{450,625}={0,2}$/.test(info.spki)
        || typeof info.signature!=='string' || info.signature.length!==88) throw new Error('unknown route');
+    if(!window.crypto || !window.crypto.subtle)throw new Error('compatibility');
+    if(!trust)trust=crypto.subtle.importKey('spki',bytes(config.verify),{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
     const signed=enc.encode(info.url+'\n'+info.spki);
     if(!(await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},await trust,bytes(info.signature),signed)))
       throw new Error('unsigned route');
@@ -1054,31 +1090,71 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     }
     const version=force? Date.now(): Math.floor(Date.now()/30000);
     const primary=raw+'?v='+version, secondary=api+'&v='+version, alternate=rawRef+'?v='+version;
-    for(const path of (force?[secondary,alternate,primary]:[primary,alternate,secondary])){
-      try{
-        const response=await fetch(path,{method:'GET',cache:'no-store',redirect:'error',credentials:'omit',
-          referrerPolicy:'no-referrer',signal:AbortSignal.timeout(7000),
-          headers:{Accept:'application/vnd.github.raw+json'}});
-        if(!response.ok)continue;
-        const text=await response.text();
-        if(text.length>2048)continue;
-        const route=await validated(JSON.parse(text));
-        if(force && route.signature===current?.signature)continue;
-        current=route;
-        return current;
-      }catch{}
-    }
-    if(!current)throw new Error('route unavailable');
+    // 两个 raw 链接属于同一域名。优先为不同域名保留快速回退路径。
+    const paths=force?[secondary,alternate,primary]:[primary,secondary,alternate];
+    const result=await new Promise((resolve,reject)=>{
+      let settled=false, started=0, finished=0, timer;
+      let problem='route unavailable';
+      async function next(){
+        if(settled || started===paths.length)return;
+        const path=paths[started++];
+        clearTimeout(timer);
+        if(started<paths.length)timer=setTimeout(next,600);
+        try{
+          const text=await fetchText(path,{method:'GET',cache:'no-store',redirect:'error',credentials:'omit',
+            referrerPolicy:'no-referrer',headers:{Accept:'application/vnd.github.raw+json'}},7000,true);
+          if(text.length>2048)throw new Error('unknown route');
+          const info=await validated(JSON.parse(text));
+          if(!force || info.signature!==current?.signature){
+            settled=true;
+            clearTimeout(timer);
+            resolve(info);
+            return;
+          }
+        }catch(error){
+          if(error.message==='compatibility')problem='compatibility';
+          else if(['unsigned route','unknown route'].includes(error.message))problem='route invalid';
+          else if(error.message==='limited' && problem==='route unavailable')problem='route limited';
+        }
+        if(settled)return;
+        if(++finished===paths.length){
+          settled=true;
+          if(current)resolve(current);
+          else reject(new Error(problem));
+        }else next();
+      }
+      next();
+    });
+    current=result;
     return current;
   }
-  async function routeForRequest(force=false){
-    if(!force && current) return current;
-    if(!pendingRoute)pendingRoute=lookup(force).finally(()=>{pendingRoute=null});
+  async function routeForRequest(failedRoute){
+    // 其他并发请求可能已完成换址，直接复用新地址。
+    if(current && current.signature!==failedRoute?.signature) return current;
+    if(!pendingRoute)pendingRoute=lookup(!!failedRoute).finally(()=>{pendingRoute=null});
     return pendingRoute;
   }
   // 进入登录页时即检查当前地址，不传送账号信息。
   routeForRequest().catch(()=>{});
 
+  // 地址查询由所有请求共用。切换会话只停止当前请求的等待。
+  async function waitForRoute(signal, previous, allowFallback=false) {
+    if(signal?.aborted)throw cancelled();
+    if(!signal && !allowFallback)return routeForRequest(previous);
+    let timer, abort;
+    try {
+      const stop=new Promise((resolve,reject)=>{
+        abort=()=>reject(cancelled());
+        signal?.addEventListener('abort',abort);
+        // GitHub 延迟时仍允许在已验证的原地址重试一次，查址在后台继续。
+        if(allowFallback)timer=setTimeout(()=>resolve(previous),2000);
+      });
+      return await Promise.race([routeForRequest(previous),stop]);
+    } finally {
+      clearTimeout(timer);
+      signal?.removeEventListener('abort',abort);
+    }
+  }
   const identity=config.verify || config.url;
   const aes = (key,op) => crypto.subtle.importKey('raw',key,'AES-GCM',false,[op]);
   const random = n => crypto.getRandomValues(new Uint8Array(n));
@@ -1100,42 +1176,60 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
       else localStorage.setItem(keyName,JSON.stringify({until:expires,session:value,endpoint:identity}));
     } catch {}
   }
-  async function call(action, fields={}, session=token) {
-    const route=await routeForRequest();
+  async function call(action, fields={}, session=token, options={}) {
+    if(!window.isSecureContext || !window.crypto || !window.crypto.subtle || typeof AbortController==='undefined'){
+      throw new Error('compatibility');
+    }
+    const {signal}=options;
+    const route=await waitForRoute(signal);
     try {
-      return await exchange(route,action,fields,session);
+      return await exchange(route,action,fields,session,signal);
     } catch(error) {
-      if(!config.verify || error.message==='clock') throw error;
-      const next=await routeForRequest(true);
-      if(next.signature===route.signature || action==='update')throw error;
-      return exchange(next,action,fields,session);
+      if(signal?.aborted)throw cancelled();
+      const transient=['timeout','unavailable','network'].includes(error.message);
+      const retryDetail=action==='detail' && transient;
+      if(!transient && !['bad envelope','stale'].includes(error.message))throw error;
+      if(!config.verify && !retryDetail)throw error;
+      const next=config.verify ? await waitForRoute(signal,route,retryDetail) : route;
+      if(action==='update' || (!retryDetail && next.signature===route.signature))throw error;
+      return exchange(next,action,fields,session,signal);
     }
   }
-  async function exchange(route,action,fields,session) {
+  async function exchange(route,action,fields,session,signal) {
+    if(signal?.aborted)throw cancelled();
     const remote=crypto.subtle.importKey('spki',bytes(route.spki),
       {name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);
     const key=random(32), reply=random(32), iv=random(12);
     const request = {action, ...fields, session, reply:b64(reply), at:Math.floor(Date.now()/1000)};
+    if(replyFormat!=='deflate-raw')request.replyFormat=replyFormat;
     const wrapped = await crypto.subtle.encrypt({name:'RSA-OAEP'},await remote,key);
     const cipher = new Uint8Array(await crypto.subtle.encrypt(
       {name:'AES-GCM',iv,additionalData:enc.encode(requestHeader)},await aes(key,'encrypt'),
       enc.encode(JSON.stringify(request))));
     const envelope = [requestHeader,b64(new Uint8Array(wrapped)),b64(iv),
       b64(cipher.slice(0,-16)),b64(cipher.slice(-16))].join('.');
-    const response = await fetch(route.url+'/view',{
+    const answer = await fetchText(route.url+'/view',{
       method:'POST',mode:'cors',credentials:'omit',redirect:'error',
       headers:{'Content-Type':'text/plain'},cache:'no-store',referrerPolicy:'no-referrer',
-      body:envelope,signal:AbortSignal.timeout(action==='detail'?240000:action==='status'||action==='update'?90000:24000)
-    });
-    if(!response.ok) throw new Error('unavailable');
-    const parts=(await response.text()).split('.');
-    if(parts.length!==5 || parts[0]!==answerHeader || parts[1]!=='') throw new Error('bad envelope');
+      body:envelope,signal
+    },action==='detail'?15000:action==='status'||action==='update'?(replyFormat==='json'?240000:90000):24000);
+    const parts=answer.split('.');
+    const header=parts[0];
+    const expected=replyFormat==='gzip'?gzipHeader:replyFormat==='json'?jsonHeader:answerHeader;
+    if(parts.length!==5 || ![answerHeader,expected].includes(header) || parts[1]!=='') throw new Error('bad envelope');
     const payload=bytes(parts[3]), tag=bytes(parts[4]), buf=new Uint8Array(payload.length+tag.length);
     buf.set(payload);buf.set(tag,payload.length);
     const compressed=await crypto.subtle.decrypt(
-      {name:'AES-GCM',iv:bytes(parts[2]),additionalData:enc.encode(answerHeader)},await aes(reply,'decrypt'),buf);
-    const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
-    const result=JSON.parse(dec.decode(await new Response(stream).arrayBuffer()));
+      {name:'AES-GCM',iv:bytes(parts[2]),additionalData:enc.encode(header)},await aes(reply,'decrypt'),buf);
+    let decoded=compressed;
+    if(header!==jsonHeader){
+      try{
+        const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream(header===gzipHeader?'gzip':'deflate-raw'));
+        decoded=await new Response(stream).arrayBuffer();
+      }catch{throw new Error('decompression')}
+    }
+    if(signal?.aborted)throw cancelled();
+    const result=JSON.parse(dec.decode(decoded));
     if(config.verify)routeConfirmed(route);
     if(result.clock) throw new Error('clock');
     if(session && token===session && action!=='logout'){
@@ -1181,14 +1275,14 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     const models = [...new Set(names)].join(' · ') || '未记录';
     let tools = 0, failures = 0, recorded = 0, firstError = 0, firstGap = 0;
     turns.forEach((turn, n) => {
-      if (turn.status === 'error') firstError ||= n + 1;
-      if (turn.status === 'missing') firstGap ||= n + 1;
+      if (turn.status === 'error') firstError = firstError || n + 1;
+      if (turn.status === 'missing') firstGap = firstGap || n + 1;
       if (turn.counts) {
         const [timed, toolCount, failed] = turn.counts;
         recorded += timed;
         tools += toolCount;
         failures += failed;
-        if (failed) firstError ||= n + 1;
+        if (failed) firstError = firstError || n + 1;
         return;
       }
       for (const stage of turn.stages) {
@@ -1196,7 +1290,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
         if (model && stage.ms != null && !stage.estimated) recorded++;
         if (stage.kind === 'tool') tools++;
         if ((model || stage.kind === 'tool') && stage.failed) {
-          firstError ||= n + 1;
+          firstError = firstError || n + 1;
           failures++;
         }
       }
@@ -1280,7 +1374,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     const groups = root.querySelectorAll('.filters [data-filter]');
     const rows = sessions.map((session, i) => sessionRow(source, session, i, previews));
     const days = sessions.map(session => session.at.slice(0, 10)).sort();
-    const period = days[0] === days.at(-1) ? days[0] : days[0] + ' 至 ' + days.at(-1);
+    const period = days[0] === days[days.length-1] ? days[0] : days[0] + ' 至 ' + days[days.length-1];
     const recorded = rows.reduce((n, row) => n + row.recorded, 0);
     root.querySelector('.note').textContent = period + ' · ' +
       (recorded ? recorded + ' 次模型调用记录了耗时。' : '') + '点击会话查看每轮执行时间轴。';
@@ -1358,7 +1452,35 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
   const button = document.getElementById('expand');
   const [opening, bodyStart, ending] = ["\u003c!DOCTYPE html>\n\u003chtml lang=\"zh-CN\">\n\u003chead>\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'sha256-L0gTZ8uFviGvSn70T11IGCYnjzhj0IuWZvAf440ZDOw=' 'sha256-mBsNPb5J0LIivswItMJ1ljmjRmsCsMuYrLUYyU2VeDY='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'\">\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\u003ctitle>CMToken轨迹分析\u003c/title>\n\u003cstyle>", "\u003c/style>\n\u003cstyle>\n    header.top,.float-acts{display:none}\n    html,body{margin:0;padding:0;overflow:hidden}\n    .wrap{display:flow-root;padding:0;max-width:none}\n    .session-head h2,.session-head .kvs span{overflow-wrap:anywhere;min-width:0}\n    \u003c/style>\u003c/head>\n\u003cbody>\n\n\u003cdiv class=\"wrap\">\n", "\n\u003c/div>\n\u003cscript>\nconst versionSelect = document.getElementById(\"version\");\nif (versionSelect) {\n  versionSelect.addEventListener(\"change\", () => location.assign(versionSelect.value));\n  window.addEventListener(\"pageshow\", () => {\n    versionSelect.value = versionSelect.querySelector(\"option[selected]\").value;\n  });\n}\nfunction labelDetails(node) {\n  var summary = node.querySelector(\":scope > summary\");\n  if (summary) summary.textContent = node.open ? \"收起\" : \"展开\";\n}\nconst eventFilter = document.getElementById(\"event-filter\");\nif (eventFilter) {\n  eventFilter.addEventListener(\"change\", function () {\n    document.querySelectorAll(\".audit tr[data-event]\").forEach(function (row) {\n      row.hidden = !!this.value && row.dataset.event !== this.value;\n    }, this);\n    document.querySelector(\".audit-scroll\").scrollTop = 0;\n  });\n}\nfunction toggleAll(btn) {\n  var open = btn.getAttribute(\"data-open\") !== \"1\";\n  document.querySelectorAll(\"details\").forEach(function (node) {\n    node.open = open;\n    if (node.classList.contains(\"body\")) labelDetails(node);\n  });\n  btn.setAttribute(\"data-open\", open ? \"1\" : \"0\");\n  btn.textContent = open ? \"全部收起\" : \"全部展开\";\n}\ndocument.querySelectorAll(\"details.body\").forEach(function (node) {\n  labelDetails(node);\n  node.addEventListener(\"toggle\", function () { labelDetails(node); });\n});\n(function () {\n  var box = document.querySelector(\".float-acts\");\n  if (!box) return;\n  var btn = box.querySelector(\"button\");\n  var drag = null;\n  box.addEventListener(\"pointerdown\", function (ev) {\n    if (ev.button !== 0) return;\n    var rect = box.getBoundingClientRect();\n    drag = {\n      id: ev.pointerId,\n      x: ev.clientX,\n      y: ev.clientY,\n      left: rect.left,\n      top: rect.top,\n      moved: false\n    };\n  });\n  box.addEventListener(\"pointermove\", function (ev) {\n    if (!drag || ev.pointerId !== drag.id || ev.buttons !== 1) return;\n    var dx = ev.clientX - drag.x;\n    var dy = ev.clientY - drag.y;\n    if (!drag.moved && Math.hypot(dx, dy) \u003c 10) return;\n    if (!drag.moved) {\n      drag.moved = true;\n      box.classList.add(\"is-drag\");\n      box.setPointerCapture(ev.pointerId);\n    }\n    var x = Math.max(8, Math.min(window.innerWidth - box.offsetWidth - 8, drag.left + dx));\n    var y = Math.max(8, Math.min(window.innerHeight - box.offsetHeight - 8, drag.top + dy));\n    box.style.left = x + \"px\";\n    box.style.top = y + \"px\";\n    box.style.right = \"auto\";\n    box.style.bottom = \"auto\";\n    box.style.transform = \"none\";\n  });\n  function finish(ev) {\n    if (!drag || ev.pointerId !== drag.id) return;\n    var wasDrag = drag.moved;\n    drag = null;\n    box.classList.remove(\"is-drag\");\n    if (!wasDrag) toggleAll(btn);\n  }\n  box.addEventListener(\"pointerup\", finish);\n  box.addEventListener(\"pointercancel\", function (ev) {\n    if (!drag || ev.pointerId !== drag.id) return;\n    drag = null;\n    box.classList.remove(\"is-drag\");\n  });\n  btn.addEventListener(\"click\", function (ev) {\n    if (ev.detail === 0) toggleAll(btn);\n    ev.preventDefault();\n    ev.stopPropagation();\n  });\n})();\ndocument.addEventListener(\"click\", function (ev) {\n  var btn = ev.target.closest(\"[data-pick]\");\n  if (!btn) return;\n  var dual = btn.closest(\".dual\");\n  var mode = btn.getAttribute(\"data-pick\");\n  dual.querySelectorAll(\"[data-pick]\").forEach(function (item) {\n    item.classList.toggle(\"on\", item === btn);\n  });\n  dual.querySelectorAll(\"[data-pane]\").forEach(function (pane) {\n    pane.hidden = pane.getAttribute(\"data-pane\") !== mode;\n  });\n});\n\u003c/script>\n\u003cscript>// 原文、会话 ID 和工具数据只在本机展示，父页仅管理高度、滚动和展开状态。\n(() => {\n  'use strict';\n  const origin = \"https://chenjw269.github.io\";\n  if (parent === window) return;\n  const wrap = document.querySelector('.wrap');\n  const sections = [...wrap.querySelectorAll('details')];\n  const panes = [...wrap.querySelectorAll('.trace-scroll,.audit-scroll')];\n  let pending = false;\n  function layout() {\n    if (pending) return;\n    pending = true;\n    requestAnimationFrame(() => {\n      pending = false;\n      parent.postMessage({\n        type: 'layout', height: Math.ceil(wrap.getBoundingClientRect().height) + 1,\n        opened: sections.map(node => node.open), offsets: panes.map(node => node.scrollTop)\n      }, origin);\n    });\n  }\n  window.addEventListener('message', event => {\n    if (event.origin !== origin || event.source !== parent || !event.data) return;\n    const {type, open, opened, offsets} = event.data;\n    if (type === 'expand' && typeof open === 'boolean') {\n      sections.forEach(node => { node.open = open; });\n    } else if (type === 'restore' && Array.isArray(opened) && Array.isArray(offsets)) {\n      sections.forEach((node,i) => { if (typeof opened[i] === 'boolean') node.open = opened[i]; });\n      panes.forEach((node,i) => { if (Number.isFinite(offsets[i])) node.scrollTop = offsets[i]; });\n    } else return;\n    layout();\n  });\n  new ResizeObserver(layout).observe(wrap);\n  panes.forEach(node => node.addEventListener('scroll', layout, {passive:true}));\n  wrap.addEventListener('toggle', layout, true);\n  layout();\n})();\n\u003c/script>\u003c/body>\n\u003c/html>\n"];
   const head = opening + document.getElementById('detail-css').textContent + bodyStart;
+  // 只保存在当前登录页的内存中。旧网关没有正文版本时，只复用同一批列表。
+  const cache = new Map();
+  const maxChars = 2 * 1024 * 1024;
+  let chars = 0;
   let current = null;
+
+  function cacheKey(env, record, revision) {
+    return env + '/' + record.id + '/' + (record.detailVersion || revision);
+  }
+
+  function remember(key, fragment) {
+    if (fragment.length > maxChars) return;
+    chars -= cache.get(key)?.length || 0;
+    cache.delete(key);
+    cache.set(key, fragment);
+    chars += fragment.length;
+    while (cache.size > 16 || chars > maxChars) {
+      const oldest = cache.keys().next().value;
+      chars -= cache.get(oldest).length;
+      cache.delete(oldest);
+    }
+  }
+
+  window.primeDetail = function({source, id, fragment}, payload, revision) {
+    const record = payload.sources[source]?.find(row => row.id === id);
+    if (record && typeof fragment === 'string' && fragment) {
+      remember(cacheKey(source, record, revision), fragment);
+    }
+  };
 
   function visible() {
     return root.isConnected && !root.hidden && !app.hidden;
@@ -1369,66 +1491,118 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     return root.querySelector('iframe#trace-content');
   }
 
-  function clear() {
+  window.hideDetail = function() {
+    current?.controller.abort();
     current = null;
     tools.hidden = true;
+  };
+  window.clearDetails = function() {
+    window.hideDetail();
+    cache.clear();
+    chars = 0;
     root.replaceChildren();
+  };
+  window.addEventListener('pagehide', window.clearDetails);
+
+  function loading(record, preview) {
+    const box = document.createElement('section');
+    box.className = 'card';
+    const info = document.createElement('div');
+    info.className = 'session-head';
+    const title = document.createElement('h2');
+    title.textContent = preview || record.id;
+    const status = document.createElement('div');
+    status.className = 'kvs';
+    status.setAttribute('role', 'status');
+    status.textContent = record.at + ' · ' + record.turns.length + ' 轮 · 正在加载会话详情…';
+    info.append(title, status);
+    box.append(info);
+    root.replaceChildren(box);
   }
-  document.getElementById('logout').addEventListener('click', clear, true);
-  window.addEventListener('pagehide', clear);
 
   function failure(request, status) {
+    request.failed = true;
+    const old = activeFrame();
     const box = document.createElement('section');
     box.className = 'card';
     const note = document.createElement('p');
     note.setAttribute('role', 'alert');
     note.textContent = status === 409 ? '日志已更新，请刷新会话。' :
-      status === 401 ? '登录已过期，请重新登录。' : '暂时无法加载会话详情。';
+      status === 'timeout' ? '加载会话详情超时。' : '暂时无法加载会话详情。';
+    if (old) note.textContent += '下方显示的是上次加载的内容。';
     const retry = document.createElement('button');
     retry.type = 'button';
     retry.className = 'btn';
-    retry.textContent = status === 409 ? '刷新会话' : status === 401 ? '重新登录' : '重试';
+    retry.textContent = status === 409 ? '刷新会话' : '重试';
     retry.onclick = () => {
       if (current !== request || !visible() || box.parentElement !== root) return;
-      if (status === 409 || status === 401) return location.reload();
-      window.showDetail(request.env, request.id, request.revision, true);
+      if (!window.viewerAuth.active || status === 409) return window.checkViewerStatus();
+      window.showDetail(request.env, request.id, request.revision, true, request.record, request.preview);
     };
     box.append(note, retry);
-    root.replaceChildren(box);
+    if (old) root.firstElementChild.replaceWith(box);
+    else root.replaceChildren(box);
   }
 
-  window.showDetail = async function(env, id, revision, same) {
+  window.showDetail = async function(env, id, revision, same, record, preview) {
     if (!visible()) return;
-    const keep = same && current?.env === env && current.id === id && root.firstElementChild;
-    const request = {env, id, revision, restore: keep ? current.layout || current.restore : null};
-    const height = keep ? root.firstElementChild.style.height : '';
-    const loading = document.createElement('div');
-    loading.className = 'note';
-    loading.setAttribute('role', 'status');
-    loading.textContent = '正在加载会话详情…';
-    loading.style.height = height;
+    const key = cacheKey(env, record, revision);
+    if (current?.key === key && !current.failed) {
+      // 同一正文的在途请求也可以沿用。若旧版本返回 409，改用新版本重取。
+      current.revision = revision;
+      return;
+    }
+    const keep = same && current?.env === env && current.id === id && current.record.at === record.at;
+    const old = keep && activeFrame();
+    current?.controller.abort();
+    const request = {env, id, revision, record, preview, key, controller: new AbortController(),
+      layout: old && current.layout, restore: old && current.restore};
     current = request;
+    let fragment = cache.get(key);
+    if (!fragment) {
+      if (old) {
+        // 不移动现有 iframe，避免浏览器卸载它并丢失正在阅读的位置。
+        const status = document.createElement('div');
+        status.className = 'note';
+        status.setAttribute('role', 'status');
+        status.textContent = '正在更新会话详情，下方暂时保留上次内容。';
+        if (root.firstElementChild === old) root.prepend(status);
+        else root.firstElementChild.replaceWith(status);
+      } else {
+        tools.hidden = true;
+        loading(record, preview);
+      }
+      const fetchDetail = rev => window.viewerCall('detail',
+        {source:env, id, revision:rev, fragment:true}, undefined, {signal:request.controller.signal});
+      let result;
+      try {
+        result = await fetchDetail(revision);
+        if (current === request && result.status === 409 && revision !== request.revision) {
+          result = await fetchDetail(request.revision);
+        }
+      } catch (error) {
+        result = {status:error.message};
+      }
+      if (current !== request || !visible()) return;
+      if (!window.viewerAuth.active || result?.status === 401) return window.checkViewerStatus();
+      if (result?.status !== 200 || typeof result.fragment !== 'string' || !result.fragment) {
+        failure(request, result?.status);
+        if (result?.status === 409) window.checkViewerStatus();
+        return;
+      }
+      fragment = result.fragment;
+    }
+    remember(key, fragment);
+    request.restore = request.layout || request.restore;
+    request.layout = null;
     tools.hidden = true;
-    root.replaceChildren(loading);
-
-    let result;
-    try {
-      result = await window.viewerCall('detail', {source:env, id, revision, fragment:true});
-    } catch {
-      result = null;
-    }
-    // 切换会话、返回列表、登出甚至再次登录都会使原占位节点失效。
-    if (current !== request || !visible() || loading.parentElement !== root) return;
-    if (result?.status !== 200 || typeof result.fragment !== 'string' || !result.fragment) {
-      return failure(request, result?.status);
-    }
     const frame = document.createElement('iframe');
     frame.title = '会话详情';
     frame.id = 'trace-content';
     frame.referrerPolicy = 'no-referrer';
     frame.setAttribute('sandbox', 'allow-scripts allow-popups allow-popups-to-escape-sandbox');
-    frame.style.height = height;
-    frame.srcdoc = head + result.fragment + ending;
+    if (old) frame.style.height = old.style.height;
+    frame.srcdoc = head + fragment + ending;
     root.replaceChildren(frame);
   };
 
@@ -1506,15 +1680,16 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     syncInfo(env);
     detail.hidden=!show;
     list.hidden=show;
-    $('expand-tools').hidden=!show;
+    if(!show) $('expand-tools').hidden=true;
     if(show){
       navLink('全部会话',env);
       if(sessions[index+1]) navLink('上一条',env+'/'+sessions[index+1].id);
       if(sessions[index-1]) navLink('下一条',env+'/'+sessions[index-1].id);
       list.replaceChildren();
-      window.showDetail(env,record.id,state.revision,same);
+      window.showDetail(env,record.id,state.revision,same,record,payload.previews?.[record.id]);
       window.scrollTo(0,same?lastY:0);
     }else{
+      window.hideDetail?.();
       detail.replaceChildren();
       window.renderList(list,sessions,env,payload.previews);
       if(same) window.scrollTo(0,lastY);
@@ -1530,25 +1705,48 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
 // GitHub 上的会话列表和路由由 portal.js 共用。下面只负责远程登录、退出和刷新。
   const auth=window.viewerAuth;
   let generation=0, pending=false, queuedUpdate=false;
+  let listProblem='';
   function loginView(){
     generation++;
     pending=false;
     queuedUpdate=false;
+    window.clearDetails();
     reset();
     window.resetLogin();
     ready=true;
     waiting.hidden=true;
   }
   function networkError(error){
-    if(error?.message==='clock') return '请检查设备的日期和时间。';
-    return '暂时无法连接日志服务器，请稍后重试。';
+    switch(error?.message){
+      case 'clock':return '请检查设备的日期和时间。';
+      case 'route unavailable':return '未能从 GitHub 获取登录地址，请检查当前网络能否访问 api.github.com。';
+      case 'route limited':return 'GitHub 暂时限制地址查询，请稍后重试。';
+      case 'route invalid':return '登录地址未通过签名验证，已停止连接。请刷新页面。';
+      case 'compatibility':
+      case 'decompression':return '浏览器不支持所需的安全连接或解压功能，请更新浏览器后重试。';
+      case 'network':return '已获取登录地址，但无法连接加密通道。请检查网络或代理设置。';
+      case 'timeout':return '连接日志服务超时，请稍后重试。';
+      case 'unavailable':return '当前通道暂时不可用，请稍后重试。';
+      case 'bad envelope':return '通道返回了异常内容，已停止登录。请检查代理或网络验证页面。';
+      default:return '登录响应处理失败，请刷新页面或更新浏览器。';
+    }
   }
+  window.viewerLoginError=networkError;
   async function sync(action='status'){
     if(pending || !auth.active) return false;
     const turn=generation;
     pending=true;
     try{
-      const result=await window.viewerCall(action,{revision:state?.revision||'',listOnly:true});
+      const fields={revision:state?.revision||'',listOnly:true};
+      // 仅首次请求合并一个小详情。后续检查不携带正文，也不触发日志下载。
+      if(!payload){
+        const {env,id}=route();
+        fields.includeDetail={source:env,id};
+      }
+      let result=await window.viewerCall(action,fields);
+      if(turn!==generation) return false;
+      // 生成列表时碰上快照切换，只重读状态，不重复提交更新。
+      if(result.status===409)result=await window.viewerCall('status',fields);
       if(turn!==generation) return false;
       if(result.status===401){loginView();return false}
       if(result.status===429){message.textContent='刚刚已请求同步，请稍后再试。';return true}
@@ -1564,12 +1762,16 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
       if(result.data){
         const refresh=!!payload;
         payload=result.data;
+        if(result.detail)window.primeDetail(result.detail,payload,state.revision);
         display(refresh);
       }else syncInfo(route().env);
       return true;
     }catch(error){
       if(turn===generation){
-        if(!payload){loginView();window.loginMessage(networkError(error))}
+        if(!payload){
+          listProblem='已登录，会话列表加载失败。'+networkError(error);
+          loginView();window.loginMessage(listProblem)
+        }
         else message.textContent=networkError(error);
       }
       return false;
@@ -1591,9 +1793,10 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
       if(turn!==generation)return {status:503};
       if(result.status!==200)return result;
       auth.remember(result.session);
+      listProblem='';
       $('submit').textContent='正在加载会话…';
       if(await sync())return result;
-      return {status:503};
+      return {status:503,message:listProblem};
     }catch(error){
       if(error?.message==='clock')return {status:400};
       throw error;
@@ -1614,7 +1817,10 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
   }
   update.onclick=requestUpdate;
   $('retry').onclick=()=>location.reload();
-  window.addEventListener('hashchange',()=>display());
+  window.addEventListener('hashchange',()=>{
+    if(payload && !auth.active)return loginView();
+    display();
+  });
   window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
   function check(){
     if(!payload)return;
@@ -1622,6 +1828,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     if(Date.now()-lastContact>40000)message.textContent='正在重新连接日志服务器…';
     sync();
   }
+  window.checkViewerStatus=check;
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
   setInterval(()=>{if(state?.running || Date.now()-lastContact>=12000)check()},5000);
   if(auth.active)sync().then(ok=>{if(!ok&&waiting.hidden===false)loginView()});
