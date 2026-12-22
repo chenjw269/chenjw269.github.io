@@ -269,7 +269,7 @@ details[open] .model{white-space:normal}
   </article>
  </div></section>
  <section id="ai" aria-labelledby="aiTitle">
-  <div class="section-head"><h2 id="aiTitle"><svg class="i" aria-hidden="true"><use href="#radar"/></svg>免费 AI 资源追踪</h2><button id="switch" class="btn">手动清单</button></div>
+  <div class="section-head"><h2 id="aiTitle"><svg class="i" aria-hidden="true"><use href="#radar"/></svg>免费 AI 资源追踪</h2><button id="switch" class="btn">自定义清单</button></div>
   <div class="panel">
   <div id="subscription">
    <div class="feedbar">
@@ -287,7 +287,7 @@ details[open] .model{white-space:normal}
    <div id="foot"></div>
   </div>
   <div id="manual" hidden>
-   <div class="feedbar"><span>手动维护 · 仅保存在当前浏览器</span><button class="btn" id="create"><svg class="i"><use href="#add"/></svg>添加资源</button></div>
+   <div class="feedbar"><span>自定义资源 · 仅保存在当前浏览器</span><button class="btn" id="create"><svg class="i"><use href="#add"/></svg>添加资源</button></div>
    <div class="record labels"><span>资源名称</span><span>免费额度</span><span>状态</span><span>核对日期</span><span>编辑</span></div>
    <div id="list"></div>
   </div>
@@ -596,7 +596,7 @@ function mergedOffers(){
   for(const o of offers)add(o,false);
   for(const r of state.data){
     if(r.status!=='已收藏')continue;
-    add({title:r.title,group:'手动',fields:new Map([
+    add({title:r.title,group:'自定义',fields:new Map([
       ['提供方',r.title],['能领多少',r.quota],['核对日期',r.date],['去领',r.url]
     ])},true);
   }
@@ -631,10 +631,10 @@ function renderOffer(o){
   const details=el('details'),summary=el('summary'),dl=el('dl');
   const heading=el('span','headline');
   heading.append(el('strong','',o.title));
-  if(o.manual)heading.append(el('small','','手动'));
+  if(o.manual)heading.append(el('small','','自定义'));
   heading.insertAdjacentHTML('beforeend',icon('down'));
   summary.append(heading,el('span','model',f.get('能用在')||f.get('能领多少')));
-  dl.append(el('dt','','来源'),el('dd','',o.manual?'手动清单':'AIHOT · 数字生命卡兹克'));
+  dl.append(el('dt','','来源'),el('dd','',o.manual?'自定义清单':'AIHOT · 数字生命卡兹克'));
   for(const [key,value] of f){
     if(key!=='去领'&&key!=='能用在'&&!(o.manual&&['提供方','能领多少'].includes(key)))dl.append(el('dt','',key),el('dd','',value));
   }
@@ -654,7 +654,7 @@ function drawFeed(){
   const all=mergedOffers();
   const found=all.filter(o=>!query||normalize([o.title,...o.fields.values()].join(' ')).includes(query));
   const categories=['',...new Set(offers.map(o=>o.group))];
-  if(all.some(o=>o.manual))categories.push('手动');
+  if(all.some(o=>o.manual))categories.push('自定义');
   if(!categories.includes(category))category='';
   groups.replaceChildren();
   for(const group of categories){
@@ -671,7 +671,7 @@ function drawFeed(){
   page=expanded?Math.max(0,Math.min(page,pages-1)):0;
   const end=expanded?(page+1)*pageSize:previewSize;
   list.replaceChildren(...results.slice(page*pageSize,end).map(renderOffer));
-  if(!results.length)list.append(el('p','empty',query||category?'没有匹配的福利，试试其他模型或分类。':'暂无资源，可在手动清单中添加。'));
+  if(!results.length)list.append(el('p','empty',query||category?'没有匹配的福利，试试其他模型或分类。':'暂无资源，可在自定义清单中添加。'));
   foot.replaceChildren();
   if(expanded&&pages>1){
     const prev=el('button','prev','上一页'),next=el('button','next','下一页');
@@ -715,7 +715,7 @@ async function refreshFeed(force=false){
     nextRead=Date.now()+300000;
     status.textContent=e.message==='format'?'订阅格式有变化':e.message==='service'?'订阅源暂不可用':'未连接本机读取服务';
     if(offers.length)status.textContent+=' · 显示上次读取的内容';
-    else status.textContent+=' · 仅显示手动清单';
+    else status.textContent+=' · 仅显示自定义清单';
     status.title='请确认本机读取服务已启动，允许浏览器访问本地网络后刷新。';
     drawFeed();
   }finally{
@@ -724,7 +724,7 @@ async function refreshFeed(force=false){
 }
 $('#switch').onclick=()=>{
   manual.hidden=!manual.hidden;feed.hidden=!manual.hidden;
-  $('#switch').textContent=manual.hidden?'手动清单':'返回列表';
+  $('#switch').textContent=manual.hidden?'自定义清单':'返回列表';
   if(!feed.hidden)refreshFeed();
 };
 $('#order').onchange=e=>{state.order=e.target.value;page=0;save();drawFeed()};
