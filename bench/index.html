@@ -322,7 +322,7 @@ details[open] .model{white-space:normal}
  <footer><button type="button" class="btn danger" id="remove">删除</button><button type="button" class="btn" onclick="this.closest('dialog').close()">取消</button><button class="btn primary">保存</button></footer>
 </form></dialog>
 <p id="notice" hidden role="status" style="position:fixed;bottom:0;padding:10px;background:var(--surface);width:100%;text-align:center">浏览器存储不可用，本次更改仅在当前页面有效。</p>
-<script data-key="MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEZZwbwY1q9cp1FyzGHrsd/HS6ykVWZEhkYLKFE7pzJD8tnoiNGxbOpa5jZJdFlAo7EbAwD9xuexP08EsKyxxYHw==" src="./reader.js?v=56d67e9a3010a8"></script>
+<script defer data-key="MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEZZwbwY1q9cp1FyzGHrsd/HS6ykVWZEhkYLKFE7pzJD8tnoiNGxbOpa5jZJdFlAo7EbAwD9xuexP08EsKyxxYHw==" src="./reader.js?v=3a864c267a9841"></script>
 <script>
 const $=s=>document.querySelector(s), cards=$('#cards');
 const key='workbench.hub.v1', names={qsb:'企数宝',trace:'Agent 轨迹分析台',ai:'免费 AI 资源追踪'};
@@ -535,8 +535,10 @@ form.onsubmit=e=>{
 $('#remove').onclick=()=>{
   if(current>=0&&confirm('确定删除「'+state.data[current].title+'」？')){state.data.splice(current,1);finish()}
 };
-// Keep the subscription in this tab's memory only.
+// Only the validated public feed is shared across visits. Preferences stay separate.
 const feed=$('#subscription'),manual=$('#manual'),filter=$('#filter');
+const feedCache='workbench.aihot.v1';
+let publication=null;
 let offers=[],category='',page=0,busy=false,nextRead=0;
 const pageSize=8,previewSize=4;
 let expanded=false;
@@ -719,6 +721,32 @@ function changePage(step){
   page+=step;drawFeed();
   $('#ai').scrollIntoView({block:'start'});
 }
+function restoreFeed(){
+  try{
+    const cached=JSON.parse(localStorage.getItem(feedCache));
+    if(!cached||!/^[a-f0-9]{64}$/.test(cached.version)||typeof cached.text!=='string'||
+       cached.text.length>1048576||!Number.isFinite(cached.until))return;
+    const data=parseFeed(cached.text);
+    publication={text:cached.text,version:cached.version,updated:data.updated};
+    // A stale copy can validate with its version, but must not be displayed as fresh.
+    if(cached.until>Date.now()){
+      offers=data.items;
+      $('#updated').textContent='源站更新于 '+data.updated+' · 缓存';
+    }
+  }catch{} // Storage can be unavailable, full, or reset by the browser.
+}
+function storeFeed(response,started){
+  const policy=response.headers.get('Cache-Control')||'';
+  const age=policy.match(/\bmax-age=(\d+)/i);
+  try{
+    if(!age||/no-store|no-cache/i.test(policy)||!/^([\da-f]{64})$/.test(publication.version)){
+      localStorage.removeItem(feedCache);
+      return;
+    }
+    const until=started+Math.min(3600,Number(age[1]))*1000;
+    localStorage.setItem(feedCache,JSON.stringify({...publication,until}));
+  }catch{}
+}
 async function refreshFeed(force=false){
   if(busy||(!force&&(Date.now()<nextRead||feed.hidden||$('#ai').hidden||document.hidden)))return;
   const status=$('#updated'),refresh=$('#refresh');
@@ -726,21 +754,35 @@ async function refreshFeed(force=false){
     status.textContent='订阅组件未加载 · 可前往 AIHOT 查看';
     return;
   }
-  busy=true;refresh.disabled=true;status.textContent='正在读取订阅…';
+  const started=Date.now();
+  busy=true;refresh.disabled=true;
+  status.textContent=offers.length?'源站更新于 '+publication.updated+' · 核对中':
+    publication?'正在核对订阅版本…':'正在读取订阅…';
   const controller=new AbortController();
   const timer=setTimeout(()=>controller.abort(),60000);
   try{
-    const response=await benchReader.read(controller.signal);
-    if(!response.ok)throw Error('service');
-    const data=parseFeed(await response.text());
-    offers=data.items;
-    status.textContent='源站更新于 '+data.updated;
-    drawFeed();
+    const response=await benchReader.read(controller.signal,publication?.version||'');
+    const version=response.headers.get('X-Feed-Version')||'';
+    if(response.status===304){
+      if(!version||version!==publication?.version)throw Error('version');
+      if(!offers.length){
+        offers=parseFeed(publication.text).items;
+        drawFeed();
+      }
+    }else{
+      if(!response.ok)throw Error('service');
+      const text=await response.text(),data=parseFeed(text);
+      publication={version,text,updated:data.updated};
+      offers=data.items;
+      drawFeed();
+    }
+    storeFeed(response,started);
+    status.textContent='源站更新于 '+publication.updated;
     nextRead=Date.now()+3600000;
   }catch(e){
     nextRead=Date.now()+300000;
     status.textContent=e.message==='format'?'订阅格式有变化':'订阅暂不可用';
-    status.textContent+=offers.length?' · 显示上次读取的内容':' · 可前往 AIHOT 查看';
+    status.textContent+=offers.length?' · 上次更新 '+publication.updated:' · 可前往 AIHOT 查看';
   }finally{
     clearTimeout(timer);busy=false;refresh.disabled=false;
   }
@@ -758,7 +800,8 @@ document.addEventListener('visibilitychange',()=>refreshFeed());
 window.addEventListener('focus',()=>refreshFeed());
 window.addEventListener('pageshow',()=>refreshFeed());
 setInterval(()=>refreshFeed(),60000);
-layout();render();drawFeed();refreshFeed();
+layout();render();restoreFeed();drawFeed();
+document.addEventListener('DOMContentLoaded',()=>refreshFeed(),{once:true});
 </script>
 </body>
 </html>

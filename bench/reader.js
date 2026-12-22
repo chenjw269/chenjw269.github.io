@@ -52,7 +52,7 @@
     }
   }
 
-  async function connect(source) {
+  async function connect(source, handshakes) {
     const result = await send(source, undefined, 7500)
     const record = result.encoding === 'base64' ? JSON.parse(atob(result.content)) : result
     const url = record.url
@@ -61,6 +61,12 @@
       throw Error('invalid tunnel address')
     }
     await verify('maxai-route-v1\n' + url, record.signature)
+    // The two GitHub mirrors often point to the same tunnel.
+    if (!handshakes.has(url)) handshakes.set(url, challenge(url))
+    return handshakes.get(url)
+  }
+
+  async function challenge(url) {
     const nonce = Array.from(random(24), x => x.toString(16).padStart(2, '0')).join('')
     const hello = await send(url + '/hello', nonce, 8500)
     await verify(['maxai-hello-v1', url, nonce, hello.spki].join('\n'), hello.signature)
@@ -79,10 +85,11 @@
     const sources = failed ? [next, fallback, first] : [first, next, fallback]
     // Resolve only after a signed challenge. Stale GitHub caches must not win the race.
     let done = false
+    const handshakes = new Map()
     pending = Promise.any(sources.map(async (url, i) => {
-      if (i) await new Promise(resolve => setTimeout(resolve, i * 1100))
+      if (i) await new Promise(resolve => setTimeout(resolve, i === 1 ? 120 : 900))
       if (done) throw Error('already resolved')
-      return connect(url)
+      return connect(url, handshakes)
     })).then(result => (current = result)).finally(() => {
       done = true
       pending = null
@@ -110,16 +117,16 @@
       delete meta.headers['Content-Encoding']
       return new Response(stream, meta)
     }
-    return new Response(meta.status === 204 || meta.status === 205 ? null : body.subarray(i + 1), meta)
+    return new Response([204, 205, 304].includes(meta.status) ? null : body.subarray(i + 1), meta)
   }
 
-  async function read(signal) {
+  async function read(signal, ifVersion = '') {
     if (!pin) pin = await crypto.subtle.importKey('spki', bytes(key),
       { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify'])
     const route = await discover()
     if (signal.aborted) throw Error('cancelled')
     const envelope = text(JSON.stringify({
-      method: 'GET', path, headers: {},
+      method: 'GET', path, headers: {}, ifVersion,
       acceptEncoding: typeof DecompressionStream === 'function' ? 'gzip' : 'identity',
       at: Math.floor(Date.now() / 1000)
     }) + '\n')
