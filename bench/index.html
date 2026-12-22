@@ -247,7 +247,7 @@ details[open] .model{display:block}
 </main>
 <dialog id="settings">
  <div class="row"><h2>管理组件</h2><button class="square" aria-label="关闭" onclick="this.closest('dialog').close()"><svg class="i"><use href="#close"/></svg></button></div>
- <div id="options"></div><p style="font-size:13px;color:var(--muted);margin-top:20px">拖动六点图标调整顺序。隐藏组件会保留数据。</p>
+ <div id="options"></div><p style="font-size:13px;color:var(--muted);margin-top:20px">拖动应用卡片上的六点图标调整顺序。资源清单固定在应用下方，隐藏组件会保留数据。</p>
 </dialog>
 <dialog id="editor"><form id="resource">
  <div class="row"><h2 id="editTitle"></h2><button type="button" class="square" aria-label="关闭" onclick="this.closest('dialog').close()"><svg class="i"><use href="#close"/></svg></button></div>
@@ -260,9 +260,9 @@ details[open] .model{display:block}
 </form></dialog>
 <p id="notice" hidden role="status" style="position:fixed;bottom:0;padding:10px;background:var(--surface);width:100%;text-align:center">浏览器存储不可用，本次更改仅在当前页面有效。</p>
 <script>
-const $=s=>document.querySelector(s), main=$('main'), cards=$('#cards');
+const $=s=>document.querySelector(s), cards=$('#cards');
 const key='workbench.hub.v1', names={qsb:'企数宝',trace:'Agent 轨迹分析台',ai:'免费 AI 资源追踪'};
-const state={dark:matchMedia('(prefers-color-scheme:dark)').matches,hidden:[],reverse:false,first:false,
+const state={dark:matchMedia('(prefers-color-scheme:dark)').matches,hidden:[],reverse:false,
   data:[
     ['Gemini API','Gemini 3.8 Flash、3.5 Flash-Lite 等模型限额内免费输入和输出','https://aistudio.google.com/docs/pricing'],
     ['Groq','GPT-OSS 120B、20B 限额免费，每模型每天最多 100 次、20 万 Token','https://console.groq.com/docs/rate-limits'],
@@ -271,6 +271,8 @@ const state={dark:matchMedia('(prefers-color-scheme:dark)').matches,hidden:[],re
 };
 const defaults=state.data;
 try{Object.assign(state,JSON.parse(localStorage.getItem(key)))}catch{$('#notice').hidden=false}
+// Earlier versions let the feed move above the apps. Retire only that preference.
+if('first' in state){delete state.first;save()}
 for(const r of state.data){
   if(r.status==='追踪中')r.status='已收藏';
   const i=defaults.findIndex(d=>d.url===r.url&&d.title===r.title);
@@ -289,13 +291,13 @@ function layout(){
   $('#apps').hidden=$('#qsb').hidden&&$('#trace').hidden;
   $('#empty').hidden=!($('#apps').hidden&&$('#ai').hidden);
   cards.prepend($(state.reverse?'#trace':'#qsb'));
-  main.prepend($(state.first?'#ai':'#apps'));
+  for(const grip of cards.querySelectorAll('.grip'))grip.hidden=$('#qsb').hidden||$('#trace').hidden;
 }
 $('#theme').onclick=()=>{state.dark=!state.dark;layout();save()};
 $('#manage').onclick=()=>$('#settings').showModal();
-function reorder(id,other){
-  if(id==='ai'||other==='ai') state.first=!state.first;
-  else state.reverse=!state.reverse;
+function swapCards(){
+  if($('#qsb').hidden||$('#trace').hidden)return;
+  state.reverse=!state.reverse;
   layout();save();
 }
 for(const [id,name] of Object.entries(names)){
@@ -308,19 +310,16 @@ for(const [id,name] of Object.entries(names)){
     layout();save();
   };
   label.append(check);$('#options').append(label);
+  if(id==='ai')continue;
   const grip=document.createElement('button');
   grip.className='grip';grip.innerHTML=icon('drag');
   grip.ariaLabel='移动'+name;grip.title='拖动调整顺序，或用方向键移动';
-  (id==='ai'?item.querySelector('.actions'):item).append(grip);
+  item.append(grip);
   grip.onkeydown=e=>{
     if(!e.key.startsWith('Arrow'))return;
     e.preventDefault();
     const before=['ArrowUp','ArrowLeft'].includes(e.key);
-    if(id!=='ai'&&cards.firstElementChild!==cards.lastElementChild&&
-       !$('#qsb').hidden&&!$('#trace').hidden&&(cards.firstElementChild===item)!==before)
-      reorder(id,'');
-    else if(!$('#apps').hidden&&!$('#ai').hidden&&(id==='ai'?state.first:!state.first)!==before)
-      reorder(id,'ai');
+    if((cards.firstElementChild===item)!==before)swapCards();
     grip.focus();
   };
   grip.onpointerdown=e=>{
@@ -338,14 +337,14 @@ for(const [id,name] of Object.entries(names)){
       ghost.style.left=rect.left+ev.clientX-e.clientX+'px';
       ghost.style.top=rect.top+ev.clientY-e.clientY+'px';
       target?.classList.remove('target');
-      target=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('.app,#ai');
+      target=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('#cards > .app');
       if(target===item)target=null;
       target?.classList.add('target');
     };
     grip.onpointerup=grip.onpointercancel=ev=>{
       ghost?.remove();target?.classList.remove('target');item.classList.remove('moving');
       grip.onpointermove=grip.onpointerup=grip.onpointercancel=null;
-      if(ev.type==='pointerup'&&target)reorder(id,target.id);
+      if(ev.type==='pointerup'&&target)swapCards();
     };
   };
 }
