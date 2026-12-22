@@ -315,19 +315,32 @@ const key='workbench.hub.v1', names={qsb:'企数宝',trace:'Agent 轨迹分析�
 const state={dark:matchMedia('(prefers-color-scheme:dark)').matches,hidden:[],reverse:false,preferences:{},order:'value',
   data:[
     ['Gemini API','Gemini 3.8 Flash、3.5 Flash-Lite 等模型限额内免费输入和输出','https://aistudio.google.com/docs/pricing'],
-    ['Groq','GPT-OSS 120B、20B 限额免费，每模型每天最多 100 次、20 万 Token','https://console.groq.com/docs/rate-limits'],
-    ['OpenRouter','未充值账户每天可调用免费模型 50 次','https://openrouter.ai/docs/api_reference/limits']
+    ['Groq','GPT-OSS 120B、20B 限额免费，每模型每天最多 100 次、20 万 Token','https://console.groq.com/docs/rate-limits']
   ].map(([title,quota,url])=>({title,quota,url,date:'2026-12-22',status:'已收藏'}))
 };
 const defaults=state.data;
 try{Object.assign(state,JSON.parse(localStorage.getItem(key)))}catch{$('#notice').hidden=false}
-// Earlier versions let the feed move above the apps. Retire only that preference.
-if('first' in state){delete state.first;save()}
+// Retire the old preset once, without deleting edited or subsequently added entries.
+const upgrade=state.presetVersion===undefined;
+if(upgrade){
+  state.presetVersion=2;
+  const url='https://openrouter.ai/docs/api_reference/limits';
+  const index=state.data.findIndex(r=>r.title==='OpenRouter'&&r.url===url&&
+    r.quota==='未充值账户每天可调用免费模型 50 次'&&r.date==='2026-12-22');
+  if(index>=0){
+    state.data.splice(index,1);
+    if(!state.data.some(r=>r.title==='OpenRouter'&&r.url===url))
+      delete state.preferences[JSON.stringify([url,'openrouter'])];
+  }
+}
+const legacyLayout='first' in state;
+if(legacyLayout)delete state.first;
 for(const r of state.data){
   if(r.status==='追踪中')r.status='已收藏';
   const i=defaults.findIndex(d=>d.url===r.url&&d.title===r.title);
   if(i>=0&&r.quota===['部分模型限额内免费输入和输出','各模型的请求和 Token 限额不同'][i])r.quota=defaults[i].quota;
 }
+if(legacyLayout||(upgrade&&state.data!==defaults))save();
 function save(){
   try{localStorage.setItem(key,JSON.stringify(state))}catch{$('#notice').hidden=false}
 }
@@ -555,7 +568,7 @@ function offerTier(o){
   // Product restrictions outweigh headline token counts. Don't match brands
   // inside the list of models supported by a different platform.
   if(/小浣熊|\bTRAE\b|微信小程序/i.test(brand)||/(?:限|仅)(?:在)?(?:产品|应用|客户端|小程序|云开发)内|仅限内置模型/.test(terms+' '+usage))return 'D';
-  if(/魔搭|\b(?:modelscope|openrouter)\b/i.test(brand))return 'S';
+  if(/魔搭|\bmodelscope\b/i.test(brand))return 'S';
   const special=/OCR|ASR|TTS|语音|配音|音频|向量|生图|翻译|视觉模型|文档识别|解析文档|文档解析|专用模型|生\s*3D|U2-Decision|ElevenLabs|VLM Run/i;
   if(special.test(subject)&&!/文本|语言模型|通用模型|全系模型|全模型/.test(subject))return 'C';
   if(f('截止')||/新人|新用户|新客|新账号|限时|限免|一次性|仅限首次|体验卡|限领一次|\d+\s*天试用/.test(terms))return 'B';
