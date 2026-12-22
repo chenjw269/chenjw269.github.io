@@ -565,10 +565,9 @@ function offerTier(o){
   const subject=o.title+' '+f('能领多少');
   const terms=subject+' '+f('门槛');
   const usage=f('能用在');
-  // Product restrictions outweigh headline token counts. Don't match brands
-  // inside the list of models supported by a different platform.
+  // Preferred providers take precedence over restrictions on in-app credits.
+  if(/魔搭|\b(?:modelscope|opencode)\b/i.test(brand))return 'S';
   if(/小浣熊|\bTRAE\b|微信小程序/i.test(brand)||/(?:限|仅)(?:在)?(?:产品|应用|客户端|小程序|云开发)内|仅限内置模型/.test(terms+' '+usage))return 'D';
-  if(/魔搭|\bmodelscope\b/i.test(brand))return 'S';
   const special=/OCR|ASR|TTS|语音|配音|音频|向量|生图|翻译|视觉模型|文档识别|解析文档|文档解析|专用模型|生\s*3D|U2-Decision|ElevenLabs|VLM Run/i;
   if(special.test(subject)&&!/文本|语言模型|通用模型|全系模型|全模型/.test(subject))return 'C';
   if(f('截止')||/新人|新用户|新客|新账号|限时|限免|一次性|仅限首次|体验卡|限领一次|\d+\s*天试用/.test(terms))return 'B';
