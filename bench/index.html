@@ -24,9 +24,9 @@ header .wrap{height:76px}
 button:hover{background:var(--hover)}
 .primary{background:#345fe8;color:white;border-color:transparent}
 .primary:hover{background:#224bcb}
-main{display:flex;flex-direction:column;gap:32px;padding:40px 0 64px}
+main{display:flex;flex-direction:column;gap:28px;padding:32px 0 48px}
 h1,h2{font-size:20px;letter-spacing:.2px;font-weight:650}
-#cards{display:grid;gap:20px;grid-template-columns:repeat(2,1fr);margin-top:16px}
+#cards{display:grid;gap:20px;grid-template-columns:repeat(2,1fr)}
 .app,.panel,dialog{background:var(--surface);border-radius:19px;border:1px solid var(--line);box-shadow:var(--shadow)}
 .app{--accent:#295de2;--tint:#dfeaff;--edge:#d6e3fb;position:relative;overflow:hidden;background:linear-gradient(115deg,var(--surface) 6%,var(--tint));border-color:var(--edge);transition:transform .2s,box-shadow .2s}
 .app.trace{--accent:#7248db;--tint:#ece4ff;--edge:#e5dcf6}
@@ -50,9 +50,7 @@ h1,h2{font-size:20px;letter-spacing:.2px;font-weight:650}
 .app .grip{position:absolute;right:9px;top:10px;opacity:.7}
 .grip:hover{opacity:1;color:var(--blue)}
 .panel{overflow:hidden}
-.panel>.row{padding:21px 22px 21px 26px}
-.panel h2{display:flex;align-items:center;gap:10px}
-.panel h2 .i{width:24px;height:24px;color:var(--blue)}
+
 .panel .btn{font-size:13px;height:34px;padding:0 12px}
 .panel .btn .i{width:16px;height:16px}
 .record{display:grid;align-items:center;grid-template-columns:1.15fr 1.55fr .65fr .75fr 36px;gap:14px;min-height:78px;border-top:1px solid var(--line);padding:12px 28px;color:var(--muted);overflow-wrap:anywhere}
@@ -86,67 +84,106 @@ dialog footer{display:flex;gap:10px;justify-content:end;margin-top:23px}
 @media(max-width:740px){
  header .wrap{height:64px}.brand{font-size:18px;gap:7px}.brand svg{width:29px}
  .actions{gap:6px}.btn,.square{height:34px;padding:0 10px;font-size:13px}.square{width:34px;padding:0}
- main{padding:24px 0;gap:20px}h1,h2{font-size:18px}#cards{grid-template-columns:1fr;gap:12px;margin-top:12px}
+ main{padding:24px 0;gap:20px}h1,h2{font-size:18px}#cards{grid-template-columns:1fr;gap:12px}
  .app a{padding:19px 18px}.app p{margin:11px 0 17px}.art{right:-6px;bottom:-11px;width:42%}
- .panel>.row{padding:16px 10px 16px 16px}.panel h2{font-size:16px;gap:6px}.panel h2 .i{width:20px}
+
  .panel .btn{padding:0 8px;gap:3px;font-size:12px}.panel .actions{gap:2px}
  .labels{display:none}.record{grid-template-columns:1fr auto 29px;padding:14px 15px;gap:6px 7px}
  .source{gap:8px}.logo{width:30px;height:30px;border-radius:9px}
  .quota,time{grid-column:1/-1}.quota{grid-row:2;font-size:13px}time{grid-row:3;font-size:12px;color:var(--dim)}
  time:before{content:'核对日期　'}.pill{font-size:11px;padding:3px 8px}.open{font-size:13px}
 }
-@media(max-width:390px){.panel h2 .i,.actions .btn .i{display:none}.art{opacity:.65;right:-16px}.app p{font-size:12px}.brand{font-size:17px}.name{font-size:17px}}
-.feedbar,#tools,#groups,.byline,.offer,.go,#foot{display:flex;align-items:center;gap:10px}
-.feedbar,#tools{justify-content:space-between;flex-wrap:wrap}
-.feedbar{font-size:13px;color:var(--muted);padding:0 26px 17px;gap:6px}
-.byline,.go,#foot a{color:var(--blue);font-weight:500;gap:5px}
-.byline:hover,.go:hover,#foot a:hover{text-decoration:underline}
+@media(max-width:390px){.actions .btn .i{display:none}.art{opacity:.65;right:-16px}.app p{font-size:12px}.brand{font-size:17px}.name{font-size:17px}}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:34px;margin-bottom:14px}
+.section-head h2{display:flex;align-items:center;gap:9px}
+.section-head h2 .i{width:22px;height:22px;color:var(--blue);stroke-width:2}
+#switch{height:32px;font-size:13px;padding:0 12px;background:var(--surface)}
+#switch:hover{background:var(--hover)}
+.feedbar,#tools,#groups,.byline,.go,#foot,.controls,.credits,.headline{display:flex;align-items:center;gap:9px}
+.feedbar,#tools{justify-content:space-between;flex-wrap:wrap;padding:13px 22px}
+.feedbar{font-size:13px;color:var(--muted);gap:4px}
+.byline{gap:5px;color:var(--muted)}
+.byline:hover{color:var(--blue)}
 .byline .i,.go .i{width:14px;height:14px}
-#tools{background:color-mix(in srgb,var(--bg) 65%,var(--surface));padding:10px 22px;border-block:1px solid var(--line)}
-#groups{gap:4px;flex-wrap:wrap}
-#groups button{border-radius:7px;color:var(--muted);padding:6px 11px;font-size:13px;gap:6px}
+.credits{gap:5px;flex-wrap:wrap;font-size:12px}
+#refresh{color:var(--muted);width:26px;height:26px;justify-content:center;border-radius:7px}
+#refresh .i{width:15px;height:15px}
+button:disabled{opacity:.45;cursor:default}
+#tools{background:color-mix(in srgb,var(--bg) 65%,var(--surface));padding:9px 18px;border-block:1px solid var(--line)}
+#groups{gap:3px;flex-wrap:wrap}
+#groups button{border-radius:8px;color:var(--muted);padding:6px 9px;font-size:13px;gap:5px;white-space:nowrap}
 #groups button[aria-pressed=true]{background:var(--hover);color:var(--blue);font-weight:600}
 #groups small{font-size:12px;opacity:.86}
-#filter{width:214px;max-width:100%;background:var(--surface);font-size:13px;margin:0;padding:7px 11px}
-.offer{align-items:flex-start;padding:18px 26px;gap:16px}
+#filter,#order{width:196px;background:var(--surface);font-size:13px;margin:0;padding:6px 10px;height:33px;min-width:0}
+#order{width:auto;cursor:pointer;padding-right:4px}
+.offer{display:grid;grid-template-columns:38px minmax(0,1fr) 32px auto;column-gap:14px;align-items:start;padding:13px 24px}
 .offer+.offer,#foot{border-top:1px solid var(--line)}
-.stamp{width:38px;height:38px;display:grid;place-items:center;flex-shrink:0;background:hsl(var(--tone) 85% 96%);color:hsl(var(--tone) 67% 40%);font-size:17px;font-weight:650;border-radius:12px;margin-top:3px}
-.dark .stamp{background:hsl(var(--tone) 40% 23%);color:hsl(var(--tone) 90% 80%)}
-.credits{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-#refresh{min-width:26px;height:26px;justify-content:center;color:var(--muted);border-radius:7px}
-#refresh .i{width:15px;height:15px}
-#refresh:disabled{opacity:.5}
-.offer .go{margin-top:7px;padding:3px 10px;background:var(--hover);border-radius:8px}
-.offer .go:hover{color:white;background:#345fe8;text-decoration:none}
-.offer details{min-width:0;flex:1;overflow-wrap:anywhere}
+.offer .logo{width:38px;height:38px;margin-top:3px;box-shadow:0 1px 3px #17223906}
+.logo img,.logo svg{display:block;object-fit:contain;width:25px;height:25px}
+.logo.category{background:var(--hover);border-color:transparent;color:var(--blue)}
+.logo.category .i{width:22px;height:22px}
+.offer .go{justify-content:center;min-width:79px;margin-top:7px;padding:5px 10px;color:var(--blue);background:var(--hover);border-radius:8px;gap:6px;line-height:20px;font-size:13px;font-weight:500}
+.offer .go:hover{color:white;background:#345fe8}
+.offer details{min-width:0;overflow-wrap:anywhere}
 .offer summary{cursor:pointer;list-style:none}
 .offer summary::-webkit-details-marker{display:none}
-.offer summary strong{font-size:15px;line-height:24px}
-.offer summary strong:after{content:'';display:inline-block;margin:0 5px 3px 12px;width:6px;height:6px;transform:rotate(45deg);border:solid var(--dim);border-width:0 1.6px 1.6px 0}
-.offer details[open] strong:after{transform:rotate(225deg);margin-bottom:0}
+.headline{gap:7px;line-height:23px}
+.headline strong{font-size:15px;font-weight:600}
+.headline .i{width:14px;height:14px;stroke-width:2;color:var(--dim)}
+details[open] .headline .i{transform:rotate(180deg)}
+.headline small{flex:none;font-size:11px;line-height:17px;border-radius:5px;padding:0 6px;color:var(--muted);background:var(--bg);white-space:nowrap}
 .offer summary:hover strong{color:var(--blue)}
-.model{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:5px;color:var(--muted);font-size:13px}
-details[open] .model{display:block}
-.offer dl{display:grid;grid-template-columns:auto 1fr;background:var(--bg);padding:14px 18px;gap:9px 16px;margin:14px 0 0;font-size:13px;border-radius:10px;line-height:1.7}
+.model{display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;margin-top:3px;color:var(--muted);font-size:13px}
+details[open] .model{white-space:normal}
+.offer dl{display:grid;grid-template-columns:auto 1fr;background:var(--bg);padding:14px 18px;gap:8px 14px;margin:12px 0 0;font-size:13px;border-radius:10px;line-height:1.7}
 .offer dt{color:var(--muted)}.offer dd{margin:0}
-.go{flex-shrink:0;font-size:13px;line-height:24px}
-#foot{justify-content:center;flex-wrap:wrap;gap:16px;padding:14px;color:var(--muted);font-size:13px}
+.preference{position:relative;display:grid;place-items:center;height:32px;width:32px;color:var(--dim);margin-top:6px;border-radius:8px}
+.preference select{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}
+.preference:hover,.preference:focus-within{background:var(--hover);color:var(--blue)}
+.preference:focus-within{outline:2px solid var(--blue)}
+.preference .i{width:18px;height:18px}
+.preference.high .i{color:#e99b17;fill:#ffca51}.preference.low{color:var(--blue)}
+#foot{justify-content:center;flex-wrap:wrap;gap:12px;padding:8px 12px;color:var(--muted);font-size:13px}
 #foot:empty{display:none}
-#foot button{border-radius:6px;padding:4px 8px;color:var(--blue)}
-.feed-error{padding:24px;background:var(--bg);margin:0 26px 20px;border-radius:12px;text-align:center;line-height:1.9;color:var(--muted)}
-.feed-error a{color:var(--blue)}
-@media(max-width:870px){#filter{width:100%}#groups{gap:3px}#groups button{padding:6px 8px}}
-@media(max-width:740px){
- .feedbar{padding:0 16px 14px;font-size:12px}
- #tools{padding:9px 12px}.offer{padding:15px 16px;gap:10px}
- .offer summary strong{font-size:14px}.offer dl{padding:11px;gap:7px;grid-template-columns:1fr}
- .offer dt{font-weight:600}.offer dd{margin-bottom:4px}
- #groups button{padding:5px 6px;font-size:12px;gap:3px}
- .go,.model{font-size:12px}.feed-error{margin-inline:14px;font-size:13px}
- .stamp{display:none}.offer{position:relative}.offer summary strong{display:inline-block;max-width:calc(100% - 78px)}
- .offer .go{position:absolute;top:13px;right:14px;margin-top:0;padding:2px 7px}
- #foot{gap:6px}.offer summary strong:after{margin-left:6px}
+#foot button{border-radius:7px;padding:6px 10px;color:var(--blue);gap:6px}
+#foot .i{width:15px;height:15px}
+#foot .expand[aria-expanded=true] .i{transform:rotate(180deg)}
+@media(max-width:950px){
+ #tools{padding:9px 14px}.controls{flex:1;min-width:279px;justify-content:end}
+ #filter{width:auto;flex:1;max-width:300px}
 }
+@media(max-width:740px){
+ .section-head{margin-bottom:10px;min-height:30px}.section-head h2{gap:6px}
+ .section-head h2 .i{width:19px;height:19px}#switch{font-size:12px;padding:0 8px;height:30px}
+ .feedbar{padding:11px 15px;font-size:12px}
+ #tools{padding:8px 10px;gap:8px}
+ #groups{gap:2px}#groups button{padding:5px 6px;font-size:12px;gap:3px}#groups small{font-size:11px}
+ .controls{min-width:100%}#filter{max-width:none}
+ .offer{padding:12px 14px;grid-template-columns:32px minmax(0,1fr) 28px auto;column-gap:8px}
+ .offer .logo{width:32px;height:32px;margin-top:4px;border-radius:9px}
+ .logo img,.logo svg{width:22px;height:22px}
+ .offer .go{min-width:0;margin-top:6px;padding:4px 7px;font-size:12px;gap:3px}
+ .headline{gap:4px;line-height:20px}.headline strong{font-size:14px}
+ .preference{width:28px;height:30px;margin-top:4px}
+ .model{font-size:12px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+ details[open] .model{display:block}
+ .offer dl{padding:10px;gap:6px;grid-template-columns:1fr}
+ .offer dt{font-weight:600}.offer dd{margin-bottom:4px}
+ #foot{gap:4px;padding:7px 4px}#foot button{padding:5px 7px}
+}
+@media(max-width:520px){
+ #groups{width:100%;justify-content:space-between;gap:0}
+ #groups button{padding:5px 4px}#groups button:not(:first-child) small{display:none}
+ .offer{position:relative;display:block;min-height:70px}
+ .offer .logo{position:absolute;top:9px;left:12px}
+ .headline{padding-left:39px;min-height:32px;margin-right:85px;flex-wrap:wrap}
+ .headline strong{font-size:13px}.headline .i{display:none}
+ .offer .go,.offer .preference{position:absolute;right:10px;top:13px;margin-top:0}
+ .offer .go{width:58px;justify-content:center;padding:4px 2px}.go .i{width:12px;height:12px}
+ .offer .preference{right:70px}
+ .model{margin-top:6px}
+}
+@media(max-width:360px){.section-head h2{font-size:16px}.section-head h2 .i{width:17px;height:17px}.wrap{width:94%}.offer{padding-inline:10px}.headline{margin-right:88px}.offer .logo{left:9px}}
 </style>
 </head>
 <body>
@@ -159,6 +196,13 @@ details[open] .model{display:block}
  <symbol id="drag" viewBox="0 0 24 24"><path stroke-width="3.3" d="M9 5h0m6 0h0m-6 7h0m6 0h0m-6 7h0m6 0h0"/></symbol>
  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6q-4-3-10-1v14q5-2 10 1 5-3 10-1V5q-6-2-10 1v14"/></symbol>
  <symbol id="flow" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M6 8.6v6.8M18 9q0 4-5 4t-6 3"/></symbol>
+ <symbol id="appsIcon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+ <symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.4 7 1-5.1 5 1.2 7L12 18l-6.2 3.4 1.2-7-5.1-5 7-1Z"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="lower" viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M5 21h14"/></symbol>
+ <symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3M9 9h6v6H9z"/></symbol>
+ <symbol id="spark" viewBox="0 0 24 24"><path d="M10 4Q10 13 2 13q8 0 8 9 0-9 8-9-8 0-8-9Zm9-2v6m-3-3h6"/></symbol>
+ <symbol id="ticket" viewBox="0 0 24 24"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4zM15 5v3m0 3v2m0 3v3"/></symbol>
  <symbol id="radar" viewBox="0 0 24 24"><path d="M21.3 9a9.8 9.8 0 1 1-6.4-6.3M17.6 11A5.7 5.7 0 1 1 13 6.4M12 12l8.5-8.5"/><circle cx="12" cy="12" r="1"/></symbol>
  <symbol id="add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
  <symbol id="pen" viewBox="0 0 24 24"><path d="m4 16 12-12a3 3 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></symbol>
@@ -166,12 +210,13 @@ details[open] .model{display:block}
 </defs>
 </svg>
 <header><div class="wrap row">
- <div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><path fill="#365fed" d="M2 10 18 1l16 9-16 9zM2 15l16 9 16-9v6l-16 9L2 21z"/><path fill="#84acff" d="m2 25 16 9 16-9-5-2.8L18 28 7 22.2z"/><path fill="#2149d9" d="M18 24v6l16-9v-6z"/></svg>Workbench</div>
+ <h1 class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><path fill="#365fed" d="M2 10 18 1l16 9-16 9zM2 15l16 9 16-9v6l-16 9L2 21z"/><path fill="#84acff" d="m2 25 16 9 16-9-5-2.8L18 28 7 22.2z"/><path fill="#2149d9" d="M18 24v6l16-9v-6z"/></svg>Workbench</h1>
  <div class="actions"><button id="theme" class="square" aria-label="切换主题"><svg class="i"><use href="#moon"/></svg></button>
  <button class="btn" id="manage"><svg class="i"><use href="#sliders"/></svg>管理组件</button></div>
 </div></header>
 <main class="wrap">
- <section id="apps"><h1>应用入口</h1><div id="cards">
+ <section id="apps" aria-labelledby="appsTitle">
+  <div class="section-head"><h2 id="appsTitle"><svg class="i" aria-hidden="true"><use href="#appsIcon"/></svg>应用入口</h2></div><div id="cards">
   <article class="app" id="qsb">
    <a target="_blank" rel="noopener noreferrer" href="https://chenjw269.github.io/maxai/knowledge-upload?backend=local">
     <div class="name"><span class="tile"><svg class="i"><use href="#book"/></svg></span>企数宝<span class="tag">本地版</span></div>
@@ -223,16 +268,20 @@ details[open] .model{display:block}
    </a>
   </article>
  </div></section>
- <section class="panel" id="ai">
-  <div class="row"><h2><svg class="i"><use href="#radar"/></svg>免费 AI 资源追踪</h2><div class="actions"><button id="switch" class="btn">手动清单</button></div></div>
+ <section id="ai" aria-labelledby="aiTitle">
+  <div class="section-head"><h2 id="aiTitle"><svg class="i" aria-hidden="true"><use href="#radar"/></svg>免费 AI 资源追踪</h2><button id="switch" class="btn">手动清单</button></div>
+  <div class="panel">
   <div id="subscription">
    <div class="feedbar">
     <a class="byline" target="_blank" rel="noopener noreferrer" href="https://aihot.news/free-tokens">来自订阅「数字生命卡兹克」 · aihot.news <svg class="i"><use href="#arrow"/></svg></a>
     <div class="credits"><span id="updated" role="status"></span><button id="refresh" title="刷新订阅" aria-label="刷新订阅"><svg class="i" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-.8 6M20 4v6h-6"/></svg></button></div>
    </div>
-   <div id="tools" hidden>
+   <div id="tools">
     <div id="groups"></div>
-    <input type="search" id="filter" aria-label="搜索福利、模型或平台" placeholder="搜索福利、模型或平台">
+    <div class="controls">
+     <select id="order" aria-label="排序方式"><option value="value">价值优先</option><option value="source">原始顺序</option></select>
+     <input type="search" id="filter" aria-label="搜索福利、模型或平台" placeholder="搜索福利、模型或平台">
+    </div>
    </div>
    <div id="offers"></div>
    <div id="foot"></div>
@@ -241,6 +290,7 @@ details[open] .model{display:block}
    <div class="feedbar"><span>手动维护 · 仅保存在当前浏览器</span><button class="btn" id="create"><svg class="i"><use href="#add"/></svg>添加资源</button></div>
    <div class="record labels"><span>资源名称</span><span>免费额度</span><span>状态</span><span>核对日期</span><span>编辑</span></div>
    <div id="list"></div>
+  </div>
   </div>
  </section>
  <p class="empty" id="empty" hidden>点击右上角「管理组件」添加应用和资源追踪。</p>
@@ -262,7 +312,7 @@ details[open] .model{display:block}
 <script>
 const $=s=>document.querySelector(s), cards=$('#cards');
 const key='workbench.hub.v1', names={qsb:'企数宝',trace:'Agent 轨迹分析台',ai:'免费 AI 资源追踪'};
-const state={dark:matchMedia('(prefers-color-scheme:dark)').matches,hidden:[],reverse:false,
+const state={dark:matchMedia('(prefers-color-scheme:dark)').matches,hidden:[],reverse:false,preferences:{},order:'value',
   data:[
     ['Gemini API','Gemini 3.8 Flash、3.5 Flash-Lite 等模型限额内免费输入和输出','https://aistudio.google.com/docs/pricing'],
     ['Groq','GPT-OSS 120B、20B 限额免费，每模型每天最多 100 次、20 万 Token','https://console.groq.com/docs/rate-limits'],
@@ -348,11 +398,70 @@ for(const [id,name] of Object.entries(names)){
     };
   };
 }
-const marks={
- 'aistudio.google.com':'<defs><linearGradient id="gem" x2=".85" y2="1"><stop stop-color="#ec6284"/><stop offset=".45" stop-color="#8c6bec"/><stop offset=".75" stop-color="#4488f7"/><stop offset="1" stop-color="#40d2d8"/></linearGradient></defs><path fill="url(#gem)" d="M12 0Q13 11 24 12 13 13 12 24 11 13 0 12 11 11 12 0"/>',
- 'console.groq.com':'<path d="M17.8 9.6a6.2 6.2 0 1 0-3.5 5.6M17.8 9.6v5.1a6.4 6.4 0 0 1-10.4 5" fill="none" stroke="#ff602c" stroke-width="2.8" stroke-linecap="round"/>',
- 'openrouter.ai':'<path d="M1 12h4q4 0 7-4t6-3m-13 7q4 0 7 4t6 3" stroke="#303845" stroke-width="2.5" fill="none"/><path d="M16 1v8l8-4zm0 14v8l8-4z" fill="#303845"/>'
-};
+/* Icons from @lobehub/icons-static-svg v1.107.0 · https://github.com/lobehub/lobe-icons. Brand marks belong to their respective owners.
+MIT License
+
+Copyright (c) 2023 LobeHub
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+const marks={"modelscope":"<svg height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M0 7.967h2.667v2.667H0zM8 10.633h2.667V13.3H8z\" fill=\"#36CED0\"/><path d=\"M0 10.633h2.667V13.3H0zM2.667 13.3h2.666v2.667H8v2.666H2.667V13.3zM2.667 5.3H8v2.667H5.333v2.666H2.667V5.3zM10.667 13.3h2.667v2.667h-2.667z\" fill=\"#624AFF\"/><path d=\"M24 7.967h-2.667v2.667H24zM16 10.633h-2.667V13.3H16z\" fill=\"#36CED0\"/><path d=\"M24 10.633h-2.667V13.3H24zM21.333 13.3h-2.666v2.667H16v2.666h5.333V13.3zM21.333 5.3H16v2.667h2.667v2.666h2.666V5.3z\" fill=\"#624AFF\"/></svg>","openrouter":"<svg fill=\"#151925\" fill-rule=\"evenodd\" height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M18.654 3.87a5.087 5.087 0 110 10.174L23.7 19.09c.64.641.187 1.737-.72 1.737H8.48a8.479 8.479 0 010-16.958h10.175zM8.479 7.26a5.087 5.087 0 100 10.176 5.087 5.087 0 000-10.175z\"/></svg>","cloudflare":"<svg height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M16.493 17.4c.135-.52.08-.983-.161-1.338-.215-.328-.592-.519-1.05-.519l-8.663-.109a.148.148 0 01-.135-.082c-.027-.054-.027-.109-.027-.163.027-.082.108-.164.189-.164l8.744-.11c1.05-.054 2.153-.9 2.556-1.937l.511-1.31c.027-.055.027-.11.027-.164C17.92 8.91 15.66 7 12.942 7c-2.503 0-4.628 1.638-5.381 3.903a2.432 2.432 0 00-1.803-.491c-1.21.109-2.153 1.092-2.287 2.32-.027.328 0 .628.054.9C1.56 13.688 0 15.326 0 17.319c0 .19.027.355.027.545 0 .082.08.137.161.137h15.983c.08 0 .188-.055.215-.164l.107-.437\" fill=\"#F38020\"/><path d=\"M19.238 11.75h-.242c-.054 0-.108.054-.135.109l-.35 1.2c-.134.52-.08.983.162 1.338.215.328.592.518 1.05.518l1.855.11c.054 0 .108.027.135.082.027.054.027.109.027.163-.027.082-.108.164-.188.164l-1.91.11c-1.05.054-2.153.9-2.557 1.937l-.134.355c-.027.055.026.137.107.137h6.592c.081 0 .162-.055.162-.137.107-.41.188-.846.188-1.31-.027-2.62-2.153-4.777-4.762-4.777\" fill=\"#FCAD32\"/></svg>","groq":"<svg fill=\"#f55027\" fill-rule=\"evenodd\" height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12.036 2c-3.853-.035-7 3-7.036 6.781-.035 3.782 3.055 6.872 6.908 6.907h2.42v-2.566h-2.292c-2.407.028-4.38-1.866-4.408-4.23-.029-2.362 1.901-4.298 4.308-4.326h.1c2.407 0 4.358 1.915 4.365 4.278v6.305c0 2.342-1.944 4.25-4.323 4.279a4.375 4.375 0 01-3.033-1.252l-1.851 1.818A7 7 0 0012.029 22h.092c3.803-.056 6.858-3.083 6.879-6.816v-6.5C18.907 4.963 15.817 2 12.036 2z\"/></svg>","gemini":"<svg height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z\" fill=\"#3186FF\"/><path d=\"M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z\" fill=\"url(#lobe-icons-gemini-0-_R_0_)\"/><path d=\"M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z\" fill=\"url(#lobe-icons-gemini-1-_R_0_)\"/><path d=\"M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z\" fill=\"url(#lobe-icons-gemini-2-_R_0_)\"/><defs><linearGradient gradientUnits=\"userSpaceOnUse\" id=\"lobe-icons-gemini-0-_R_0_\" x1=\"7\" x2=\"11\" y1=\"15.5\" y2=\"12\"><stop stop-color=\"#08B962\"/><stop offset=\"1\" stop-color=\"#08B962\" stop-opacity=\"0\"/></linearGradient><linearGradient gradientUnits=\"userSpaceOnUse\" id=\"lobe-icons-gemini-1-_R_0_\" x1=\"8\" x2=\"11.5\" y1=\"5.5\" y2=\"11\"><stop stop-color=\"#F94543\"/><stop offset=\"1\" stop-color=\"#F94543\" stop-opacity=\"0\"/></linearGradient><linearGradient gradientUnits=\"userSpaceOnUse\" id=\"lobe-icons-gemini-2-_R_0_\" x1=\"3.5\" x2=\"17.5\" y1=\"13.5\" y2=\"12\"><stop stop-color=\"#FABC12\"/><stop offset=\".46\" stop-color=\"#FABC12\" stop-opacity=\"0\"/></linearGradient></defs></svg>","trae":"<svg height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M24 20.541H3.428v-3.426H0V3.4h24V20.54zM3.428 17.115h17.144V6.827H3.428v10.288zm8.573-5.196l-2.425 2.424-2.424-2.424 2.424-2.424 2.425 2.424zm6.857-.001l-2.424 2.423-2.425-2.423 2.425-2.425 2.424 2.425z\" fill=\"#32F08C\"/></svg>","siliconflow":"<svg height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><path clip-rule=\"evenodd\" d=\"M22.956 6.521H12.522c-.577 0-1.044.468-1.044 1.044v3.13c0 .577-.466 1.044-1.043 1.044H1.044c-.577 0-1.044.467-1.044 1.044v4.174C0 17.533.467 18 1.044 18h10.434c.577 0 1.044-.467 1.044-1.043v-3.13c0-.578.466-1.044 1.043-1.044h9.391c.577 0 1.044-.467 1.044-1.044V7.565c0-.576-.467-1.044-1.044-1.044z\" fill=\"#6E29F6\" fill-rule=\"evenodd\"/></svg>","qiniu":"<svg height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M23.111 4.6a.914.914 0 00-.861.161A13.443 13.443 0 017.947 8.897L7.38 6.831a1.076 1.076 0 00-1.211-.698l.27 2.18c-1.816-.827-2.313-.946-3.587-2.45C2.674 5.729 1.263 4.472.89 4.6a11.906 11.906 0 005.892 6.497l.738 5.97s.33 2.286 2.473 2.286h4.586c2.144 0 2.474-2.286 2.474-2.286l.518-4.28c-1.393-.11-2.268.857-2.546 1.814-.465 1.614-.465 1.716-.557 1.998-.188.575-.806.644-.806.644h-2.753s-.617-.07-.806-.644c-.12-.371-.727-2.54-1.335-4.74A11.877 11.877 0 0023.11 4.599V4.6z\" fill=\"#06AEEF\"/></svg>","opencode":"<svg fill=\"#151925\" fill-rule=\"evenodd\" height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M16 6H8v12h8V6zm4 16H4V2h16v20z\"/></svg>","elevenlabs":"<svg fill=\"#151925\" fill-rule=\"evenodd\" height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M5 0h5v24H5V0zM14 0h5v24h-5V0z\"/></svg>","livekit":"<svg height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M14 10h-4v4h4v-4zM18 6h-4v4.001h4v-4zM18 14h-4v4h4v-4zM22 2h-4v4h4V2zM22 18h-4v4h4v-4z\" fill=\"#1FD5F9\"/><path d=\"M6 18V2H2v20h12v-4H6z\" fill=\"#191e28\"/></svg>","tencentcloud":"<svg height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M20.0483 17.1416C19.6945 17.4914 18.987 18.0161 17.7488 18.0161C17.2182 18.0161 16.5991 18.0161 16.3338 18.0161C15.98 18.0161 13.3268 18.0161 10.143 18.0161C12.4424 15.8298 14.3881 13.9932 14.565 13.8183C14.7419 13.6434 15.1841 13.2061 15.6263 12.8563C16.5107 12.0692 17.2182 11.9817 17.8373 11.9817C18.7217 11.9817 19.4292 12.3316 20.0483 12.8563C21.2864 13.9932 21.2864 16.0047 20.0483 17.1416ZM21.5518 11.457C20.6674 10.495 19.3408 9.88281 17.9257 9.88281C16.6875 9.88281 15.6263 10.3201 14.6534 11.0197C14.2997 11.3695 13.769 11.7194 13.3268 12.2441C12.9731 12.5939 5.36719 19.9401 5.36719 19.9401C5.80939 20.0276 6.34003 20.0276 6.78223 20.0276C7.22443 20.0276 16.0685 20.0276 16.4222 20.0276C17.1298 20.0276 17.6604 20.0276 18.191 19.9401C19.3408 19.8527 20.4905 19.4154 21.4633 18.5409C23.4975 16.6168 23.4975 13.381 21.5518 11.457Z\" fill=\"#00A3FF\"/><path d=\"M9.1701 10.9323C8.19726 10.2326 7.22442 9.88281 6.07469 9.88281C4.65965 9.88281 3.33304 10.495 2.44864 11.457C0.502952 13.4685 0.502952 16.6168 2.53708 18.6283C3.42148 19.4154 4.30589 19.8527 5.36717 19.9401L7.4013 18.0161C7.04754 18.0161 6.60533 18.0161 6.25157 18.0161C5.10185 17.9287 4.39433 17.5789 3.95212 17.1416C2.71396 15.9172 2.71396 13.9932 3.86368 12.7688C4.48277 12.1566 5.19029 11.8943 6.07469 11.8943C6.60533 11.8943 7.4013 11.9817 8.19726 12.7688C8.55102 13.1186 9.52386 13.8183 9.87763 14.1681H9.96607L11.2927 12.8563V12.7688C10.6736 12.1566 9.70075 11.3695 9.1701 10.9323Z\" fill=\"#00C8DC\"/><path d=\"M18.4564 8.74536C17.4836 6.12171 14.9188 4.28516 12.0003 4.28516C8.5511 4.28516 5.80945 6.82135 5.27881 9.96973C5.54413 9.96973 5.80945 9.88228 6.16321 9.88228C6.51697 9.88228 6.95917 9.96973 7.31294 9.96973C7.75514 7.78336 9.70082 6.20917 12.0003 6.20917C13.946 6.20917 15.6263 7.34608 16.4223 9.00773C16.4223 9.00773 16.5107 9.09518 16.5107 9.00773C17.1298 8.92027 17.8373 8.74536 18.4564 8.74536C18.4564 8.83282 18.4564 8.83282 18.4564 8.74536Z\" fill=\"#006EFF\"/></svg>","ling":"<svg fill=\"#144DFF\" fill-rule=\"evenodd\" height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M9.561 0.074a0.46 0.46 0 0 1 0.517 0.011l2.848 1.357a0.222 0.222 0 0 1-0.033 0.374C9.008 3.93 6.663 5.994 5.43 7.997c-0.798 1.296-2.264 4.83-0.937 8.02 1.375 3.301 4.49 4.493 6.797 4.493 1.743 0 2.927-0.522 4.13-1.334 3.262-2.204 3.638-6.503 1.21-9.46a10 10 0 0 1 2.2 2.902 6.5 6.5 0 0 0-0.72-1.664c-0.72-1.176-1.688-2.163-3.056-2.849-3.045-1.526-9.397-0.79-10.397 5.78 0.1-4.557 3.127-7.416 5.868-8.3a9.7 9.7 0 0 1 4.654-0.314c2.029-1.639 4.272-2.376 5.075-2.601a0.53 0.53 0 0 1 0.522 0.137c0.23 0.23 0.63 0.632 1.142 1.135h0.003c0.152 0.15 0.073 0.41-0.138 0.45-1.974 0.38-3.322 0.755-4.746 1.412 1.727 0.698 3.206 1.92 4.108 3.606a0.367 0.367 0 0 1-0.199 0.52l-1.207 0.437c1.061 1.8 1.334 4.006 0.813 6.266-0.884 3.843-3.845 6.562-7.626 7.209a9.5 9.5 0 0 1-1.756 0.157 0.37 0.37 0 0 1-0.363-0.341 0.36 0.36 0 0 1-0.043-0.245l0.231-1.295c-1.055-0.074-2.045-0.248-3.036-0.648C2.077 19.094 1.46 13.297 2.304 9.785 3.4 5.23 6.766 1.78 9.561 0.074\"/></svg>","bailian":"<svg height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M6.336 8.919v6.162l5.335-3.083L6.337 8.92z\" fill=\"#1C54E3\"/><path d=\"M21.394 5.288s-.006-.006-.01-.006L17.01 2.754 6.336 8.92l5.335 3.082 9.701-5.6.016-.01a.635.635 0 00.006-1.1v-.003z\" fill=\"#AA9AFF\"/><path d=\"M21.71 12.465a.62.62 0 00-.316.085s-.006 0-.009.003l-4.375 2.528 5.05 2.915h.006a2.06 2.06 0 00.28-1.04v-3.855a.637.637 0 00-.636-.636z\" fill=\"#00EAD1\"/><path d=\"M22.06 17.996l-5.05-2.915L6.34 21.242l4.27 2.465s.016.006.022.012a2.102 2.102 0 002.093 0c.006-.003.016-.006.022-.012l8.538-4.93c.003 0 .006-.003.01-.006.321-.183.589-.45.775-.772h-.006l-.004-.003z\" fill=\"#00CEC9\"/><path d=\"M11.672 11.998l-5.336 3.083-1.444.832-3.605 2.083H1.28c.173.303.416.555.709.738l.078.044.016.01.02.012 4.232 2.442 10.671-6.161-5.335-3.082z\" fill=\"#00EAD1\"/><path d=\"M12.74.29c-.1-.06-.208-.107-.315-.148-.02-.006-.038-.016-.057-.022a2.121 2.121 0 00-.7-.12c-.233 0-.457.038-.668.11l-.031.01a2.196 2.196 0 00-.372.17L2.068 5.222s-.003 0-.006.003c-.324.183-.592.451-.781.773h.006l5.049 2.918L17.01 2.758 12.74.29z\" fill=\"#7347FF\"/><path d=\"M1.287 6.001H1.28A2.06 2.06 0 001 7.041v9.915c0 .378.1.735.28 1.043h.007l5.049-2.918V8.919l-5.05-2.918z\" fill=\"#0423DA\"/></svg>","bilibili":"<svg height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><path clip-rule=\"evenodd\" d=\"M4.977 3.561a1.31 1.31 0 111.818-1.884l2.828 2.728c.08.078.149.163.205.254h4.277a1.32 1.32 0 01.205-.254l2.828-2.728a1.31 1.31 0 011.818 1.884L17.82 4.66h.848A5.333 5.333 0 0124 9.992v7.34a5.333 5.333 0 01-5.333 5.334H5.333A5.333 5.333 0 010 17.333V9.992a5.333 5.333 0 015.333-5.333h.781L4.977 3.56zm.356 3.67a2.667 2.667 0 00-2.666 2.667v7.529a2.667 2.667 0 002.666 2.666h13.334a2.667 2.667 0 002.666-2.666v-7.53a2.667 2.667 0 00-2.666-2.666H5.333zm1.334 5.192a1.333 1.333 0 112.666 0v1.192a1.333 1.333 0 11-2.666 0v-1.192zM16 11.09c-.736 0-1.333.597-1.333 1.333v1.192a1.333 1.333 0 102.666 0v-1.192c0-.736-.597-1.333-1.333-1.333z\" fill=\"#FB7299\" fill-rule=\"evenodd\"/></svg>","huaweicloud":"<svg height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M10.341 17.042s.062-.061 0-.061C7.516 10.902 3.646 6.22 3.646 6.22S1.557 8.168 1.68 10.174c.061 1.52 1.228 2.37 1.228 2.37 1.843 1.763 6.266 4.012 7.31 4.499h.123zm-.737 1.52c0-.061-.123-.061-.123-.061l-7.371.243c.798 1.398 2.15 2.492 3.563 2.188.983-.243 3.194-1.763 3.87-2.25.123-.12.061-.12.061-.12zm.123-.67c.062-.06 0-.12 0-.12C6.471 15.581.206 12.3.206 12.3c-.553 1.763.184 3.161.184 3.161.798 1.702 2.334 2.189 2.334 2.189.676.303 1.413.303 1.413.303h5.529c.061 0 .061-.06.061-.06zm.492-14.831c-.308 0-1.168.243-1.168.243-1.965.486-2.395 2.249-2.395 2.249-.369 1.094 0 2.31 0 2.31.675 2.857 3.87 7.598 4.545 8.57l.062.062c.061 0 .061-.061.061-.061C12.43 5.796 10.22 3.06 10.22 3.06zm2.457 13.373c.061 0 .123-.061.123-.061.737-1.033 3.87-5.714 4.545-8.57 0 0 .369-1.399 0-2.31 0 0-.491-1.764-2.457-2.25 0 0-.553-.121-1.167-.243 0 0-2.211 2.796-1.106 13.312 0 .122.062.122.062.122zm1.72 2.067s-.062 0-.062.06v.122c.738.486 2.826 2.006 3.87 2.249 0 0 1.905.669 3.563-2.188l-7.371-.243zm9.398-6.261s-6.265 3.343-9.521 5.531c0 0-.062.06-.062.122 0 0 0 .06.062.06h5.651s.553 0 1.29-.303c0 0 1.536-.487 2.396-2.25 0-.06.737-1.458.184-3.16zM13.66 17.042s.061.06.122 0c1.045-.547 5.468-2.736 7.31-4.499 0 0 1.168-.911 1.23-2.37.122-2.067-1.967-3.951-1.967-3.951s-3.87 4.559-6.695 10.698c0 0-.062.06 0 .122z\" fill=\"#C7000B\"/></svg>","iflytekcloud":"<svg height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M20.713 6.655c-.414-1.426-1.748-2.472-3.357-2.472a3.62 3.62 0 00-1.7.423C14.62 3.046 12.804 2 10.735 2 7.77 2 5.31 4.16 4.943 6.944 2.138 7.39 0 9.728 0 12.58c0 3.14 2.62 5.68 5.862 5.68 1.61 0 3.08-.646 4.138-1.671.276-.267.529-.557.736-.89a5.02 5.02 0 01-.713.845 8.998 8.998 0 00-1.77 5.39V22a16.682 16.682 0 018.666-2.717h.046c3.035 0 5.633-1.871 6.621-4.499A6.599 6.599 0 0024 12.445c0-2.427-1.31-4.565-3.287-5.79zM6.966 12.869a.836.836 0 01-.851.824.81.81 0 01-.805-.824v-2.183a.81.81 0 01.805-.824c.46 0 .85.379.85.824v2.183zm3.011 1.069a.86.86 0 01-.874.846.86.86 0 01-.873-.846v-4.9a.86.86 0 01.873-.846.86.86 0 01.874.846v4.9zm3.104-1.047c0 .445-.414.824-.874.824s-.85-.379-.85-.824v-2.227c0-.446.367-.824.85-.824.46 0 .873.378.873.824v2.227zm3.149 1.069a.86.86 0 01-.874.846.86.86 0 01-.873-.846v-4.9a.86.86 0 01.873-.846.86.86 0 01.874.846v4.9zm3.08-1.091a.836.836 0 01-.85.824.81.81 0 01-.805-.824v-2.183a.81.81 0 01.805-.824c.46 0 .85.379.85.824v2.183z\" fill=\"#2A80E2\"/></svg>","sensenova":"<svg height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M23 8.333h-7.333v7.334H23V8.333z\" fill=\"#06FDB7\"/><path d=\"M1 1v14.667h7.333V8.333h7.334V1H1z\" fill=\"#5B2AD8\"/><path d=\"M14.038 4.333h.17l1.459 1.456v.17l-1.63-1.626zM13.224 4.333h.17l2.273 2.268v.17l-2.443-2.438zM12.41 4.333h.17l3.087 3.08v.17l-3.257-3.25zM11.596 4.333h.17l3.9 3.892v.108h-.06l-4.01-4zM10.782 4.333h.17l4.01 4h-.17l-4.01-4zM9.968 4.333h.17l4.009 4h-.17l-4.01-4zM9.154 4.333h.17l4.009 4h-.17l-4.01-4zM8.34 4.333h.17l4.01 4h-.17l-4.01-4zM7.521 4.333h.17l4.01 4h-.17l-4.01-4zM6.707 4.333h.17l4.01 4h-.17l-4.01-4zM5.892 4.333h.17l4.009 4h-.17l-4.01-4zM5.077 4.333h.17l4.01 4h-.17l-4.01-4zM4.333 4.403v-.07h.1l4.01 4h-.11v.06l-4-3.99zM4.333 5.215v-.17l4 3.991v.17l-4-3.99zM4.333 6.027v-.17l4 3.991v.17l-4-3.99zM4.333 6.84v-.17l4 3.99v.17l-4-3.99zM4.333 7.652v-.17l4 3.99v.17l-4-3.99zM4.333 8.464v-.17l4 3.99v.17l-4-3.99zM4.333 9.276v-.17l4 3.991v.17l-4-3.991zM4.333 10.088v-.17l4 3.991v.17l-4-3.991zM4.333 10.9v-.17l4 3.991v.17l-4-3.991zM4.333 11.712v-.17l4 3.991v.134h-.036l-3.964-3.955zM4.333 12.526v-.17l3.318 3.31h-.17l-3.148-3.14zM4.333 13.34v-.169l2.502 2.496h-.17L4.333 13.34zM4.333 14.152v-.169l1.688 1.684h-.17l-1.518-1.514zM4.333 14.965v-.17l.874.872h-.17l-.704-.702zM15.667 5.146l-.815-.813h.17l.645.644v.169z\" fill=\"#06FDB7\"/><path d=\"M23 15.667h-7.333V23H23v-7.333z\" fill=\"#5B2AD8\"/><path d=\"M15.667 15.667H8.333V23h7.334v-7.333z\" fill=\"#06FDB7\"/></svg>","zhipu":"<svg height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M11.991 23.503a.24.24 0 00-.244.248.24.24 0 00.244.249.24.24 0 00.245-.249.24.24 0 00-.22-.247l-.025-.001zM9.671 5.365a1.697 1.697 0 011.099 2.132l-.071.172-.016.04-.018.054c-.07.16-.104.32-.104.498-.035.71.47 1.279 1.186 1.314h.366c1.309.053 2.338 1.173 2.286 2.523-.052 1.332-1.152 2.38-2.478 2.327h-.174c-.715.018-1.274.64-1.239 1.368 0 .124.018.23.053.337.209.373.54.658.96.8.75.23 1.517-.125 1.9-.782l.018-.035c.402-.64 1.17-.96 1.92-.711.854.284 1.378 1.226 1.099 2.167a1.661 1.661 0 01-2.077 1.102 1.711 1.711 0 01-.907-.711l-.017-.035c-.2-.323-.463-.58-.851-.711l-.056-.018a1.646 1.646 0 00-1.954.746 1.66 1.66 0 01-1.065.764 1.677 1.677 0 01-1.989-1.279c-.209-.906.332-1.83 1.257-2.043a1.51 1.51 0 01.296-.035h.018c.68-.071 1.151-.622 1.116-1.333a1.307 1.307 0 00-.227-.693 2.515 2.515 0 01-.366-1.403 2.39 2.39 0 01.366-1.208c.14-.195.21-.444.227-.693.018-.71-.506-1.261-1.186-1.332l-.07-.018a1.43 1.43 0 01-.299-.07l-.05-.019a1.7 1.7 0 01-1.047-2.114 1.68 1.68 0 012.094-1.101zm-5.575 10.11c.26-.264.639-.367.994-.27.355.096.633.379.728.74.095.362-.007.748-.267 1.013-.402.41-1.053.41-1.455 0a1.062 1.062 0 010-1.482zm14.845-.294c.359-.09.738.024.992.297.254.274.344.665.237 1.025-.107.36-.396.634-.756.718-.551.128-1.1-.22-1.23-.781a1.05 1.05 0 01.757-1.26zm-.064-4.39c.314.32.49.753.49 1.206 0 .452-.176.886-.49 1.206-.315.32-.74.5-1.185.5-.444 0-.87-.18-1.184-.5a1.727 1.727 0 010-2.412 1.654 1.654 0 012.369 0zm-11.243.163c.364.484.447 1.128.218 1.691a1.665 1.665 0 01-2.188.923c-.855-.36-1.26-1.358-.907-2.228a1.68 1.68 0 011.33-1.038c.593-.08 1.183.169 1.547.652zm11.545-4.221c.368 0 .708.2.892.524.184.324.184.724 0 1.048a1.026 1.026 0 01-.892.524c-.568 0-1.03-.47-1.03-1.048 0-.579.462-1.048 1.03-1.048zm-14.358 0c.368 0 .707.2.891.524.184.324.184.724 0 1.048a1.026 1.026 0 01-.891.524c-.569 0-1.03-.47-1.03-1.048 0-.579.461-1.048 1.03-1.048zm10.031-1.475c.925 0 1.675.764 1.675 1.706s-.75 1.705-1.675 1.705-1.674-.763-1.674-1.705c0-.942.75-1.706 1.674-1.706zm-2.626-.684c.362-.082.653-.356.761-.718a1.062 1.062 0 00-.238-1.028 1.017 1.017 0 00-.996-.294c-.547.14-.881.7-.752 1.257.13.558.675.907 1.225.783zm0 16.876c.359-.087.644-.36.75-.72a1.062 1.062 0 00-.237-1.019 1.018 1.018 0 00-.985-.301 1.037 1.037 0 00-.762.717c-.108.361-.017.754.239 1.028.245.263.606.377.953.305l.043-.01zM17.19 3.5a.631.631 0 00.628-.64c0-.355-.279-.64-.628-.64a.631.631 0 00-.628.64c0 .355.28.64.628.64zm-10.38 0a.631.631 0 00.628-.64c0-.355-.28-.64-.628-.64a.631.631 0 00-.628.64c0 .355.279.64.628.64zm-5.182 7.852a.631.631 0 00-.628.64c0 .354.28.639.628.639a.63.63 0 00.627-.606l.001-.034a.62.62 0 00-.628-.64zm5.182 9.13a.631.631 0 00-.628.64c0 .355.279.64.628.64a.631.631 0 00.628-.64c0-.355-.28-.64-.628-.64zm10.38.018a.631.631 0 00-.628.64c0 .355.28.64.628.64a.631.631 0 00.628-.64c0-.355-.279-.64-.628-.64zm5.182-9.148a.631.631 0 00-.628.64c0 .354.279.639.628.639a.631.631 0 00.628-.64c0-.355-.28-.64-.628-.64zm-.384-4.992a.24.24 0 00.244-.249.24.24 0 00-.244-.249.24.24 0 00-.244.249c0 .142.122.249.244.249zM11.991.497a.24.24 0 00.245-.248A.24.24 0 0011.99 0a.24.24 0 00-.244.249c0 .133.108.236.223.247l.021.001zM2.011 6.36a.24.24 0 00.245-.249.24.24 0 00-.244-.249.24.24 0 00-.244.249.24.24 0 00.244.249zm0 11.263a.24.24 0 00-.243.248.24.24 0 00.244.249.24.24 0 00.244-.249.252.252 0 00-.244-.248zm19.995-.018a.24.24 0 00-.245.248.24.24 0 00.245.25.24.24 0 00.244-.25.252.252 0 00-.244-.248z\" fill=\"#3859FF\" fill-rule=\"nonzero\"/></svg>","qwen":"<svg height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M19.713 2.825h-5.907c0-.251-.066-.503-.196-.728L12.819.728A1.46 1.46 0 0 0 11.559 0h-1.58c-.52 0-1 .275-1.26.728l-2.42 4.19a1.45 1.45 0 0 0 0 1.453l.791 1.37c.26.448.74.727 1.26.727h11.36c.52 0 1-.275 1.26-.728l.79-1.37a1.45 1.45 0 0 0 0-1.451l-.79-1.37a1.46 1.46 0 0 0-1.26-.728zM.195 9.905l2.951 5.115a1.46 1.46 0 0 0-.531.531l-.791 1.37a1.45 1.45 0 0 0 0 1.452l.79 1.37c.26.448.74.727 1.26.727h4.84c.52 0 1-.275 1.26-.728l.79-1.37a1.45 1.45 0 0 0 0-1.451L5.086 7.083a1.46 1.46 0 0 0-1.26-.728h-1.58c-.52 0-1 .276-1.26.728l-.79 1.37a1.45 1.45 0 0 0 0 1.452m15.888 13.367 2.951-5.115c.217.125.469.196.728.196h1.582c.52 0 1-.275 1.26-.728l.79-1.37a1.45 1.45 0 0 0 0-1.451l-2.42-4.191a1.46 1.46 0 0 0-1.259-.728h-1.582c-.52 0-1 .276-1.259.728l-5.678 9.838a1.45 1.45 0 0 0 0 1.452l.79 1.37c.26.448.74.727 1.26.727h1.582c.52 0 1-.275 1.26-.728z\" fill=\"#082dff\"/></svg>","mimo":"<svg fill=\"#151925\" fill-rule=\"evenodd\" height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M.958 15.936a.459.459 0 01.459.44v2.729a.46.46 0 01-.918 0v-2.729a.459.459 0 01.459-.44zm4.814-2.035a.46.46 0 01.553.45v4.754a.458.458 0 11-.918 0V15.48L3.74 17.202a.462.462 0 01-.655.016.462.462 0 01-.065-.082L.628 14.67a.459.459 0 01.658-.637l2.124 2.187 2.127-2.188a.46.46 0 01.235-.13zm2.068.004a.46.46 0 01.458.445v4.755a.46.46 0 01-.458.458.459.459 0 01-.458-.458V14.35a.459.459 0 01.458-.445zm1.973 2.014a.46.46 0 01.46.457v2.729a.46.46 0 01-.784.324.46.46 0 01-.134-.324v-2.729a.46.46 0 01.458-.458zm.002-2.045a.458.458 0 01.328.157l2.127 2.19 2.125-2.19a.459.459 0 01.784.318v4.756a.46.46 0 01-.455.458.46.46 0 01-.458-.458V15.48l-1.667 1.723a.46.46 0 01-.65.008l-.005-.005c0-.002-.002-.002-.004-.003l-2.455-2.534a.46.46 0 01-.008-.667.461.461 0 01.338-.128zm6.797 1.206a.46.46 0 01.53.651A1.966 1.966 0 0019.81 18.4a.462.462 0 01.623.18.46.46 0 01-.181.624 2.863 2.863 0 01-1.38.353l-.142-.004a2.88 2.88 0 01-2.393-4.263.461.461 0 01.274-.21zm.864-.931a2.884 2.884 0 013.915 3.914.46.46 0 01-.402.24l-.057-.004a.458.458 0 01-.164-.055.46.46 0 01-.182-.622 1.967 1.967 0 00-2.669-2.67.459.459 0 11-.441-.803zM9.59 6.368c1.481 0 1.696 1.202 1.696 1.654v2.648h-.917v-.432c-.26.346-.792.535-1.36.535-.133 0-1.289-.03-1.384-1.136-.082-.932.675-1.61 2.053-1.61h.691c0-.563-.367-.886-.983-.886-.44.013-.864.174-1.2.458l-.36-.664c.484-.379 1.012-.567 1.764-.567zm4.427.1c1.263 0 2.082.97 2.083 2.15 0 1.181-.824 2.154-2.083 2.154-1.26 0-2.084-.972-2.084-2.152 0-1.18.82-2.153 2.084-2.153zm6.801.015c.68 0 1.202.465 1.197 1.548v2.642H21.1V8.29c0-.312-.002-.98-.63-.98s-.628.667-.628.838v2.524h-.89V8.148c0-.17-.001-.838-.63-.838-.628 0-.628.668-.628.98v2.383h-.917v-4.03h.917V7a1.22 1.22 0 01.947-.516c.398 0 .76.193.982.686a1.321 1.321 0 011.195-.686zm-18.093.872l1.457-1.772H5.32L3.311 8.07l2.14 2.602H4.24L2.725 8.796 1.21 10.672H0L2.138 8.07.13 5.583h1.138l1.458 1.772zm4.149 3.317h-.916V6.644h.916v4.028zm16.99 0h-.916V6.644h.916v4.028zM9.925 8.71c-1.055 0-1.359.412-1.326.742.032.329.324.537.757.537a1.013 1.013 0 001.014-.968l.002-.31h-.447zM14.018 7.3c-.663 0-1.184.487-1.184 1.32 0 .832.52 1.32 1.184 1.32.662 0 1.182-.49 1.182-1.32 0-.832-.52-1.32-1.182-1.32zM6.417 5.001a.568.568 0 01.587.582.588.588 0 01-1.175 0A.57.57 0 016.417 5zm16.991 0a.57.57 0 01.592.582.588.588 0 01-1.174 0 .57.57 0 01.357-.542.572.572 0 01.225-.04z\"/></svg>","workbuddy":"<svg fill=\"#3463ed\" fill-rule=\"evenodd\" height=\"24\" viewBox=\"0 0 24 24\" width=\"24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M18.777 1.647c.28-.02.536.114.972.51 1.018.926 2.437 2.828 3.318 4.452l.34.631.482.24.11.06v3.638a5.206 5.206 0 00-5.32-1.23c-.491.166-1.021.471-2.08 1.082l-6.09 3.516c-1.057.61-1.586.916-1.975 1.259a5.208 5.208 0 00-1.493 5.572c.165.49.471 1.02 1.082 2.08l.315.543h-3.26c-.685 0-1.34-.135-1.939-.377-.169-.956-.009-1.789.469-2.335.158-.18.164-.189.13-.493a11.846 11.846 0 01-.057-1.711l.02-.444-.667-1.18C2.1 15.622 1.445 14.078 1.192 12.9c-.133-.647-.125-.934.04-1.146.1-.128.427-.261.822-.334.994-.175 3.162-.017 5.575.41l.25.043.551-.487c.915-.81 1.522-1.264 2.641-1.962 1.167-.73 2.484-1.331 3.967-1.807l.476-.152.261-.688c.937-2.471 1.896-4.293 2.58-4.9.235-.21.25-.22.422-.23z\"/><path d=\"M12.139 18.2a1.203 1.203 0 011.642.44l1.296 2.243a1.204 1.204 0 01-2.083 1.203l-1.296-2.243a1.203 1.203 0 01.44-1.644zM18.629 14.452a1.203 1.203 0 011.642.44l1.295 2.244a1.203 1.203 0 11-2.083 1.203l-1.295-2.243a1.203 1.203 0 01.44-1.644z\"/></svg>"};
+const brandPatterns=[
+  [/modelscope|魔搭/i,'modelscope'],[/openrouter/i,'openrouter'],[/cloudflare/i,'cloudflare'],
+  [/\bgroq\b/i,'groq'],[/gemini|google ai studio/i,'gemini'],[/\btrae\b/i,'trae'],
+  [/siliconflow|硅基流动/i,'siliconflow'],[/qiniu|七牛云/i,'qiniu'],[/opencode/i,'opencode'],
+  [/elevenlabs/i,'elevenlabs'],[/livekit/i,'livekit'],[/腾讯云|tencentcloud/i,'tencentcloud'],
+  [/蚂蚁百灵|ant-ling/i,'ling'],[/百炼|bailian/i,'bailian'],[/哔哩哔哩|bilibili/i,'bilibili'],
+  [/华为云|huaweicloud/i,'huaweicloud'],[/讯飞|xfyun/i,'iflytekcloud'],[/小浣熊|商汤/i,'sensenova'],
+  [/智谱|bigmodel/i,'zhipu'],[/千问|qwenwork/i,'qwen'],[/小米|mimo\.mi/i,'mimo'],[/workbuddy/i,'workbuddy']
+];
+const iconsByHost=new Map();
+function favicon(host){
+  if(!host||!/^([a-z0-9-]+\.)+[a-z]{2,}$/.test(host)||
+     /(^|\.)(localhost|local|internal|lan|home|arpa|example|invalid|test|onion|weixin\.qq\.com|github\.com|github\.io|draftstatic\.com|notion\.site|feishu\.cn|yuque\.com|docs\.google\.com|bit\.ly|t\.cn)$/.test(host))return;
+  const site=host.replace(/^(docs?|developer|developers|help|support|console|wiki)\.(?=.+\.)/,'');
+  if(!iconsByHost.has(site)){
+    // Let the HTTP cache handle repeat visits. Share a single result within the page.
+    const pending=new Promise(resolve=>{
+      const img=new Image();
+      img.referrerPolicy='no-referrer';
+      const timer=setTimeout(()=>resolve(null),4500);
+      img.onload=()=>{clearTimeout(timer);resolve(img.naturalWidth>=16&&img.naturalHeight>=16?img.src:null)};
+      img.onerror=()=>{clearTimeout(timer);resolve(null)};
+      img.src='https://'+site+'/favicon.ico';
+    });
+    iconsByHost.set(site,pending);
+  }
+  return iconsByHost.get(site);
+}
+function brandLogo(title,url,tier){
+  const logo=el('span','logo'),img=new Image();
+  logo.ariaHidden='true';img.alt='';img.referrerPolicy='no-referrer';
+  const host=url?.hostname||'';
+  const brand=brandPatterns.find(([pattern])=>pattern.test(title))||brandPatterns.find(([pattern])=>pattern.test(host));
+  const fallback=()=>{logo.className='logo category';logo.innerHTML=icon(({B:'ticket',C:'spark',D:'appsIcon'})[tier]||'chip')};
+  fallback();
+  img.onload=()=>{logo.className='logo';logo.replaceChildren(img)};
+  if(brand)img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(marks[brand[1]]);
+  else if(url?.protocol==='https:')favicon(host)?.then(src=>{if(src)img.src=src});
+  return logo;
+}
 function safeURL(input){
   try{const u=new URL(input);if(['https:','http:'].includes(u.protocol)&&!u.username&&!u.password)return u}catch{}
 }
@@ -365,9 +474,7 @@ function render(){
     const [link,quota,status,date,edit]=row.children;
     const url=safeURL(r.url);
     if(url)link.href=url.href;
-    const logo=link.firstChild, mark=marks[url?.hostname];
-    if(mark)logo.innerHTML='<svg width="23" height="23" viewBox="0 0 24 24">'+mark+'</svg>';
-    else logo.textContent=Array.from(r.title)[0];
+    link.firstChild.replaceWith(brandLogo(r.title,url,'A'));
     link.children[1].textContent=r.title;quota.textContent=r.quota;
     status.textContent=r.status;status.classList.toggle('active',r.status==='已收藏');
     date.textContent=r.date;
@@ -389,7 +496,7 @@ function openEditor(i){
 }
 $('#create').onclick=()=>openEditor(-1);
 fields.url.oninput=()=>fields.url.setCustomValidity('');
-function finish(){save();render();editor.close()}
+function finish(){save();render();drawFeed();editor.close()}
 form.onsubmit=e=>{
   e.preventDefault();
   const r=Object.fromEntries(new FormData(form));
@@ -406,7 +513,8 @@ const source='https://aihot.news/free-tokens';
 const reader='http://127.0.0.1:25473/free-tokens.md';
 const feed=$('#subscription'),manual=$('#manual'),filter=$('#filter');
 let offers=[],category='',page=0,busy=false,nextRead=0;
-const pageSize=8;
+const pageSize=8,previewSize=4;
+let expanded=false;
 function el(tag,cls,text){
   const e=document.createElement(tag);
   if(cls)e.className=cls;
@@ -438,29 +546,115 @@ function parseFeed(md){
   if(!valid.length||valid.length!==items.length||!updated)throw Error('format');
   return {updated,items:valid};
 }
-function renderOffer(o,index){
+function offerTier(o){
+  const f=k=>o.fields.get(k)||'';
+  const brand=f('提供方')||o.title;
+  const subject=o.title+' '+f('能领多少');
+  const terms=subject+' '+f('门槛');
+  const usage=f('能用在');
+  // Product restrictions outweigh headline token counts. Don't match brands
+  // inside the list of models supported by a different platform.
+  if(/小浣熊|\bTRAE\b|微信小程序/i.test(brand)||/(?:限|仅)(?:在)?(?:产品|应用|客户端|小程序|云开发)内|仅限内置模型/.test(terms+' '+usage))return 'D';
+  if(/魔搭|\b(?:modelscope|openrouter)\b/i.test(brand))return 'S';
+  const special=/OCR|ASR|TTS|语音|配音|音频|向量|生图|翻译|视觉模型|文档识别|解析文档|文档解析|专用模型|生\s*3D|U2-Decision|ElevenLabs|VLM Run/i;
+  if(special.test(subject)&&!/文本|语言模型|通用模型|全系模型|全模型/.test(subject))return 'C';
+  if(f('截止')||/新人|新用户|新客|新账号|限时|限免|一次性|仅限首次|体验卡|限领一次|\d+\s*天试用/.test(terms))return 'B';
+  const api=/API|接口密钥|模型推理|开放平台|模型调用|推理入口/i.test(terms+' '+usage+' '+f('怎么领'));
+  const recurring=/每天|每日|每周|每月|每小时|免费档|免费版|长期|免费调用|定期重置/.test(terms+' '+o.group);
+  if(/\b(?:groq|cloudflare|gemini)\b/i.test(brand)||api&&recurring)return 'A';
+  return 'B';
+}
+
+const levels=['S','A','B','C','D'];
+const tierNames={S:'常用平台',A:'持续免费 API',B:'新用户或限时福利',C:'专项模型',D:'应用内额度'};
+function normalize(s){return s.normalize('NFKC').toLowerCase().replace(/\s+/g,'')}
+function offerURL(raw){
+  const u=safeURL(raw);
+  if(!u)return '';
+  for(const k of [...u.searchParams.keys()])if(/^utm_/i.test(k))u.searchParams.delete(k);
+  u.searchParams.sort();
+  return u.href.replace(/\/$/,'');
+}
+function mergedOffers(){
+  // A pricing page can describe several distinct benefits. Never fold them by URL alone.
+  const unique=new Map();
+  function add(o,manual){
+    const url=offerURL(o.fields.get('去领'));
+    if(!url)return;
+    const title=normalize(o.title);
+    const key=JSON.stringify([url,title]);
+    if(unique.has(key))return;
+    if(manual){
+      const match=[...unique.values()].find(x=>!x.manual&&x.url===url&&
+        (normalize(x.fields.get('提供方')||'')===title||normalize(x.fields.get('能领多少'))===normalize(o.fields.get('能领多少'))));
+      if(match)return;
+    }
+    const tier=offerTier(o),pref=state.preferences[key]||'auto';
+    const rank=levels.indexOf(tier)+(pref==='high'?-10:pref==='low'?10:0);
+    unique.set(key,{...o,manual,url,key,tier,pref,rank});
+  }
+  for(const o of offers)add(o,false);
+  for(const r of state.data){
+    if(r.status!=='已收藏')continue;
+    add({title:r.title,group:'手动',fields:new Map([
+      ['提供方',r.title],['能领多少',r.quota],['核对日期',r.date],['去领',r.url]
+    ])},true);
+  }
+  const rows=[...unique.values()];
+  if(state.order==='value')rows.sort((a,b)=>a.rank-b.rank);
+  return rows;
+}
+function priorityControl(o){
+  const label=el('label','preference '+o.pref);
+  label.innerHTML=icon(o.pref==='low'?'lower':'star');
+  const select=el('select');
+  select.ariaLabel='显示优先级 · '+o.title;
+  for(const [k,v] of [['high','优先展示'],['auto','默认'],['low','降低优先级']])select.add(new Option(v,k));
+  select.value=o.pref;
+  label.title=select.title='调整优先级 · '+select.selectedOptions[0].text;
+  select.onchange=()=>{
+    if(select.value==='auto')delete state.preferences[o.key];
+    else state.preferences[o.key]=select.value;
+    state.order='value';
+    page=0;save();drawFeed();
+    const updated=[...$('#offers').children].find(row=>row.offerKey===o.key);
+    (updated?.querySelector('select')||$('#order')).focus({preventScroll:true});
+  };
+  label.append(select);
+  return label;
+}
+function renderOffer(o){
   const f=o.fields;
   const box=el('div','offer');
-  const stamp=el('span','stamp',Array.from(o.title)[0].toUpperCase());
-  stamp.style.setProperty('--tone',[222,266,166,12,193,310][index%6]);
-  stamp.ariaHidden='true';
+  box.offerKey=o.key;
+  const logo=brandLogo(f.get('提供方')||o.title,safeURL(o.url),o.tier);
   const details=el('details'),summary=el('summary'),dl=el('dl');
-  summary.append(el('strong','',o.title),el('span','model',f.get('能用在')||f.get('能领多少')));
+  const heading=el('span','headline');
+  heading.append(el('strong','',o.title));
+  if(o.manual)heading.append(el('small','','手动'));
+  heading.insertAdjacentHTML('beforeend',icon('down'));
+  summary.append(heading,el('span','model',f.get('能用在')||f.get('能领多少')));
+  dl.append(el('dt','','来源'),el('dd','',o.manual?'手动清单':'AIHOT · 数字生命卡兹克'));
   for(const [key,value] of f){
-    if(key!=='去领'&&key!=='能用在')dl.append(el('dt','',key),el('dd','',value));
+    if(key!=='去领'&&key!=='能用在'&&!(o.manual&&['提供方','能领多少'].includes(key)))dl.append(el('dt','',key),el('dd','',value));
   }
+  dl.append(el('dt','','价值分级'),el('dd','',o.tier+' · '+tierNames[o.tier]));
   details.append(summary,dl);
-  const link=external(safeURL(f.get('去领')).href,'去领取','go');
-  link.ariaLabel='去领取 · '+o.title;
+  const action=o.manual?'查看':'去领取';
+  const link=external(safeURL(f.get('去领')).href,action,'go');
+  link.ariaLabel=action+' · '+o.title;
   link.insertAdjacentHTML('beforeend',icon('arrow'));
-  box.append(stamp,details,link);
+  box.append(logo,details,priorityControl(o),link);
   return box;
 }
 function drawFeed(){
   const groups=$('#groups'),list=$('#offers'),foot=$('#foot');
-  const query=filter.value.trim().toLowerCase();
-  const found=offers.filter(o=>!query||[o.title,...o.fields.values()].join(' ').toLowerCase().includes(query));
+  $('#order').value=state.order;
+  const query=normalize(filter.value);
+  const all=mergedOffers();
+  const found=all.filter(o=>!query||normalize([o.title,...o.fields.values()].join(' ')).includes(query));
   const categories=['',...new Set(offers.map(o=>o.group))];
+  if(all.some(o=>o.manual))categories.push('手动');
   if(!categories.includes(category))category='';
   groups.replaceChildren();
   for(const group of categories){
@@ -473,17 +667,29 @@ function drawFeed(){
   }
   const results=found.filter(o=>!category||o.group===category);
   const pages=Math.ceil(results.length/pageSize);
-  page=Math.max(0,Math.min(page,pages-1));
-  list.replaceChildren(...results.slice(page*pageSize,(page+1)*pageSize).map(renderOffer));
-  if(!results.length)list.append(el('p','empty','没有匹配的福利，试试其他模型或分类。'));
+  if(results.length<=previewSize)expanded=false;
+  page=expanded?Math.max(0,Math.min(page,pages-1)):0;
+  const end=expanded?(page+1)*pageSize:previewSize;
+  list.replaceChildren(...results.slice(page*pageSize,end).map(renderOffer));
+  if(!results.length)list.append(el('p','empty',query||category?'没有匹配的福利，试试其他模型或分类。':'暂无资源，可在手动清单中添加。'));
   foot.replaceChildren();
-  if(pages>1){
-    const prev=el('button','','上一页'),next=el('button','','下一页');
+  if(expanded&&pages>1){
+    const prev=el('button','prev','上一页'),next=el('button','next','下一页');
     prev.disabled=page===0;next.disabled=page===pages-1;
     prev.onclick=()=>changePage(-1);next.onclick=()=>changePage(1);
     foot.append(prev,el('span','',(page+1)+' / '+pages),next);
   }
-  foot.append(external(source,'查看原站 ↗'));
+  if(results.length>previewSize){
+    const toggle=el('button','expand',expanded?'收起':'展开更多资源（'+(results.length-previewSize)+'）');
+    toggle.insertAdjacentHTML('beforeend',icon('down'));
+    toggle.setAttribute('aria-controls','offers');
+    toggle.setAttribute('aria-expanded',String(expanded));
+    toggle.onclick=()=>{
+      expanded=!expanded;page=0;drawFeed();
+      if(!expanded&&$('#ai').getBoundingClientRect().top<0)$('#ai').scrollIntoView({block:'start'});
+    };
+    foot.append(toggle);
+  }
 }
 function changePage(step){
   page+=step;drawFeed();
@@ -501,34 +707,33 @@ async function refreshFeed(force=false){
     if(!response.ok)throw Error('service');
     const data=parseFeed(await response.text());
     offers=data.items;
-    $('#tools').hidden=false;
+    status.title='';
     status.textContent='源站更新于 '+data.updated;
     drawFeed();
     nextRead=Date.now()+3600000;
   }catch(e){
     nextRead=Date.now()+300000;
     status.textContent=e.message==='format'?'订阅格式有变化':e.message==='service'?'订阅源暂不可用':'未连接本机读取服务';
-    if(!offers.length){
-      const info=el('div','feed-error');
-      const hint=e.message==='format'?'请前往原站查看最新福利。':e.message==='service'?'读取服务暂时无法获取清单，请稍后刷新。':'请确认本机读取服务已启动，在浏览器中允许访问本地网络后点击刷新。';
-      info.append(external(source,'打开 AIHOT「Token 羊毛」↗'),el('br'),document.createTextNode(hint));
-      $('#offers').replaceChildren(info);
-    }else status.textContent+=' · 显示上次读取的内容';
+    if(offers.length)status.textContent+=' · 显示上次读取的内容';
+    else status.textContent+=' · 仅显示手动清单';
+    status.title='请确认本机读取服务已启动，允许浏览器访问本地网络后刷新。';
+    drawFeed();
   }finally{
     clearTimeout(timer);busy=false;$('#refresh').disabled=false;
   }
 }
 $('#switch').onclick=()=>{
   manual.hidden=!manual.hidden;feed.hidden=!manual.hidden;
-  $('#switch').textContent=manual.hidden?'手动清单':'返回订阅';
+  $('#switch').textContent=manual.hidden?'手动清单':'返回列表';
   if(!feed.hidden)refreshFeed();
 };
-filter.oninput=()=>{page=0;drawFeed()};
+$('#order').onchange=e=>{state.order=e.target.value;page=0;save();drawFeed()};
+filter.oninput=()=>{page=0;category='';expanded=false;drawFeed()};
 $('#refresh').onclick=()=>refreshFeed(true);
 $('#options').addEventListener('change',()=>refreshFeed());
 document.addEventListener('visibilitychange',()=>refreshFeed());
 setInterval(()=>refreshFeed(),60000);
-layout();render();refreshFeed();
+layout();render();drawFeed();refreshFeed();
 </script>
 </body>
 </html>
