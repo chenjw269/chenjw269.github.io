@@ -106,11 +106,6 @@ dialog footer{display:flex;gap:10px;justify-content:end;margin-top:23px}
 .byline:hover{color:var(--blue)}
 .byline .i,.go .i{width:14px;height:14px}
 .credits{gap:5px;flex-wrap:wrap;font-size:12px}
-#access{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px;border-top:1px solid var(--line);flex-wrap:wrap}
-#access strong{display:block;font-size:16px;font-weight:600}
-#access p{font-size:13px;color:var(--muted);margin-top:5px}
-#signIn{display:inline-flex;align-items:center;gap:7px;flex:none;height:38px;padding:0 16px}
-@media(max-width:540px){#access{padding:18px 15px}#signIn{width:100%}}
 #refresh{color:var(--muted);width:26px;height:26px;justify-content:center;border-radius:7px}
 #refresh .i{width:15px;height:15px}
 button:disabled{opacity:.45;cursor:default}
@@ -167,7 +162,7 @@ details[open] .model{white-space:normal}
  .offer{padding:12px 14px;grid-template-columns:32px minmax(0,1fr) 28px auto;column-gap:8px}
  .offer .logo{width:32px;height:32px;margin-top:4px;border-radius:9px}
  .logo img,.logo svg{width:22px;height:22px}
- .offer .go{min-width:0;margin-top:6px;padding:4px 7px;font-size:12px;gap:3px}
+ .offer .go{min-width:max-content;white-space:nowrap;margin-top:6px;padding:4px 7px;font-size:12px;gap:3px}
  .headline{gap:4px;line-height:20px}.headline strong{font-size:14px}
  .preference{width:28px;height:30px;margin-top:4px}
  .model{font-size:12px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
@@ -177,18 +172,29 @@ details[open] .model{white-space:normal}
  #foot{gap:4px;padding:7px 4px}#foot button{padding:5px 7px}
 }
 @media(max-width:520px){
- #groups{width:100%;justify-content:space-between;gap:0}
- #groups button{padding:5px 4px}#groups button:not(:first-child) small{display:none}
- .offer{position:relative;display:block;min-height:70px}
- .offer .logo{position:absolute;top:9px;left:12px}
- .headline{padding-left:39px;min-height:32px;margin-right:85px;flex-wrap:wrap}
- .headline strong{font-size:13px}.headline .i{display:none}
- .offer .go,.offer .preference{position:absolute;right:10px;top:13px;margin-top:0}
- .offer .go{width:58px;justify-content:center;padding:4px 2px}.go .i{width:12px;height:12px}
- .offer .preference{right:70px}
- .model{margin-top:6px}
+ #tools{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding:8px 10px 11px}
+ #groups{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(max-content,1fr);gap:2px}
+ #groups button{justify-content:center;min-height:33px;padding:5px 4px}
+ #groups button:not(:first-child) small{display:none}
+ .controls{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:7px;min-width:0}
+ #order,#filter{width:100%;height:36px;padding-inline:8px}
+ .offer{position:relative;grid-template-columns:minmax(0,1fr) max-content;grid-template-rows:auto 1fr;gap:4px 10px;padding:11px 12px}
+ .offer .logo{position:absolute;top:11px;left:12px;margin:0;pointer-events:none}
+ .offer details{grid-area:1/1/3/2}
+ .headline{min-height:32px;padding-left:40px;flex-wrap:wrap;line-height:1.45}
+ .headline strong{min-width:0;overflow-wrap:anywhere}
+ .headline .i{display:none}
+ .offer .preference{grid-area:1/2;justify-self:end;height:32px;width:34px;margin:0}
+ .offer .go{grid-area:2/2;margin:0;min-height:32px;padding:5px 8px;line-height:1.4}
+ .go .i{width:12px;height:12px}
+ .model{margin-top:5px;line-height:1.55}
+ .section-head{flex-wrap:wrap}#switch{white-space:nowrap;flex:none}
 }
-@media(max-width:360px){.section-head h2{font-size:16px}.section-head h2 .i{width:17px;height:17px}.wrap{width:94%}.offer{padding-inline:10px}.headline{margin-right:88px}.offer .logo{left:9px}}
+@media(max-width:360px){
+ .section-head h2{font-size:16px}.section-head h2 .i{width:17px;height:17px}.wrap{width:94%}
+ #groups button{padding-inline:2px}#order,#filter{padding-inline:6px;font-size:12px}
+ .offer{padding-inline:10px;column-gap:8px}.offer .logo{left:10px}
+}
 </style>
 </head>
 <body>
@@ -281,12 +287,7 @@ details[open] .model{white-space:normal}
     <a class="byline" target="_blank" rel="noopener noreferrer" href="https://aihot.news/free-tokens">来自订阅「数字生命卡兹克」 · aihot.news <svg class="i"><use href="#arrow"/></svg></a>
     <div class="credits"><span id="updated" role="status"></span><button id="refresh" title="刷新订阅" aria-label="刷新订阅"><svg class="i" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-.8 6M20 4v6h-6"/></svg></button></div>
    </div>
-   <div id="access" hidden>
-    <div><strong id="accessTitle">登录后查看免费 AI 资源</strong>
-      <p id="accessText">使用已有的 MaxAI 账号登录，回到此页即可查看订阅。</p></div>
-    <a id="signIn" class="btn primary" target="_blank" rel="noopener noreferrer" href="https://chenjw269.github.io/maxai/knowledge-upload?backend=public">登录 MaxAI <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
-   </div>
-   <div id="results" hidden>
+   <div id="results">
    <div id="tools">
     <div id="groups"></div>
     <div class="controls">
@@ -321,7 +322,7 @@ details[open] .model{white-space:normal}
  <footer><button type="button" class="btn danger" id="remove">删除</button><button type="button" class="btn" onclick="this.closest('dialog').close()">取消</button><button class="btn primary">保存</button></footer>
 </form></dialog>
 <p id="notice" hidden role="status" style="position:fixed;bottom:0;padding:10px;background:var(--surface);width:100%;text-align:center">浏览器存储不可用，本次更改仅在当前页面有效。</p>
-<script data-key="MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEZZwbwY1q9cp1FyzGHrsd/HS6ykVWZEhkYLKFE7pzJD8tnoiNGxbOpa5jZJdFlAo7EbAwD9xuexP08EsKyxxYHw==" src="./reader.js?v=29cbb0a768ff23"></script>
+<script data-key="MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEZZwbwY1q9cp1FyzGHrsd/HS6ykVWZEhkYLKFE7pzJD8tnoiNGxbOpa5jZJdFlAo7EbAwD9xuexP08EsKyxxYHw==" src="./reader.js?v=56d67e9a3010a8"></script>
 <script>
 const $=s=>document.querySelector(s), cards=$('#cards');
 const key='workbench.hub.v1', names={qsb:'企数宝',trace:'Agent 轨迹分析台',ai:'免费 AI 资源追踪'};
@@ -534,9 +535,9 @@ form.onsubmit=e=>{
 $('#remove').onclick=()=>{
   if(current>=0&&confirm('确定删除「'+state.data[current].title+'」？')){state.data.splice(current,1);finish()}
 };
-// Keep the signed-in subscription in this tab's memory only.
+// Keep the subscription in this tab's memory only.
 const feed=$('#subscription'),manual=$('#manual'),filter=$('#filter');
-let offers=[],category='',page=0,activeRead=null,nextRead=0,sessionGeneration=-1;
+let offers=[],category='',page=0,busy=false,nextRead=0;
 const pageSize=8,previewSize=4;
 let expanded=false;
 function el(tag,cls,text){
@@ -718,74 +719,30 @@ function changePage(step){
   page+=step;drawFeed();
   $('#ai').scrollIntoView({block:'start'});
 }
-function clearSubscription(){
-  offers=[];category='';page=0;expanded=false;filter.value='';
-  $('#results').hidden=true;
-  for(const id of ['#offers','#groups','#foot'])$(id).replaceChildren();
-}
-function showAccess(title,description,login){
-  $('#accessTitle').textContent=title;
-  $('#accessText').textContent=description;
-  $('#signIn').hidden=!login;
-  $('#access').hidden=false;
-}
-function requestLogin(expired=false){
-  clearSubscription();
-  $('#updated').textContent=expired?'登录已过期':'未登录';
-  showAccess('登录后查看免费 AI 资源','使用已有的 MaxAI 账号登录，回到此页即可查看订阅。',true);
-}
 async function refreshFeed(force=false){
+  if(busy||(!force&&(Date.now()<nextRead||feed.hidden||$('#ai').hidden||document.hidden)))return;
   const status=$('#updated'),refresh=$('#refresh');
   if(!window.benchReader){
-    status.textContent='订阅组件未加载';
-    showAccess('暂时无法读取订阅','请重新加载工作台，或点击上方链接前往 AIHOT。',false);
+    status.textContent='订阅组件未加载 · 可前往 AIHOT 查看';
     return;
   }
-  const session=benchReader.state();
-  if(session.generation!==sessionGeneration){
-    sessionGeneration=session.generation;
-    activeRead?.abort();activeRead=null;nextRead=0;
-    refresh.disabled=false;
-    clearSubscription();
-    $('#access').hidden=true;
-  }
-  if(!session.signedIn){requestLogin();return}
-  if(activeRead||(!force&&(Date.now()<nextRead||feed.hidden||$('#ai').hidden||document.hidden)))return;
-  refresh.disabled=true;status.textContent='正在读取订阅…';
-  $('#access').hidden=true;
-  const controller=activeRead=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),40000);
-  const stillCurrent=()=>activeRead===controller&&benchReader.state().generation===session.generation;
+  busy=true;refresh.disabled=true;status.textContent='正在读取订阅…';
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),60000);
   try{
     const response=await benchReader.read(controller.signal);
-    if(!stillCurrent())return;
-    if(response.status===401||response.status===403){
-      nextRead=Date.now()+300000;
-      if(response.status===401){requestLogin(true);return}
-      clearSubscription();status.textContent='无访问权限';
-      showAccess('当前账号无法查看订阅','请确认 MaxAI 账号的访问权限。',false);
-      return;
-    }
     if(!response.ok)throw Error('service');
     const data=parseFeed(await response.text());
-    if(!stillCurrent())return;
     offers=data.items;
     status.textContent='源站更新于 '+data.updated;
-    $('#results').hidden=false;
     drawFeed();
     nextRead=Date.now()+3600000;
   }catch(e){
-    if(!stillCurrent())return;
     nextRead=Date.now()+300000;
     status.textContent=e.message==='format'?'订阅格式有变化':'订阅暂不可用';
-    if(offers.length)status.textContent+=' · 显示上次读取的内容';
-    else showAccess('暂时无法读取订阅','请稍后点击刷新，或点击上方链接前往 AIHOT。',false);
+    status.textContent+=offers.length?' · 显示上次读取的内容':' · 可前往 AIHOT 查看';
   }finally{
-    clearTimeout(timer);
-    if(activeRead===controller){
-      activeRead=null;refresh.disabled=false;
-      if(benchReader.state().generation!==session.generation)refreshFeed();
-    }
+    clearTimeout(timer);busy=false;refresh.disabled=false;
   }
 }
 $('#switch').onclick=()=>{
@@ -800,9 +757,6 @@ $('#options').addEventListener('change',()=>refreshFeed());
 document.addEventListener('visibilitychange',()=>refreshFeed());
 window.addEventListener('focus',()=>refreshFeed());
 window.addEventListener('pageshow',()=>refreshFeed());
-setInterval(()=>{
-  if(window.benchReader&&benchReader.state().generation!==sessionGeneration)refreshFeed();
-},3000);
 setInterval(()=>refreshFeed(),60000);
 layout();render();drawFeed();refreshFeed();
 </script>

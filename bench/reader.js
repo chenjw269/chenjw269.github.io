@@ -1,4 +1,4 @@
-// MaxAI gateway v1. Only a fixed, authenticated subscription request is exposed here.
+// Use the signed public gateway for the fixed AIHOT feed. No MaxAI session is needed.
 (() => {
   'use strict'
   const { key } = document.currentScript.dataset
@@ -98,52 +98,37 @@
     const ciphertext = await crypto.subtle.encrypt({
       name: 'AES-GCM', iv: nonce, additionalData: text('maxai-in-v1')
     }, await aes(keys.slice(0, 32), 'encrypt'), payload)
-    const packet = await send(route.url + '/request', join(wrap, nonce, ciphertext), 20000, signal)
+    const packet = await send(route.url + '/request', join(wrap, nonce, ciphertext), 45000, signal)
     const body = new Uint8Array(await crypto.subtle.decrypt({
       name: 'AES-GCM', iv: packet.slice(0, 12), additionalData: text('maxai-out-v1')
     }, await aes(keys.slice(32), 'decrypt'), packet.slice(12)))
     const i = body.indexOf(10)
     if (i < 0 || i > 32768) throw Error('unexpected response')
     const meta = JSON.parse(decode.decode(body.subarray(0, i)))
+    if (meta.headers?.['Content-Encoding'] === 'gzip') {
+      const stream = new Blob([body.subarray(i + 1)]).stream().pipeThrough(new DecompressionStream('gzip'))
+      delete meta.headers['Content-Encoding']
+      return new Response(stream, meta)
+    }
     return new Response(meta.status === 204 || meta.status === 205 ? null : body.subarray(i + 1), meta)
   }
 
-  // Match the sign-in cookie used by /maxai/. Never store credentials in Workbench preferences.
-  function session() {
-    try {
-      const entry = document.cookie.split(/;\s*/).find(item => item.startsWith('Admin-Token='))
-      return entry ? decodeURIComponent(entry.slice('Admin-Token='.length)) : ''
-    } catch {
-      return ''
-    }
-  }
-
-  let previous = '', generation = 0
-  function state() {
-    const token = session()
-    if (previous !== token) {
-      previous = token
-      generation++
-    }
-    return { signedIn: !!token, generation }
-  }
   async function read(signal) {
-    const token = session()
-    if (!token) return new Response(null, { status: 401 })
     if (!pin) pin = await crypto.subtle.importKey('spki', bytes(key),
       { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify'])
     const route = await discover()
-    signal.throwIfAborted()
+    if (signal.aborted) throw Error('cancelled')
     const envelope = text(JSON.stringify({
-      method: 'GET', path, headers: { Authorization: 'Bearer ' + token },
+      method: 'GET', path, headers: {},
+      acceptEncoding: typeof DecompressionStream === 'function' ? 'gzip' : 'identity',
       at: Math.floor(Date.now() / 1000)
     }) + '\n')
     try {
       return await exchange(route, signal, envelope)
     } catch {
-      signal.throwIfAborted()
+      if (signal.aborted) throw Error('cancelled')
       return exchange(await discover(route), signal, envelope)
     }
   }
-  window.benchReader = Object.freeze({ state, read })
+  window.benchReader = Object.freeze({ read })
 })()
