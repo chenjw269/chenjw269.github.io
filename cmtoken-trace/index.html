@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nwKWADgx61FnwRt2YUR2cmmEGmOnxy+K2tLLNyWeKYc=' 'sha256-L0gTZ8uFviGvSn70T11IGCYnjzhj0IuWZvAf440ZDOw=' 'sha256-mBsNPb5J0LIivswItMJ1ljmjRmsCsMuYrLUYyU2VeDY='; style-src 'unsafe-inline'; frame-src 'self'; connect-src https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/cmtoken-trace-route/route.json https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/refs/heads/cmtoken-trace-route/route.json https://api.github.com/repos/chenjw269/chenjw269.github.io/contents/route.json https://*.lhr.life/view https://*.lhr.rocks/view https://chenjw269.github.io/cmtoken-trace/data/ https://chenjw269.github.io/cmtoken-trace/latest.bin; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YoZwKqFJiITPXDbilNe1kMcoUn3xINIU1Y7S9G5wSSc=' 'sha256-L0gTZ8uFviGvSn70T11IGCYnjzhj0IuWZvAf440ZDOw=' 'sha256-mBsNPb5J0LIivswItMJ1ljmjRmsCsMuYrLUYyU2VeDY='; style-src 'unsafe-inline'; frame-src 'self'; connect-src https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/cmtoken-trace-route/route.json https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/refs/heads/cmtoken-trace-route/route.json https://api.github.com/repos/chenjw269/chenjw269.github.io/contents/route.json https://*.lhr.life/view https://*.lhr.rocks/view https://chenjw269.github.io/cmtoken-trace/data/ https://chenjw269.github.io/cmtoken-trace/latest.bin; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>CMToken轨迹分析</title>
 <link rel="canonical" href="https://chenjw269.github.io/cmtoken-trace/">
 <style id="detail-css">
@@ -815,7 +815,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     <div class="viewer-title">
       <h1>CMToken轨迹分析</h1>
       <select class="version-select" id="version" aria-label="切换版本" autocomplete="off">
-        <option value="test">测试版本</option><option value="production">正式版本</option>
+        <option value="production">正式版本</option><option value="test">测试版本</option>
       </select>
     </div>
     <div class="nav"><span id="links"></span><button id="logout" type="button">退出登录</button></div>
@@ -823,7 +823,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
   
 <div id="log-sync">
   <div class="sync-last">上一次同步日志时间 <span id="sync-time">获取中…</span></div>
-  <button type="button" id="log-update" disabled title="同时更新测试和正式环境的日志">
+  <button type="button" id="log-update" disabled title="同时更新正式和测试环境的日志">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M21 4v6h-6M3 20v-6h6M21 10A9 9 0 0 0 5 6M3 14a9 9 0 0 0 16 4"/>
@@ -1409,7 +1409,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     try { data = JSON.parse(text); } catch { throw invalid(); }
     if (!revision || data?.revision !== revision || !data.previews || typeof data.previews !== 'object' ||
         Array.isArray(data.previews)) throw invalid();
-    for (const source of ['test', 'production']) {
+    for (const source of ['production', 'test']) {
       const rows = data.sources?.[source];
       if (!Array.isArray(rows) || !rows.every(row => validAsset(row?.asset) &&
           row.detailVersion === row.asset.file && Array.isArray(row.turns))) throw invalid();
@@ -1871,7 +1871,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
 
   function route() {
     const [env,raw]=location.hash.slice(1).split('/');
-    return {env:['production','version=production'].includes(env)?'production':'test',
+    return {env:!env||['production','version=production'].includes(env)?'production':'test',
       id:/^[PT]\d{5,}$/.test(raw||'')?raw:''};
   }
   function syncInfo(env){
