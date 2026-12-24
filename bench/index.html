@@ -853,5 +853,20 @@ setInterval(()=>refreshFeed(),60000);
 layout();render();restoreFeed();drawFeed();
 document.addEventListener('DOMContentLoaded',()=>refreshFeed(),{once:true});
 </script>
+<script>
+// On this machine, prefer the low-latency loopback MaxAI backend. Other
+// visitors (or an offline local backend) keep the signed public tunnel.
+(() => {
+  const link = document.querySelector('#qsb a[href*="/maxai/knowledge-upload"][href*="backend=public"]');
+  if (!link) return;
+  const strictOrigin = 'https://chenjw269.github.io';
+  fetch('http://127.0.0.1:25186/maxai-backend/getInfo', { mode: 'cors', cache: 'no-store' })
+    .then(response => {
+      if (response.headers.get('access-control-allow-origin') !== strictOrigin) return;
+      link.href = 'https://chenjw269.github.io/maxai/knowledge-upload?backend=local';
+    })
+    .catch(() => {});
+})();
+</script>
 </body>
 </html>
