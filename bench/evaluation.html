@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>企数宝-检索评测 · Workbench</title>
+<link rel="stylesheet" href="./evaluation.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14A9.1 9.1 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></symbol>
+ <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+ <symbol id="back" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+ <symbol id="checklist" viewBox="0 0 24 24"><path d="M9 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3"/><rect x="8" y="2.5" width="8" height="4" rx="1.2"/><path d="m8 13 1.8 1.8 3.7-4M15 12h2m-2 5h2"/></symbol>
+ <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="forward" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+</defs>
+</svg>
+<header><div class="wrap">
+ <a class="brand" href="./" aria-label="返回 Workbench 工作台"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><path fill="#365fed" d="M2 10 18 1l16 9-16 9zM2 15l16 9 16-9v6l-16 9L2 21z"/><path fill="#84acff" d="m2 25 16 9 16-9-5-2.8L18 28 7 22.2z"/><path fill="#2149d9" d="M18 24v6l16-9v-6z"/></svg>Workbench</a>
+ <button id="theme" class="square" type="button" aria-label="切换主题"><svg class="i" aria-hidden="true"><use href="#moon"/></svg></button>
+</div></header>
+<main class="wrap">
+ <a class="backlink" href="./"><svg class="i" aria-hidden="true"><use href="#back"/></svg>返回工作台</a>
+ <section id="evaluation" aria-labelledby="evalTitle">
+  <div class="section-head"><h1 id="evalTitle"><svg class="i" aria-hidden="true"><use href="#checklist"/></svg>企数宝-检索评测</h1><span class="eval-updated" id="evalUpdated"></span></div>
+  <div class="panel eval-panel" id="evalPanel" aria-busy="true">
+   <div class="eval-loading" id="evalLoading" role="status">正在读取评测目录…</div>
+   <div class="eval-failure" id="evalFailure" role="alert" hidden><strong>题目目录读取失败</strong><p id="evalFailureText"></p><button class="btn" id="evalRetry" type="button">重新读取</button></div>
+   <div id="evalContent" hidden>
+    <div class="eval-hero">
+     <div>
+      <span class="eval-kicker">企数宝 · 知识库评测</span>
+      <h2 class="eval-name" id="evalCatalogTitle"></h2>
+      <div class="eval-meta"><span class="eval-status" id="evalStatus">上次评测时间：暂无记录</span></div>
+     </div>
+     <div class="eval-stats" id="evalStats" aria-label="评测概况"></div>
+    </div>
+    <div class="eval-workspace">
+     <div class="eval-main">
+      <div class="eval-tabs" role="tablist" aria-label="评测视图">
+       <button type="button" id="evalTabCatalog" role="tab" aria-selected="true" aria-controls="evalCatalog" tabindex="0">题目目录 <span class="eval-count" id="evalCatalogCount">0</span></button>
+       <button type="button" id="evalTabRuns" role="tab" aria-selected="false" aria-controls="evalRuns" tabindex="-1">评测记录 <span class="eval-count" id="evalRunsCount">0</span></button>
+      </div>
+      <div id="evalCatalog" role="tabpanel" aria-labelledby="evalTabCatalog">
+       <div class="eval-toolbar">
+        <label class="eval-search"><svg class="i" aria-hidden="true"><use href="#search"/></svg><input id="evalSearch" type="search" placeholder="搜索问题、答案或文档" aria-label="搜索题目" disabled></label>
+        <span class="eval-search-count" id="evalSearchCount" role="status"></span>
+       </div>
+       <div id="evalDocs" class="eval-docs"></div>
+       <p class="empty" id="evalNoResults" hidden>没有匹配的题目，换个关键词试试。</p>
+      </div>
+      <div id="evalRuns" role="tabpanel" aria-labelledby="evalTabRuns" hidden></div>
+     </div>
+     <aside class="eval-preview" id="evalPreview" aria-labelledby="evalPreviewTitle">
+      <div class="eval-preview-head">
+       <div>
+        <span class="eval-kicker">文档对照</span>
+        <h3 class="eval-preview-title" id="evalPreviewTitle">文档预览</h3>
+       </div>
+       <a class="eval-preview-open" id="evalPreviewOpen" target="_blank" rel="noopener noreferrer" hidden>查看大图 <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="eval-preview-bar">
+       <button type="button" class="eval-pagebtn" id="evalPreviewPrev" aria-label="上一页" disabled><svg class="i" aria-hidden="true"><use href="#back"/></svg>上一页</button>
+       <label class="eval-pagejump">第 <input id="evalPreviewPage" type="number" min="1" value="1" inputmode="numeric" aria-label="当前页码"> / <span id="evalPreviewTotal">1</span> 页</label>
+       <button type="button" class="eval-pagebtn" id="evalPreviewNext" aria-label="下一页" disabled>下一页<svg class="i" aria-hidden="true"><use href="#forward"/></svg></button>
+      </div>
+      <div class="eval-preview-stage" id="evalPreviewStage">
+       <img id="evalPreviewImage" alt="" hidden>
+       <p class="eval-preview-empty" id="evalPreviewEmpty" role="status">正在读取文档预览…</p>
+      </div>
+     </aside>
+    </div>
+   </div>
+  </div>
+ </section>
+</main>
+<script src="./evaluation.js"></script>
+</body>
+</html>

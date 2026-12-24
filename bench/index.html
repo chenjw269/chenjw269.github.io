@@ -26,18 +26,21 @@ button:hover{background:var(--hover)}
 .primary:hover{background:#224bcb}
 main{display:flex;flex-direction:column;gap:28px;padding:32px 0 48px}
 h1,h2{font-size:20px;letter-spacing:.2px;font-weight:650}
-#cards{display:grid;gap:20px;grid-template-columns:repeat(2,1fr)}
+#cards{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .app,.panel,dialog{background:var(--surface);border-radius:19px;border:1px solid var(--line);box-shadow:var(--shadow)}
 .app{--accent:#295de2;--tint:#dfeaff;--edge:#d6e3fb;position:relative;overflow:hidden;background:linear-gradient(115deg,var(--surface) 6%,var(--tint));border-color:var(--edge);transition:transform .2s,box-shadow .2s}
 .app.trace{--accent:#7248db;--tint:#ece4ff;--edge:#e5dcf6}
+.app.eval{--accent:#087f75;--tint:#e1f7f0;--edge:#cbe9e0}
 .dark .app{--accent:#94b7ff;--tint:#1a3159;--edge:#2b436c}
 .dark .trace{--accent:#bc9cff;--tint:#332756;--edge:#453664}
+.dark .app.eval{--accent:#7ce7d4;--tint:#153b38;--edge:#28514c}
 .app:hover{transform:translateY(-2px);box-shadow:0 8px 22px #24376a11}
 .app:only-child{grid-column:1/-1}
 .app a{display:block;padding:26px 28px;isolation:isolate}
 .app a:focus-visible{outline-offset:-4px;border-radius:inherit}
 .tile{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#679cff,#2557e9);color:white;box-shadow:inset 0 1px 1px #ffffff66,0 4px 10px #366ee326}
 .trace .tile{background:linear-gradient(145deg,#ad87ff,#7340e7)}
+.eval .tile{background:linear-gradient(145deg,#45d7b4,#078375);box-shadow:inset 0 1px 1px #ffffff66,0 4px 10px #0b8f7e26}
 .tile .i{width:25px;height:25px}
 .name{font-size:20px;font-weight:650;gap:12px}
 .tag{font-size:12px;background:var(--tint);padding:2px 8px;color:var(--accent);border-radius:6px;font-weight:500}
@@ -195,6 +198,7 @@ details[open] .model{white-space:normal}
  #groups button{padding-inline:2px}#order,#filter{padding-inline:6px;font-size:12px}
  .offer{padding-inline:10px;column-gap:8px}.offer .logo{left:10px}
 }
+
 </style>
 </head>
 <body>
@@ -214,8 +218,9 @@ details[open] .model{white-space:normal}
  <symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3M9 9h6v6H9z"/></symbol>
  <symbol id="spark" viewBox="0 0 24 24"><path d="M10 4Q10 13 2 13q8 0 8 9 0-9 8-9-8 0-8-9Zm9-2v6m-3-3h6"/></symbol>
  <symbol id="ticket" viewBox="0 0 24 24"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4zM15 5v3m0 3v2m0 3v3"/></symbol>
- <symbol id="radar" viewBox="0 0 24 24"><path d="M21.3 9a9.8 9.8 0 1 1-6.4-6.3M17.6 11A5.7 5.7 0 1 1 13 6.4M12 12l8.5-8.5"/><circle cx="12" cy="12" r="1"/></symbol>
- <symbol id="add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="radar" viewBox="0 0 24 24"><path d="M21.3 9a9.8 9.8 0 1 1-6.4-6.3M17.6 11A5.7 5.7 0 1 1 13 6.4M12 12l8.5-8.5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="checklist" viewBox="0 0 24 24"><path d="M9 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3"/><rect x="8" y="2.5" width="8" height="4" rx="1.2"/><path d="m8 13 1.8 1.8 3.7-4M15 12h2m-2 5h2"/></symbol>
+  <symbol id="add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
  <symbol id="pen" viewBox="0 0 24 24"><path d="m4 16 12-12a3 3 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></symbol>
  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
 </defs>
@@ -278,7 +283,31 @@ details[open] .model{white-space:normal}
     </svg>
    </a>
   </article>
- </div></section>
+  <article class="app eval" id="evalCard" hidden>
+   <a target="_blank" rel="noopener noreferrer" href="./evaluation.html">
+    <div class="name"><span class="tile"><svg class="i"><use href="#checklist"/></svg></span>企数宝-检索评测</div>
+    <p>查看评测题目与模型回答</p><span class="open">打开评测 <svg class="i"><use href="#arrow"/></svg></span>
+    <svg class="art" viewBox="0 0 240 180" aria-hidden="true">
+     <defs>
+      <linearGradient id="top3" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#d9fff2"/><stop offset=".94" stop-color="#39c9a7"/></linearGradient>
+      <linearGradient id="edge3"><stop stop-color="#49d4b3"/><stop offset=".48" stop-color="#0b927f"/><stop offset=".53" stop-color="#49d4b3"/><stop offset="1" stop-color="#d9fff2"/></linearGradient>
+      <pattern id="dots3" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1" fill="#21ad94" opacity=".23"/></pattern>
+      <radialGradient id="blur3"><stop stop-color="#28c8a5" stop-opacity=".38"/><stop offset="1" stop-color="#28c8a5" stop-opacity="0"/></radialGradient>
+      <g id="slab3"><path fill="url(#edge3)" d="M-68 0v11q0 4 7 8l51 27q9 5 20 0l51-27q7-4 7-8V0Z"/><path stroke="white" stroke-opacity=".88" fill="url(#top3)" d="M-63-7l53-28q10-5 20 0L63-7q11 7 0 14L10 35q-10 5-20 0L-63 7q-11-7 0-14Z"/></g>
+     </defs>
+     <path fill="url(#dots3)" d="M54 20h186v160H0z"/>
+     <g stroke="#21ad94" opacity=".24" fill="none"><path d="m0 140 240-122M0 83l186 97m54-20L43 57M76 180l164-82" stroke-dasharray="4 4"/><path d="m14 180 226-117M105 0l135 71"/></g>
+     <ellipse cx="138" cy="135" rx="102" ry="37" fill="url(#blur3)"/>
+     <g transform="translate(137 67)">
+      <use href="#slab3" y="46" opacity=".45"/><use href="#slab3" y="23" opacity=".76"/><use href="#slab3"/>
+      <path fill="none" stroke="white" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" d="m-26 1 16 15 35-38"/>
+      <path fill="none" stroke="#0b927f" stroke-opacity=".45" stroke-width="2" stroke-linecap="round" d="m23-18 9-5m-8 11 12-7"/>
+     </g>
+     <g fill="#63dfc2" stroke="#fff"><circle cx="48" cy="48" r="3.5"/><circle cx="213" cy="118" r="4"/><circle cx="85" cy="156" r="2.6"/></g>
+    </svg>
+   </a>
+  </article>
+  </div></section>
  <section id="ai" aria-labelledby="aiTitle">
   <div class="section-head"><h2 id="aiTitle"><svg class="i" aria-hidden="true"><use href="#radar"/></svg>免费 AI 资源追踪</h2><button id="switch" class="btn">自定义清单</button></div>
   <div class="panel">
@@ -325,8 +354,11 @@ details[open] .model{white-space:normal}
 <script defer data-key="MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEZZwbwY1q9cp1FyzGHrsd/HS6ykVWZEhkYLKFE7pzJD8tnoiNGxbOpa5jZJdFlAo7EbAwD9xuexP08EsKyxxYHw==" src="./reader.js?v=3a864c267a9841"></script>
 <script>
 const $=s=>document.querySelector(s), cards=$('#cards');
-const key='workbench.hub.v1', names={qsb:'企数宝',trace:'Agent 轨迹分析台',ai:'免费 AI 资源追踪'};
-const state={dark:matchMedia('(prefers-color-scheme:dark)').matches,hidden:[],reverse:false,preferences:{},order:'value',
+const key='workbench.hub.v1';
+const appNames={qsb:'企数宝',evalCard:'企数宝-检索评测',trace:'Agent 轨迹分析台'};
+const cardIds=Object.keys(appNames);
+const names={qsb:appNames.qsb,evalCard:appNames.evalCard,trace:appNames.trace,ai:'免费 AI 资源追踪'};
+const state={dark:matchMedia('(prefers-color-scheme:dark)').matches,hidden:[],preferences:{},order:'value',
   data:[
     ['Gemini API','Gemini 3.8 Flash、3.5 Flash-Lite 等模型限额内免费输入和输出','https://aistudio.google.com/docs/pricing'],
     ['Groq','GPT-OSS 120B、20B 限额免费，每模型每天最多 100 次、20 万 Token','https://console.groq.com/docs/rate-limits']
@@ -334,6 +366,16 @@ const state={dark:matchMedia('(prefers-color-scheme:dark)').matches,hidden:[],re
 };
 const defaults=state.data;
 try{Object.assign(state,JSON.parse(localStorage.getItem(key)))}catch{$('#notice').hidden=false}
+const oldDefaultOrders={
+  'qsb,trace,evalCard':['qsb','evalCard','trace'],
+  'trace,qsb,evalCard':['trace','evalCard','qsb']
+};
+const savedCardOrder=Array.isArray(state.cardOrder)
+  ? (oldDefaultOrders[state.cardOrder.join(',')]||state.cardOrder)
+  : (state.reverse?['trace','evalCard','qsb']:['qsb','evalCard','trace']);
+state.cardOrder=[...new Set(savedCardOrder.filter(id=>cardIds.includes(id)))];
+for(const id of cardIds)if(!state.cardOrder.includes(id))state.cardOrder.push(id);
+delete state.reverse;
 // Retire the old preset once, without deleting edited or subsequently added entries.
 const upgrade=state.presetVersion===undefined;
 if(upgrade){
@@ -365,16 +407,21 @@ function layout(){
   theme.innerHTML=icon(state.dark?'sun':'moon');
   theme.title=theme.ariaLabel=state.dark?'切换至浅色模式':'切换至深色模式';
   for(const id in names) $('#'+id).hidden=state.hidden.includes(id);
-  $('#apps').hidden=$('#qsb').hidden&&$('#trace').hidden;
+  const visibleCards=cardIds.filter(id=>names[id]&&!$('#'+id).hidden);
+  $('#apps').hidden=!visibleCards.length;
   $('#empty').hidden=!($('#apps').hidden&&$('#ai').hidden);
-  cards.prepend($(state.reverse?'#trace':'#qsb'));
-  for(const grip of cards.querySelectorAll('.grip'))grip.hidden=$('#qsb').hidden||$('#trace').hidden;
+  for(const id of state.cardOrder)cards.append($('#'+id));
+  for(const grip of cards.querySelectorAll('.grip'))grip.hidden=visibleCards.length<2;
 }
 $('#theme').onclick=()=>{state.dark=!state.dark;layout();save()};
 $('#manage').onclick=()=>$('#settings').showModal();
-function swapCards(){
-  if($('#qsb').hidden||$('#trace').hidden)return;
-  state.reverse=!state.reverse;
+function moveCard(sourceId,targetId,after){
+  const order=state.cardOrder.slice();
+  const from=order.indexOf(sourceId),to=order.indexOf(targetId);
+  if(from<0||to<0||from===to)return;
+  order.splice(from,1);
+  order.splice(order.indexOf(targetId)+(after?1:0),0,sourceId);
+  state.cardOrder=order;
   layout();save();
 }
 for(const [id,name] of Object.entries(names)){
@@ -395,8 +442,10 @@ for(const [id,name] of Object.entries(names)){
   grip.onkeydown=e=>{
     if(!e.key.startsWith('Arrow'))return;
     e.preventDefault();
-    const before=['ArrowUp','ArrowLeft'].includes(e.key);
-    if((cards.firstElementChild===item)!==before)swapCards();
+    const step=['ArrowUp','ArrowLeft'].includes(e.key)?-1:1;
+    const visible=state.cardOrder.filter(cid=>names[cid]&&!$('#'+cid).hidden);
+    const next=visible.indexOf(id)+step;
+    if(next>=0&&next<visible.length)moveCard(id,visible[next],step>0);
     grip.focus();
   };
   grip.onpointerdown=e=>{
@@ -421,7 +470,8 @@ for(const [id,name] of Object.entries(names)){
     grip.onpointerup=grip.onpointercancel=ev=>{
       ghost?.remove();target?.classList.remove('target');item.classList.remove('moving');
       grip.onpointermove=grip.onpointerup=grip.onpointercancel=null;
-      if(ev.type==='pointerup'&&target)swapCards();
+      if(ev.type==='pointerup'&&target)
+        moveCard(id,target.id,state.cardOrder.indexOf(id)<state.cardOrder.indexOf(target.id));
     };
   };
 }
@@ -802,21 +852,6 @@ window.addEventListener('pageshow',()=>refreshFeed());
 setInterval(()=>refreshFeed(),60000);
 layout();render();restoreFeed();drawFeed();
 document.addEventListener('DOMContentLoaded',()=>refreshFeed(),{once:true});
-</script>
-<script>
-// On this machine, prefer the low-latency loopback MaxAI backend. Other
-// visitors (or an offline local backend) keep the signed public tunnel.
-(() => {
-  const link = document.querySelector('#qsb a[href*="/maxai/knowledge-upload"][href*="backend=public"]');
-  if (!link) return;
-  const strictOrigin = 'https://chenjw269.github.io';
-  fetch('http://127.0.0.1:25186/maxai-backend/getInfo', { mode: 'cors', cache: 'no-store' })
-    .then(response => {
-      if (response.headers.get('access-control-allow-origin') !== strictOrigin) return;
-      link.href = 'https://chenjw269.github.io/maxai/knowledge-upload?backend=local';
-    })
-    .catch(() => {});
-})();
 </script>
 </body>
 </html>
