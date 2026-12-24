@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xWjr2gzMVtoK8Pq1EmCzEl7yq/6RXR7UWMx8HEP4EhY=' 'sha256-L0gTZ8uFviGvSn70T11IGCYnjzhj0IuWZvAf440ZDOw=' 'sha256-mBsNPb5J0LIivswItMJ1ljmjRmsCsMuYrLUYyU2VeDY='; style-src 'unsafe-inline'; frame-src 'self'; connect-src https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/cmtoken-trace-route/route.json https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/refs/heads/cmtoken-trace-route/route.json https://api.github.com/repos/chenjw269/chenjw269.github.io/contents/route.json https://*.lhr.life/view https://*.lhr.rocks/view https://chenjw269.github.io/cmtoken-trace/data/ https://chenjw269.github.io/cmtoken-trace/latest.bin; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nwKWADgx61FnwRt2YUR2cmmEGmOnxy+K2tLLNyWeKYc=' 'sha256-L0gTZ8uFviGvSn70T11IGCYnjzhj0IuWZvAf440ZDOw=' 'sha256-mBsNPb5J0LIivswItMJ1ljmjRmsCsMuYrLUYyU2VeDY='; style-src 'unsafe-inline'; frame-src 'self'; connect-src https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/cmtoken-trace-route/route.json https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/refs/heads/cmtoken-trace-route/route.json https://api.github.com/repos/chenjw269/chenjw269.github.io/contents/route.json https://*.lhr.life/view https://*.lhr.rocks/view https://chenjw269.github.io/cmtoken-trace/data/ https://chenjw269.github.io/cmtoken-trace/latest.bin; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>CMToken轨迹分析</title>
 <link rel="canonical" href="https://chenjw269.github.io/cmtoken-trace/">
 <style id="detail-css">
@@ -716,8 +716,6 @@ header.top .nav { flex-wrap:wrap; gap:8px 15px; }
       color: #162e50;
     }
     #auth input::placeholder { color: #8190a6; font-size: 14px; }
-    #auth #access:not(.visible) { -webkit-text-security: disc; }
-    #auth #access:placeholder-shown { -webkit-text-security: none; }
     #auth button { cursor: pointer; justify-content: center; border-radius: 8px; }
     #auth button:focus-visible { outline: 3px solid #759fe2; outline-offset: 2px; }
     #auth #reveal { width: 44px; height: 44px; color: #586e8d; }
@@ -782,14 +780,14 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
         CMToken轨迹分析
       </h1>
     </header>
-    <div id="login" role="group" aria-label="登录">
+    <form id="login" method="post" aria-label="登录">
       <label for="username">账号</label>
       <div class="field">
         <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
           <circle cx="12" cy="7.5" r="4"/>
           <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>
         </svg>
-        <input id="username" placeholder="请输入账号" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+        <input id="username" name="username" value="xwbmotor" placeholder="请输入账号" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
       </div>
       <label for="access">密码</label>
       <div class="field">
@@ -797,7 +795,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
           <path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/>
           <rect x="4" y="10" width="16" height="11" rx="3"/>
         </svg>
-        <input id="access" type="text" placeholder="请输入密码" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="512" required>
+        <input id="access" name="password" type="password" value="xwbmotor" placeholder="请输入密码" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="512" required>
         <button id="reveal" type="button" aria-label="显示密码" aria-pressed="false">
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
             <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
@@ -807,8 +805,8 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
         </button>
       </div>
       <p id="error" role="alert"></p>
-      <button id="submit" type="button">登录</button>
-    </div>
+      <button id="submit" type="submit">登录</button>
+    </form>
   </main>
 </div>
 <div id="app" hidden>
@@ -905,78 +903,30 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     const button = auth.querySelector('#submit');
     const error = auth.querySelector('#error');
 
-    // 共享访问密码不交给浏览器表单保存。遮罩时控件里只放圆点。
-    const entry = (() => {
-      let value = '', visible = false;
-      function draw(start, end = start) {
-        access.value = visible ? value : '•'.repeat(value.length);
-        access.setSelectionRange(start, end);
-      }
-      function show(on) {
-        visible = on;
-        access.classList.toggle('visible', on);
-        reveal.setAttribute('aria-label', on ? '隐藏密码' : '显示密码');
-        reveal.setAttribute('aria-pressed', String(on));
-        draw(access.selectionStart, access.selectionEnd);
-      }
-      function insert(text) {
-        const start = access.selectionStart, end = access.selectionEnd;
-        const part = text.replace(/[\r\n]/g, '').slice(0, access.maxLength - value.length + end - start);
-        value = value.slice(0, start) + part + value.slice(end);
-        draw(start + part.length);
-        error.textContent = '';
-      }
-      access.addEventListener('beforeinput', event => {
-        if (event.isComposing || !event.cancelable || event.inputType !== 'insertText' || event.data == null) return;
-        event.preventDefault();
-        insert(event.data);
-      });
-      access.addEventListener('paste', event => {
-        event.preventDefault();
-        if (event.clipboardData) insert(event.clipboardData.getData('text/plain'));
-      });
-      // 删除、输入法提交和辅助输入保留原生选区，按光标位置合并未改动的前后缀。
-      access.addEventListener('input', event => {
-        if (event.isComposing) return;
-        const text = access.value, end = access.selectionEnd;
-        if (visible) value = text;
-        else {
-          const tail = text.length - end;
-          const start = text.slice(0,end).match(/^•*/)[0].length;
-          value = value.slice(0,start) + text.slice(start,end) + value.slice(value.length-tail);
-        }
-        draw(end);
-      });
-      access.addEventListener('compositionend', () => access.dispatchEvent(new Event('input')));
-      access.addEventListener('drop', event => event.preventDefault());
-      access.addEventListener('dragstart', event => event.preventDefault());
-      access.addEventListener('copy', event => event.preventDefault());
-      access.addEventListener('cut', event => { event.preventDefault(); insert(''); });
-      reveal.addEventListener('click', () => {
-        show(!visible);
-        access.focus();
-      });
-      access.parentElement.addEventListener('focusout', event => {
-        if (visible && !access.parentElement.contains(event.relatedTarget)) show(false);
-      });
-      window.addEventListener('blur', () => { if (visible) show(false); });
-      function clear() { value = ''; show(false); }
-      return {clear, take() { const current = value; clear(); return current; }};
-    })();
-    form.addEventListener('input', () => { error.textContent = ''; });
-    form.addEventListener('keydown', event => {
-      if (event.key !== 'Enter' || event.isComposing || event.target.tagName !== 'INPUT') return;
-      event.preventDefault();
-      if (event.target === username && !access.value) access.focus();
-      else button.click();
+    // 账号和密码始终固定为 xwbmotor，使用浏览器原生密码输入框，
+    // 浏览器密码管理器可以保存账号密码并在下次打开时自动填入。
+    function showPassword(on) {
+      access.type = on ? 'text' : 'password';
+      reveal.setAttribute('aria-label', on ? '隐藏密码' : '显示密码');
+      reveal.setAttribute('aria-pressed', String(on));
+    }
+    reveal.addEventListener('click', () => {
+      showPassword(access.type === 'password');
+      access.focus();
     });
-    button.addEventListener('click', async () => {
+    access.parentElement.addEventListener('focusout', event => {
+      if (access.type === 'text' && !access.parentElement.contains(event.relatedTarget)) showPassword(false);
+    });
+    window.addEventListener('blur', () => showPassword(false));
+    form.addEventListener('input', () => { error.textContent = ''; });
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
       if (button.disabled || !username.reportValidity() || !access.reportValidity()) return;
       button.disabled = true;
       button.textContent = '正在登录…';
       error.textContent = '';
       try {
-        const response = await window.submitViewerLogin(username.value.trim(), entry.take());
+        const response = await window.submitViewerLogin(username.value.trim(), access.value);
         if (response.status === 200) {
           window.resetLogin();
           return;
@@ -1000,9 +950,8 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
       }
     });
     window.resetLogin = () => {
-      username.value = '';
-      entry.clear();
       error.textContent = '';
+      showPassword(false);
     };
     window.loginMessage = text => { error.textContent = text; };
     window.addEventListener('pagehide', window.resetLogin);
