@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YoZwKqFJiITPXDbilNe1kMcoUn3xINIU1Y7S9G5wSSc=' 'sha256-L0gTZ8uFviGvSn70T11IGCYnjzhj0IuWZvAf440ZDOw=' 'sha256-mBsNPb5J0LIivswItMJ1ljmjRmsCsMuYrLUYyU2VeDY='; style-src 'unsafe-inline'; frame-src 'self'; connect-src https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/cmtoken-trace-route/route.json https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/refs/heads/cmtoken-trace-route/route.json https://api.github.com/repos/chenjw269/chenjw269.github.io/contents/route.json https://*.lhr.life/view https://*.lhr.rocks/view https://chenjw269.github.io/cmtoken-trace/data/ https://chenjw269.github.io/cmtoken-trace/latest.bin; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oAv+4NernMPNpiK0QVksk5joCPgeR9nPUuMYsKNoDBs=' 'sha256-L0gTZ8uFviGvSn70T11IGCYnjzhj0IuWZvAf440ZDOw=' 'sha256-mBsNPb5J0LIivswItMJ1ljmjRmsCsMuYrLUYyU2VeDY='; style-src 'unsafe-inline'; frame-src 'self'; connect-src https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/cmtoken-trace-route/route.json https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/refs/heads/cmtoken-trace-route/route.json https://api.github.com/repos/chenjw269/chenjw269.github.io/contents/route.json https://*.lhr.life/view https://*.lhr.rocks/view https://chenjw269.github.io/cmtoken-trace/data/ https://chenjw269.github.io/cmtoken-trace/latest.bin; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>CMToken轨迹分析</title>
 <link rel="canonical" href="https://chenjw269.github.io/cmtoken-trace/">
 <style id="detail-css">
@@ -331,6 +331,7 @@ input.q {
   margin: 0 0 12px;
 }
 .filters .fname { color: #3a3f4b; font-size: 15px; font-weight: 700; }
+.filters #shown { margin-left: auto; text-align: right; }
 .picks { display: flex; gap: 4px; flex-wrap: wrap; }
 .picks button {
   border: 1px solid var(--line);
@@ -1542,7 +1543,9 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     const shown = root.querySelector('#shown');
     const groups = root.querySelectorAll('.filters [data-filter]');
     let rows = [], previous = new Map();
+    let totalCount = total;
     function refresh(data, texts, count) {
+      totalCount = count;
       const next = new Map();
       let changed = false;
       let first = data[0].at, last = first, recorded = 0;
@@ -1598,7 +1601,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
         if (tr.hidden !== hidden) tr.hidden = hidden;
         if (!tr.hidden) count++;
       }
-      shown.textContent = '显示 ' + count + ' 条';
+      shown.textContent = '历史共 ' + totalCount + ' 条记录';
     }
 
     function sortRows() {
