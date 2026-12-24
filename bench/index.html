@@ -853,21 +853,5 @@ setInterval(()=>refreshFeed(),60000);
 layout();render();restoreFeed();drawFeed();
 document.addEventListener('DOMContentLoaded',()=>refreshFeed(),{once:true});
 </script>
-<script>
-// On this machine, prefer the low-latency loopback MaxAI backend. Other
-// visitors (or an offline local backend) keep the signed public tunnel.
-(() => {
-  const link = document.querySelector('#qsb a[href*="/maxai/knowledge-upload"][href*="backend=public"]');
-  if (!link) return;
-  fetch('http://127.0.0.1:25186/maxai-backend/getInfo', { mode: 'cors', cache: 'no-store' })
-    .then(response => {
-      // 401 is expected without a MaxAI session. A CORS rejection lands in catch().
-      if (response.status === 401 || response.ok) {
-        link.href = 'https://chenjw269.github.io/maxai/knowledge-upload?backend=local';
-      }
-    })
-    .catch(() => {});
-})();
-</script>
 </body>
 </html>
