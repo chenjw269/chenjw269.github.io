@@ -203,6 +203,7 @@
     for (const doc of catalog.documents) {
       for (const question of doc.questions) {
         const extras = question.extras || [];
+        question.number = question.id.replace(/^B\d+-/, '');
         question.hard = extras.some(x => x.label === '难度' && x.text.includes('困难'));
         question.pages = (extras.find(x => x.label === '预览页')?.text || '1').split('、').map(Number);
         state.questions.push(question);
@@ -287,9 +288,9 @@
     const item = el('details', 'eval-question');
     item.open = Boolean(query);
     const head = el('summary', 'eval-q-head');
-    if (question.hard) head.append(chip('困难 · 插图','warn'));
+    if (question.hard) head.append(chip('插图','warn'));
     head.append(
-      el('span', 'eval-question-text', question.id+'　'+question.question),
+      el('span', 'eval-question-text', question.number+'　'+question.question),
       chevron()
     );
     head.addEventListener('click', () => showDoc(docId,question.pages[0]));
@@ -336,13 +337,11 @@
       });
       const head = el('summary', 'eval-doc-head');
       head.addEventListener('click', () => showDoc(doc.id,questions[0].pages[0]));
-      const hardCount=questions.filter(q=>q.hard).length;
       const count = questions.length === doc.questions.length
         ? `${doc.questions.length} 题`
         : `${questions.length} / ${doc.questions.length} 题`;
       head.append(
         el('span', 'eval-doc-title', doc.title),
-        ...(hardCount ? [chip('困难 '+hardCount,'warn')] : []),
         el('span', 'eval-doc-count', count),
         chevron()
       );
@@ -426,8 +425,8 @@
     const head=el('summary','eval-record-head');
     const text=el('div','eval-record-question');
     const meta=el('div','review-meta');
-    meta.append(el('span','',q.id),el('span','',docBy(doc).title));
-    if(q.hard) meta.append(chip('困难 · 插图','warn'));
+    meta.append(el('span','',q.number),el('span','',docBy(doc).title));
+    if(q.hard) meta.append(chip('插图','warn'));
     text.append(meta,el('span','',q.question));
     const tag=complete ? chip('位置齐全','good') : tp ? chip('位置未齐','warn') : chip('未命中文档','bad');
     head.append(text,tag,chevron());
@@ -485,7 +484,7 @@
       return;
     }
     const bar=el('div','review-bar');
-    const groups=[['','全部题目'],['hard','仅困难插图'],['normal','常规题目'],
+    const groups=[['','全部题目'],['hard','插图'],['normal','常规题目'],
       ...state.catalog.documents.map(d=>[d.id,d.title])];
     bar.append(options('评测范围',groups,review.group,v=>{review.group=v;review.current='';renderRuns()}));
     const levels=el('div','review-levels');
