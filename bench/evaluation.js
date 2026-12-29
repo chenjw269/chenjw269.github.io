@@ -296,7 +296,8 @@
     return normalize([
       doc.id, doc.title, question.number, question.question, question.answer,
       question.evidence, question.quote || '', extras, ...(question.origins || []),
-      ...(question.scenes || []), question.answer ? '' : '缺答案', question.evidence ? '' : '缺来源'
+      ...(question.scenes || []), question.answer ? '' : '缺答案', question.evidence ? '' : '缺来源',
+      question.evidenceStatus || '', question.evidenceNote || '', question.answerSource === 'document' ? '原文补录' : ''
     ].join(' ')).includes(query);
   }
 
@@ -309,13 +310,17 @@
       ...(question.embeddedFigure ? [chip('插图','warn')] : []),
       ...(!question.answer ? [chip('缺答案','warn')] : []),
       ...(!question.evidence ? [chip('缺来源','warn')] : []),
+      ...(question.evidenceStatus ? [chip(question.evidenceStatus, 'warn')] : []),
       chevron()
     );
     const body = el('div', 'eval-q-body');
     if (isPoc) {
-      body.append(fieldBlock('参考答案', question.answer || '未提供'));
+      const answerLabel = question.answerSource === 'document' ? '参考答案（原文补录）' : '参考答案（原表）';
+      body.append(fieldBlock(answerLabel, question.answer || '未提供'));
       if (question.scenes.length) body.append(fieldBlock('正确场景', question.scenes.join('、')));
-      body.append(fieldBlock('来源文档', question.evidence || '未标注', 'eval-point eval-evidence'));
+      const source = fieldBlock('来源文档', question.evidence || '未核实', 'eval-point eval-evidence');
+      if (question.evidenceNote) source.append(el('p', '', question.evidenceNote));
+      body.append(source);
       const primary = question.answerOrigin || question.origins[0];
       const origins = query ? question.origins.filter(s => normalize(s).includes(query)) : [];
       const lines = [primary, ...origins.filter(s => s !== primary)];
