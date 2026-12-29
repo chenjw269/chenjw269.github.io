@@ -97,7 +97,6 @@ main{display:flex;flex-direction:column;gap:14px;padding:24px 0 48px}
 .eval-point p{font-size:14px}
 .eval-evidence>p{color:var(--muted);font-size:13px}
 .eval-evidence>p+p{margin-top:4px}
-.eval-evidence .review-pages{margin-top:8px}
 .eval-quote{margin:6px 0 0;padding:9px 12px;border-left:3px solid color-mix(in srgb,var(--blue) 40%,var(--line));border-radius:0 8px 8px 0;background:var(--surface);color:var(--text);font-size:14px}
 .eval-runbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:15px 20px 0}
 .eval-runbar label{flex:none;color:var(--muted);font-size:12px;font-weight:600;white-space:nowrap}

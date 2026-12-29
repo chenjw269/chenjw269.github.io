@@ -301,7 +301,6 @@
     for (const extra of question.extras || []) {
       if (!['难度', '预览页'].includes(extra.label)) evidence.append(el('p', '', extra.text));
     }
-    evidence.append(pageLinks(docId, question.pages));
     body.append(fieldBlock('参考答案', question.answer), evidence);
     item.append(head, body);
     return item;
