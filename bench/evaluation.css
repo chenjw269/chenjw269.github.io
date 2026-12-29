@@ -93,9 +93,12 @@ main{display:flex;flex-direction:column;gap:14px;padding:24px 0 48px}
 .eval-q-head .eval-chevron,.eval-record-head .eval-chevron{margin-top:5px}
 .eval-q-body{display:flex;flex-direction:column;gap:12px;padding:14px 16px 16px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 55%,var(--surface))}
 .eval-label{display:block;margin-bottom:3px;color:var(--muted);font-size:11px;font-weight:650;line-height:1.5;letter-spacing:.06em}
-.eval-point p,.eval-quote p{margin:0;line-height:1.72;white-space:pre-wrap;overflow-wrap:anywhere}
+.eval-point p,.eval-quote{margin:0;line-height:1.72;white-space:pre-wrap;overflow-wrap:anywhere}
 .eval-point p{font-size:14px}
-.eval-quote{margin:0;padding:10px 12px;border-left:3px solid color-mix(in srgb,var(--blue) 40%,var(--line));border-radius:0 8px 8px 0;background:var(--surface);color:var(--muted);font-size:13px}
+.eval-evidence>p{color:var(--muted);font-size:13px}
+.eval-evidence>p+p{margin-top:4px}
+.eval-evidence .review-pages{margin-top:8px}
+.eval-quote{margin:6px 0 0;padding:9px 12px;border-left:3px solid color-mix(in srgb,var(--blue) 40%,var(--line));border-radius:0 8px 8px 0;background:var(--surface);color:var(--text);font-size:14px}
 .eval-runbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:15px 20px 0}
 .eval-runbar label{flex:none;color:var(--muted);font-size:12px;font-weight:600;white-space:nowrap}
 .eval-runbar select{width:auto;max-width:100%;height:36px;margin:0;padding:6px 30px 6px 10px;background:var(--bg);font-size:13px}

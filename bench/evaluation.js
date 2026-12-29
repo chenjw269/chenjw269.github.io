@@ -294,21 +294,15 @@
     );
     head.addEventListener('click', () => showDoc(docId,question.pages[0]));
     const body = el('div', 'eval-q-body');
-    body.append(
-      fieldBlock('参考答案', question.answer),
-      fieldBlock('依据位置', question.evidence)
-    );
-    for (const extra of question.extras || []) {
-      if(!['难度','预览页'].includes(extra.label)) body.append(fieldBlock(extra.label, extra.text));
-    }
+    const evidence = fieldBlock('原文依据', question.evidence, 'eval-point eval-evidence');
     if (question.quote) {
-      const quote = el('blockquote', 'eval-quote');
-      quote.append(el('span', 'eval-label', '原文摘录'), el('p', '', question.quote));
-      body.append(quote);
+      evidence.append(el('blockquote', 'eval-quote', question.quote));
     }
-    const links = pageLinks(docId,question.pages);
-    if(state.data) links.append(control('查看召回结果 →',()=>requestReview(question.id)));
-    body.append(links);
+    for (const extra of question.extras || []) {
+      if (!['难度', '预览页'].includes(extra.label)) evidence.append(el('p', '', extra.text));
+    }
+    evidence.append(pageLinks(docId, question.pages));
+    body.append(fieldBlock('参考答案', question.answer), evidence);
     item.append(head, body);
     return item;
   }
