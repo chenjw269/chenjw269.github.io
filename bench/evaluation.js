@@ -203,7 +203,8 @@
     for (const doc of catalog.documents) {
       for (const question of doc.questions) {
         const extras = question.extras || [];
-        question.number = question.id.replace(/^B\d+-/, '');
+        // Number in catalog order before filtering. Keep IDs stable for retrieval and deep links.
+        question.number = String(state.questions.length + 1).padStart(2, '0');
         question.hard = extras.some(x => x.label === '难度' && x.text.includes('困难'));
         question.pages = (extras.find(x => x.label === '预览页')?.text || '1').split('、').map(Number);
         state.questions.push(question);
@@ -277,9 +278,10 @@
   }
 
   function questionMatches(doc, question, query) {
+    if (query === normalize(question.id)) return true;
     const extras = (question.extras || []).map(extra => `${extra.label} ${extra.text}`).join(' ');
     return normalize([
-      doc.id, doc.title, question.id, question.question, question.answer,
+      doc.id, doc.title, question.number, question.question, question.answer,
       question.evidence, question.quote || '', extras
     ].join(' ')).includes(query);
   }
@@ -288,9 +290,9 @@
     const item = el('details', 'eval-question');
     item.open = Boolean(query);
     const head = el('summary', 'eval-q-head');
-    if (question.hard) head.append(chip('插图','warn'));
     head.append(
       el('span', 'eval-question-text', question.number+'　'+question.question),
+      ...(question.hard ? [chip('插图','warn')] : []),
       chevron()
     );
     head.addEventListener('click', () => showDoc(docId,question.pages[0]));
