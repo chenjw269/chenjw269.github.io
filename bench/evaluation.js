@@ -205,7 +205,7 @@
         const extras = question.extras || [];
         // Number in catalog order before filtering. Keep IDs stable for retrieval and deep links.
         question.number = String(state.questions.length + 1).padStart(2, '0');
-        question.hard = extras.some(x => x.label === '难度' && x.text.includes('困难'));
+        question.embeddedFigure = extras.some(x => x.label === '难度' && x.text.includes('插图'));
         question.pages = (extras.find(x => x.label === '预览页')?.text || '1').split('、').map(Number);
         state.questions.push(question);
         state.questionById.set(question.id, question);
@@ -292,7 +292,7 @@
     const head = el('summary', 'eval-q-head');
     head.append(
       el('span', 'eval-question-text', question.number+'　'+question.question),
-      ...(question.hard ? [chip('插图','warn')] : []),
+      ...(question.embeddedFigure ? [chip('插图','warn')] : []),
       chevron()
     );
     head.addEventListener('click', () => showDoc(docId,question.pages[0]));
@@ -428,7 +428,7 @@
     const text=el('div','eval-record-question');
     const meta=el('div','review-meta');
     meta.append(el('span','',q.number),el('span','',docBy(doc).title));
-    if(q.hard) meta.append(chip('插图','warn'));
+    if(q.embeddedFigure) meta.append(chip('插图','warn'));
     text.append(meta,el('span','',q.question));
     const tag=complete ? chip('位置齐全','good') : tp ? chip('位置未齐','warn') : chip('未命中文档','bad');
     head.append(text,tag,chevron());
@@ -486,8 +486,8 @@
       return;
     }
     const bar=el('div','review-bar');
-    const groups=[['','全部题目'],['hard','插图'],['normal','常规题目'],
-      ...state.catalog.documents.map(d=>[d.id,d.title])];
+    const groups=[['','全部题目'], ...state.catalog.documents.map(d=>[d.id,d.title]),
+      ['embeddedFigure','文档中夹带插图']];
     bar.append(options('评测范围',groups,review.group,v=>{review.group=v;review.current='';renderRuns()}));
     const levels=el('div','review-levels');
     for(const k of [1,5,20]){
@@ -496,8 +496,8 @@
       levels.append(b);
     }
     bar.append(levels);
-    const rows=state.questions.filter(q=>!review.group || (review.group==='hard'?q.hard:
-      review.group==='normal'?!q.hard:state.questionDocId.get(q.id)===review.group)).map(score);
+    const rows=state.questions.filter(q=>!review.group || (review.group==='embeddedFigure'
+      ? q.embeddedFigure : state.questionDocId.get(q.id)===review.group)).map(score);
     const sum=key=>rows.reduce((n,x)=>n+Number(x[key]),0);
     const n=rows.length, found=sum('tp'), fp=sum('fp'), negatives=n*(state.catalog.documents.length-1);
     const grid=el('div','review-grid');
