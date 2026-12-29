@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>企数宝-检索评测 · Workbench</title>
-<link rel="stylesheet" href="./evaluation.css?v=a0c5208c5915">
+<link rel="stylesheet" href="./evaluation.css?v=da5dad9c8294">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -27,7 +27,12 @@
 <main class="wrap">
  <a class="backlink" href="./"><svg class="i" aria-hidden="true"><use href="#back"/></svg>返回工作台</a>
  <section id="evaluation" aria-labelledby="evalTitle">
-  <div class="section-head"><h1 id="evalTitle"><svg class="i" aria-hidden="true"><use href="#checklist"/></svg>企数宝-检索评测</h1><span class="eval-updated" id="evalUpdated"></span></div>
+  <div class="section-head"><h1 id="evalTitle"><svg class="i" aria-hidden="true"><use href="#checklist"/></svg>企数宝-检索评测</h1>
+   <nav class="eval-datasets" aria-label="切换数据集">
+    <a id="datasetPoc" href="./evaluation.html?dataset=poc#catalog">POC 文档</a>
+    <a id="datasetOffice" href="./evaluation.html#catalog">移动办公文档</a>
+   </nav>
+   <span class="eval-updated" id="evalUpdated"></span></div>
   <div class="panel eval-panel" id="evalPanel" aria-busy="true">
    <div class="eval-loading" id="evalLoading" role="status">正在读取评测目录…</div>
    <div class="eval-failure" id="evalFailure" role="alert" hidden><strong>题目目录读取失败</strong><p id="evalFailureText"></p><button class="btn" id="evalRetry" type="button">重新读取</button></div>
@@ -78,6 +83,6 @@
   </div>
  </section>
 </main>
-<script src="./evaluation.js?v=269dd90eb34f"></script>
+<script src="./evaluation.js?v=1bb80d9427a0"></script>
 </body>
 </html>

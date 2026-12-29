@@ -5,6 +5,10 @@
   const section = document.getElementById('evaluation');
   if (!section) return;
   const byId = id => document.getElementById(id);
+  const isPoc = new URLSearchParams(location.search).get('dataset') === 'poc';
+  byId(isPoc ? 'datasetPoc' : 'datasetOffice').setAttribute('aria-current', 'page');
+  byId('evalPreview').hidden = isPoc;
+
 
   function setupTheme() {
     const button = byId('theme');
@@ -130,8 +134,15 @@
         if (questionIds.has(qid)) throw new Error(`题目编号重复：${qid}`);
         questionIds.add(qid);
         requiredText(question.question, `题目 ${qid} 缺少问题`);
-        requiredText(question.answer, `题目 ${qid} 缺少参考答案`);
-        requiredText(question.evidence, `题目 ${qid} 缺少依据位置`);
+        if (isPoc) {
+          if (typeof question.answer !== 'string' || typeof question.evidence !== 'string' ||
+              !Array.isArray(question.origins) || !question.origins.length || !Array.isArray(question.scenes)) {
+            throw new Error(`题目 ${qid} 的 POC 字段不完整`);
+          }
+        } else {
+          requiredText(question.answer, `题目 ${qid} 缺少参考答案`);
+          requiredText(question.evidence, `题目 ${qid} 缺少依据位置`);
+        }
         if (question.quote != null && typeof question.quote !== 'string') {
           throw new Error(`题目 ${qid} 的原文摘录应为文本`);
         }
@@ -189,7 +200,7 @@
     setLoading();
     let catalog;
     try {
-      catalog = validateCatalog(await requestJson('./evaluation/catalog.json?v=5'));
+      catalog = validateCatalog(await requestJson(isPoc ? './evaluation/poc.json' : './evaluation/catalog.json'));
     } catch (error) {
       if (ticket === loadTicket) showFailure(error);
       return;
@@ -214,25 +225,27 @@
     }
     state.openDocs = new Set(catalog.documents.length ? [catalog.documents[0].id] : []);
 
-    try {
-      const data = (await requestJson('./evaluation/records.json?v=5')).retrieval;
-      if (!data || data.scoring !== 'evidence-points-v5' || data.source !== catalog.sourceSha256 ||
-          state.questions.some(q => !Array.isArray(data.results?.[q.id]?.hits))) {
-        throw new Error('题库与评测结果版本不一致，请刷新后重试。');
-      }
-      state.data = data;
-      state.recordsError = '';
-    } catch (error) {
-      state.data = null;
-      state.recordsError = errorMessage(error);
-    }
-
     let previewManifest = null;
     let previewError = '';
-    try {
-      previewManifest = validatePreviews(await requestJson('./evaluation/previews/manifest.json'));
-    } catch (error) {
-      previewError = errorMessage(error);
+    if (!isPoc) {
+      try {
+        const data = (await requestJson('./evaluation/records.json?v=5')).retrieval;
+        if (!data || data.scoring !== 'evidence-points-v5' || data.source !== catalog.sourceSha256 ||
+            state.questions.some(q => !Array.isArray(data.results?.[q.id]?.hits))) {
+          throw new Error('题库与评测结果版本不一致，请刷新后重试。');
+        }
+        state.data = data;
+        state.recordsError = '';
+      } catch (error) {
+        state.data = null;
+        state.recordsError = errorMessage(error);
+      }
+
+      try {
+        previewManifest = validatePreviews(await requestJson('./evaluation/previews/manifest.json'));
+      } catch (error) {
+        previewError = errorMessage(error);
+      }
     }
     if (ticket !== loadTicket) return;
 
@@ -248,7 +261,7 @@
     renderSummary();
     renderCatalog();
     renderRuns();
-    renderPreview();
+    if (!isPoc) renderPreview();
     const [view, qid] = location.hash.slice(1).split('/');
     selectTab(view === 'results' ? 'runs' : 'catalog', false);
     if (view === 'results' && qid) requestReview(qid);
@@ -263,7 +276,7 @@
     byId('evalRunsCount').textContent=state.data?String(n):'0';
     const stats=byId('evalStats');
     stats.replaceChildren();
-    for (const [value,label] of [[n,'题目'],[catalog.documents.length,'来源文档'],
+    for (const [value,label] of [[n,'题目'],[catalog.corpusDocumentCount ?? catalog.documentCount,'文档总数'],
         [state.data?Object.keys(state.data.results).length:0,'已测题目']]) {
       const item=el('div','eval-stat');
       item.append(el('strong','',String(value)),el('span','',label));
@@ -282,7 +295,8 @@
     const extras = (question.extras || []).map(extra => `${extra.label} ${extra.text}`).join(' ');
     return normalize([
       doc.id, doc.title, question.number, question.question, question.answer,
-      question.evidence, question.quote || '', extras
+      question.evidence, question.quote || '', extras, ...(question.origins || []),
+      ...(question.scenes || []), question.answer ? '' : '缺答案', question.evidence ? '' : '缺来源'
     ].join(' ')).includes(query);
   }
 
@@ -293,10 +307,23 @@
     head.append(
       el('span', 'eval-question-text', question.number+'　'+question.question),
       ...(question.embeddedFigure ? [chip('插图','warn')] : []),
+      ...(!question.answer ? [chip('缺答案','warn')] : []),
+      ...(!question.evidence ? [chip('缺来源','warn')] : []),
       chevron()
     );
-    head.addEventListener('click', () => showDoc(docId,question.pages[0]));
     const body = el('div', 'eval-q-body');
+    if (isPoc) {
+      body.append(fieldBlock('参考答案', question.answer || '未提供'));
+      if (question.scenes.length) body.append(fieldBlock('正确场景', question.scenes.join('、')));
+      body.append(fieldBlock('来源文档', question.evidence || '未标注', 'eval-point eval-evidence'));
+      const primary = question.answerOrigin || question.origins[0];
+      const origins = query ? question.origins.filter(s => normalize(s).includes(query)) : [];
+      const lines = [primary, ...origins.filter(s => s !== primary)];
+      body.append(fieldBlock('题目出处', lines.join('\n'), 'eval-point eval-evidence'));
+      item.append(head, body);
+      return item;
+    }
+    head.addEventListener('click', () => showDoc(docId,question.pages[0]));
     const evidence = fieldBlock('原文依据', question.evidence, 'eval-point eval-evidence');
     if (question.quote) {
       evidence.append(el('blockquote', 'eval-quote', question.quote));
@@ -360,7 +387,7 @@
     byId('evalSearchCount').textContent = query
       ? `找到 ${shown} / ${state.questions.length} 道题`
       : `共 ${state.questions.length} 道题`;
-    if (firstVisible && !visibleDocs.has(state.previewDocId)) {
+    if (!isPoc && firstVisible && !visibleDocs.has(state.previewDocId)) {
       state.previewDocId = firstVisible;
       state.previewPage = 0;
       renderPreview();
@@ -379,6 +406,7 @@
   }
 
   function showDoc(id, page, scroll=false) {
+    if (isPoc) return;
     setPreviewDoc(id);
     setPreviewPage((page || 1)-1);
     byId('evalPreviewStage').scrollTop = 0;
@@ -654,6 +682,13 @@
   }
 
   function setup() {
+    if (isPoc) byId('evalSearch').placeholder = '搜索问题、答案、表名、缺答案或缺来源';
+    const current = byId(isPoc ? 'datasetPoc' : 'datasetOffice');
+    current.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      selectTab('catalog', false);
+    });
     byId('evalRetry').onclick = loadEvaluation;
     byId('evalTabCatalog').onclick = () => selectTab('catalog', false);
     byId('evalTabRuns').onclick = () => selectTab('runs', false);
