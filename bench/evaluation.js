@@ -35,12 +35,6 @@
   section.hidden = false;
 
   const SVG = 'http://www.w3.org/2000/svg';
-  const VERDICTS = Object.freeze({
-    correct: { label: '正确', cls: 'good' },
-    partial: { label: '部分正确', cls: 'partial' },
-    incorrect: { label: '错误', cls: 'bad' },
-    unrated: { label: '未评', cls: 'neutral' }
-  });
   const state = {
     catalog: null,
     questions: [],
@@ -50,9 +44,8 @@
     previewError: '',
     previewDocId: '',
     previewPage: 0,
-    runs: [],
+    data: null,
     recordsError: '',
-    selectedRun: '',
     openDocs: new Set(),
     tab: 'catalog'
   };
@@ -176,82 +169,6 @@
     return data;
   }
 
-  function validateRecords(data) {
-    if (!data || data.schemaVersion !== 1 || !Array.isArray(data.runs)) {
-      throw new Error('评测记录需要 schemaVersion: 1 和 runs 数组');
-    }
-    const runIds = new Set();
-    return data.runs.map((run, index) => {
-      const prefix = `第 ${index + 1} 轮记录：`;
-      if (!run || typeof run !== 'object' || Array.isArray(run)) throw new Error(prefix + '格式有误');
-      const id = requiredText(run.id, prefix + '缺少 id');
-      if (runIds.has(id)) throw new Error(prefix + 'id 重复：' + id);
-      runIds.add(id);
-      const model = requiredText(run.model, prefix + '缺少 model');
-      if (typeof run.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(run.date)) {
-        throw new Error(prefix + 'date 应为 YYYY-MM-DD');
-      }
-      for (const key of ['name', 'note', 'summary']) {
-        if (run[key] != null && typeof run[key] !== 'string') {
-          throw new Error(prefix + key + ' 应为文本');
-        }
-      }
-      let metrics = [];
-      if (run.metrics != null) {
-        if (!Array.isArray(run.metrics)) throw new Error(prefix + 'metrics 应为数组');
-        metrics = run.metrics.map((metric, metricIndex) => {
-          const where = prefix + `metrics 第 ${metricIndex + 1} 项：`;
-          if (!metric || typeof metric !== 'object' || Array.isArray(metric)) {
-            throw new Error(where + '格式有误');
-          }
-          const label = requiredText(metric.label, where + '缺少 label');
-          if (typeof metric.value !== 'string' && typeof metric.value !== 'number') {
-            throw new Error(where + 'value 应为文本或数字');
-          }
-          const value = String(metric.value).trim();
-          if (!value) throw new Error(where + 'value 为空');
-          return { label, value };
-        });
-      }
-      const rawAnswers = run.answers == null ? {} : run.answers;
-      if (typeof rawAnswers !== 'object' || Array.isArray(rawAnswers)) {
-        throw new Error(prefix + 'answers 应为以题号为键的对象');
-      }
-      const answers = {};
-      for (const [qid, entry] of Object.entries(rawAnswers)) {
-        const where = prefix + qid + '：';
-        if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
-          throw new Error(where + '格式有误');
-        }
-        if (typeof entry.answer !== 'string' || !entry.answer.trim()) {
-          throw new Error(where + '缺少 answer');
-        }
-        const verdict = entry.verdict == null || entry.verdict === '' ? 'unrated' : entry.verdict;
-        if (!Object.prototype.hasOwnProperty.call(VERDICTS, verdict)) {
-          throw new Error(where + 'verdict 不受支持');
-        }
-        if (entry.comment != null && typeof entry.comment !== 'string') {
-          throw new Error(where + 'comment 应为文本');
-        }
-        answers[qid] = {
-          answer: entry.answer,
-          verdict,
-          comment: entry.comment || ''
-        };
-      }
-      return {
-        id,
-        name: run.name || '',
-        model,
-        date: run.date,
-        note: run.note || '',
-        summary: run.summary || '',
-        metrics,
-        answers
-      };
-    });
-  }
-
   function setLoading() {
     byId('evalLoading').hidden = false;
     byId('evalFailure').hidden = true;
@@ -285,6 +202,9 @@
     state.questionDocId = new Map();
     for (const doc of catalog.documents) {
       for (const question of doc.questions) {
+        const extras = question.extras || [];
+        question.hard = extras.some(x => x.label === '难度' && x.text.includes('困难'));
+        question.pages = (extras.find(x => x.label === '预览页')?.text || '1').split('、').map(Number);
         state.questions.push(question);
         state.questionById.set(question.id, question);
         state.questionDocId.set(question.id, doc.id);
@@ -292,12 +212,17 @@
     }
     state.openDocs = new Set(catalog.documents.length ? [catalog.documents[0].id] : []);
 
-    let runs = [];
-    let recordsError = '';
     try {
-      runs = validateRecords(await requestJson('./evaluation/records.json'));
+      const data = (await requestJson('./evaluation/records.json?v=3')).retrieval;
+      if (!data || data.source !== catalog.sourceSha256 ||
+          state.questions.some(q => !Array.isArray(data.results?.[q.id]?.hits))) {
+        throw new Error('题库与评测结果版本不一致，请刷新后重试。');
+      }
+      state.data = data;
+      state.recordsError = '';
     } catch (error) {
-      recordsError = errorMessage(error);
+      state.data = null;
+      state.recordsError = errorMessage(error);
     }
 
     let previewManifest = null;
@@ -309,9 +234,6 @@
     }
     if (ticket !== loadTicket) return;
 
-    state.runs = runs;
-    state.recordsError = recordsError;
-    state.selectedRun = runs.length ? runs[0].id : '';
     state.previewManifest = previewManifest;
     state.previewError = previewError;
     state.previewDocId = catalog.documents[0]?.id || '';
@@ -325,40 +247,28 @@
     renderCatalog();
     renderRuns();
     renderPreview();
-    selectTab(state.tab, false);
+    const [view, qid] = location.hash.slice(1).split('/');
+    selectTab(view === 'results' ? 'runs' : 'catalog', false);
+    if (view === 'results' && qid) requestReview(qid);
   }
 
   function renderSummary() {
-    const catalog = state.catalog;
-    const answerCount = state.runs.reduce(
-      (count, run) => count + Object.keys(run.answers).filter(qid => state.questionById.has(qid)).length,
-      0
-    );
-    byId('evalUpdated').textContent = '题目更新于 ' + catalog.date;
-    byId('evalCatalogTitle').textContent = displayTitle(catalog.title);
-    byId('evalCatalogCount').textContent = String(state.questions.length);
-    byId('evalRunsCount').textContent = String(state.runs.length);
-
-    const status = byId('evalStatus');
-    if (state.recordsError) {
-      status.textContent = '上次评测时间：读取失败';
-      status.className = 'eval-status';
-    } else {
-      const dates = state.runs.map(run => run.date).sort();
-      status.textContent = '上次评测时间：' + (dates.length ? dates[dates.length - 1] : '暂无记录');
-      status.className = 'eval-status' + (dates.length ? ' ready' : '');
-    }
-
-    const stats = byId('evalStats');
+    const catalog=state.catalog;
+    const hard=state.questions.filter(q=>q.hard).length;
+    const n=state.questions.length;
+    byId('evalUpdated').textContent='题目更新于 '+catalog.date;
+    byId('evalCatalogTitle').textContent=displayTitle(catalog.title);
+    byId('evalCatalogCount').textContent=String(n);
+    byId('evalRunsCount').textContent=state.data?String(n):'0';
+    byId('evalStatus').textContent=state.data?'检索评测 · '+state.data.date+' · '+state.data.model:'暂无匹配的检索结果';
+    byId('evalStatus').classList.toggle('ready',!!state.data);
+    byId('evalHard').textContent='仅看困难题 · '+hard;
+    const stats=byId('evalStats');
     stats.replaceChildren();
-    for (const [value, label] of [
-      [state.questions.length, '题目'],
-      [catalog.documents.length, '来源文档'],
-      [state.runs.length, '评测轮次'],
-      [answerCount, '已录入回答']
-    ]) {
-      const item = el('div', 'eval-stat');
-      item.append(el('strong', '', String(value)), el('span', '', label));
+    for (const [value,label] of [[n,'题目'],[catalog.documents.length,'来源文档'],[hard,'困难插图题'],
+        [state.data?Object.keys(state.data.results).length:0,'已测题目']]) {
+      const item=el('div','eval-stat');
+      item.append(el('strong','',String(value)),el('span','',label));
       stats.append(item);
     }
   }
@@ -381,24 +291,28 @@
     const item = el('details', 'eval-question');
     item.open = Boolean(query);
     const head = el('summary', 'eval-q-head');
+    if (question.hard) head.append(chip('困难 · 插图','warn'));
     head.append(
-      el('span', 'eval-question-text', question.question),
+      el('span', 'eval-question-text', question.id+'　'+question.question),
       chevron()
     );
-    head.addEventListener('click', () => setPreviewDoc(docId));
+    head.addEventListener('click', () => showDoc(docId,question.pages[0]));
     const body = el('div', 'eval-q-body');
     body.append(
       fieldBlock('参考答案', question.answer),
       fieldBlock('依据位置', question.evidence)
     );
     for (const extra of question.extras || []) {
-      body.append(fieldBlock(extra.label, extra.text));
+      if(!['难度','预览页'].includes(extra.label)) body.append(fieldBlock(extra.label, extra.text));
     }
     if (question.quote) {
       const quote = el('blockquote', 'eval-quote');
       quote.append(el('span', 'eval-label', '原文摘录'), el('p', '', question.quote));
       body.append(quote);
     }
+    const links = pageLinks(docId,question.pages);
+    if(state.data) links.append(control('查看召回结果 →',()=>requestReview(question.id)));
+    body.append(links);
     item.append(head, body);
     return item;
   }
@@ -414,29 +328,33 @@
     let firstVisible = '';
 
     for (const doc of state.catalog.documents) {
-      const questions = query
-        ? doc.questions.filter(question => questionMatches(doc, question, query))
-        : doc.questions;
+      const hard = byId('evalHard').getAttribute('aria-pressed')==='true';
+      const questions=doc.questions.filter(q=>(!hard || q.hard) && (!query || questionMatches(doc,q,query)));
       if (!questions.length) continue;
       shown += questions.length;
       visibleDocs.add(doc.id);
-      if (!firstVisible) firstVisible = doc.id;
+      if (!firstVisible) {
+        firstVisible=doc.id;
+        if(query || hard) showDoc(doc.id,questions[0].pages[0]);
+      }
 
       const wrapper = el('section', 'eval-doc');
       const card = el('details', 'eval-doc-card');
-      card.open = query ? true : state.openDocs.has(doc.id);
+      card.open = !!query || hard || state.openDocs.has(doc.id);
       card.addEventListener('toggle', () => {
-        if (query) return;
+        if (query || hard || !card.isConnected) return;
         if (card.open) state.openDocs.add(doc.id);
         else state.openDocs.delete(doc.id);
       });
       const head = el('summary', 'eval-doc-head');
-      head.addEventListener('click', () => setPreviewDoc(doc.id));
+      head.addEventListener('click', () => showDoc(doc.id,questions[0].pages[0]));
+      const hardCount=questions.filter(q=>q.hard).length;
       const count = questions.length === doc.questions.length
         ? `${doc.questions.length} 题`
         : `${questions.length} / ${doc.questions.length} 题`;
       head.append(
         el('span', 'eval-doc-title', doc.title),
+        ...(hardCount ? [chip('困难 '+hardCount,'warn')] : []),
         el('span', 'eval-doc-count', count),
         chevron()
       );
@@ -453,183 +371,184 @@
     byId('evalSearchCount').textContent = query
       ? `找到 ${shown} / ${state.questions.length} 道题`
       : `共 ${state.questions.length} 道题`;
-    if (query && firstVisible && !visibleDocs.has(state.previewDocId)) {
+    if (firstVisible && !visibleDocs.has(state.previewDocId)) {
       state.previewDocId = firstVisible;
       state.previewPage = 0;
       renderPreview();
     }
   }
 
-  function runCoverage(run) {
-    return state.questions.reduce(
-      (count, question) => count + (run.answers[question.id] ? 1 : 0),
-      0
-    );
+  const review = {k:5, group:'', status:'', query:'', current:''};
+  const docBy = id => state.catalog.documents.find(d => d.id === id);
+  const pct = value => (100 * value).toFixed(2) + '%';
+  const chip = (text, cls) => el('span', 'eval-chip '+cls, text);
+  function control(text, action, cls='review-link') {
+    const b = el('button',cls,text);
+    b.type='button';
+    b.onclick=action;
+    return b;
+  }
+
+  function showDoc(id, page, scroll=false) {
+    setPreviewDoc(id);
+    setPreviewPage((page || 1)-1);
+    byId('evalPreviewStage').scrollTop = 0;
+    if (scroll && matchMedia('(max-width:1000px)').matches) byId('evalPreview').scrollIntoView();
+  }
+
+  function pageLinks(id, pages) {
+    const row=el('div','review-pages');
+    for (const p of pages) row.append(control('第 '+p+' 页',()=>showDoc(id,p,true)));
+    return row;
+  }
+
+  function requestReview(qid) {
+    const q=state.questionById.get(qid);
+    if(!q || !state.data) return;
+    Object.assign(review,{current:qid,status:'',group:'',query:''});
+    selectTab('runs',false);
+    renderRuns();
+    showDoc(state.questionDocId.get(qid),q.pages[0]);
+    byId('review-'+qid)?.scrollIntoView({block:'start'});
+  }
+
+  function score(q) {
+    const doc=state.questionDocId.get(q.id), row=state.data.results[q.id];
+    const hits=row.hits.slice(0,review.k);
+    const files=new Set(hits.map(h=>h.doc));
+    const tp=Number(files.has(doc));
+    const n=new Set(hits.flatMap(h=>h.matched)).size;
+    return {q,doc,row,hits,tp,fp:files.size-tp,precision:tp/(files.size||1),
+            fraction:n/row.total,n,complete:n===row.total};
+  }
+
+  function options(label,pairs,init,onChange) {
+    const s=el('select','review-select');
+    s.setAttribute('aria-label',label);
+    for(const [key,text] of pairs) s.add(new Option(text,key));
+    s.value=init;
+    s.onchange=()=>onChange(s.value);
+    return s;
+  }
+
+  function reviewEntry(s) {
+    const {q,doc,row,hits,tp,complete}=s;
+    const card=el('details','review-item');
+    card.id='review-'+q.id;
+    const head=el('summary','eval-record-head');
+    const text=el('div','eval-record-question');
+    const meta=el('div','review-meta');
+    meta.append(el('span','',q.id),el('span','',docBy(doc).title));
+    if(q.hard) meta.append(chip('困难 · 插图','warn'));
+    text.append(meta,el('span','',q.question));
+    const tag=complete ? chip('位置齐全','good') : tp ? chip('位置未齐','warn') : chip('未命中文档','bad');
+    head.append(text,tag,chevron());
+    card.append(head);
+    const body=el('div','eval-q-body');
+    function expand() {
+      if(body.childElementCount)return;
+      const ref=el('div','eval-reference');
+      ref.append(fieldBlock('参考答案',q.answer),fieldBlock('目标位置',q.evidence),pageLinks(doc,q.pages));
+      const rank=row.hits.findIndex(h=>h.doc===doc)+1;
+      const first=row.hits.findIndex(h=>h.matched.length)+1;
+      body.append(ref,el('strong','review-detail','Top '+review.k+' · 覆盖 '+s.n+'/'+row.total+' 处 · 文档查准率 '+pct(s.precision)+' · '+row.ms+' ms'),
+        el('p','review-sub','正确文件'+(rank?'排第 '+rank:'未召回')+'，标注位置'+(first?'首次出现在第 '+first+' 条':'未召回')+'。实际返回 '+row.hits.length+' 条。'));
+      const list=el('div','review-hits');
+      function renderHits(all) {
+        list.replaceChildren();
+        for (const [i,h] of (all?row.hits:hits).entries()) {
+          if(i===review.k) list.append(el('div','review-sub','以下结果不计入当前 Top '+review.k));
+          const item=el('article','review-hit');
+          const title=el('div','review-meta');
+          title.append(el('strong','','#'+(i+1)),el('span','',h.score.toFixed(4)),
+            h.matched.length ? chip('命中位置','good') : h.doc===doc ? chip('同文件其他位置','warn') : chip('非目标文件','bad'));
+          item.append(title,el('strong','review-title',docBy(h.doc).title+' · '+h.location),el('p','',h.excerpt));
+          if(h.pages.length) item.append(pageLinks(h.doc,h.pages));
+          else item.append(control('查看该文档',()=>showDoc(h.doc,1,true)));
+          list.append(item);
+        }
+        if(row.hits.length>hits.length) list.append(control(all?'收起其余结果':'展开其余 '+(row.hits.length-hits.length)+' 条召回',()=>renderHits(!all)));
+      }
+      renderHits(false);
+      body.append(list);
+      card.append(body);
+    }
+    card.ontoggle=()=>{
+      if(!card.isConnected || state.tab!=='runs')return;
+      if(card.open) {
+        expand();
+        review.current=q.id;
+        showDoc(doc,q.pages[0]);
+        history.replaceState(null,'','#results/'+q.id);
+      } else if(review.current===q.id){
+        review.current='';
+        history.replaceState(null,'','#results');
+      }
+    };
+    if(review.current===q.id) {expand();card.open=true;}
+    return card;
   }
 
   function renderRuns() {
-    const root = byId('evalRuns');
+    const root=byId('evalRuns');
     root.replaceChildren();
-    if (state.recordsError) {
-      const box = el('div', 'eval-empty');
-      const badge = el('div', 'eval-empty-icon');
-      badge.append(icon('checklist'));
-      box.append(
-        badge,
-        el('strong', '', '评测记录读取失败'),
-        el('p', '', state.recordsError),
-        el('small', '', '请检查 evaluation/records.json 后刷新页面。')
-      );
-      root.append(box);
+    if(!state.data){
+      root.append(el('p','empty',state.recordsError || '暂无检索结果'));
       return;
     }
-    if (!state.runs.length) {
-      const box = el('div', 'eval-empty');
-      const badge = el('div', 'eval-empty-icon');
-      badge.append(icon('checklist'));
-      box.append(
-        badge,
-        el('strong', '', '还没有实测记录'),
-        el('p', '', `当前 ${state.questions.length} 道题尚未录入模型回答。`),
-        el('small', '', '后续评测结果会按模型与评测轮次在这里留档，并与参考答案逐题对照。')
-      );
-      root.append(box);
-      return;
+    const bar=el('div','review-bar');
+    const groups=[['','全部题目'],['hard','仅困难插图'],['normal','常规题目'],
+      ...state.catalog.documents.map(d=>[d.id,d.title])];
+    bar.append(options('评测范围',groups,review.group,v=>{review.group=v;review.current='';renderRuns()}));
+    const levels=el('div','review-levels');
+    for(const k of [1,5,20]){
+      const b=control('Top '+k,()=>{review.k=k;renderRuns()},'level');
+      b.setAttribute('aria-pressed',String(review.k===k));
+      levels.append(b);
     }
-
-    if (!state.runs.some(run => run.id === state.selectedRun)) state.selectedRun = state.runs[0].id;
-    const bar = el('div', 'eval-runbar');
-    const label = el('label', '', '评测轮次');
-    label.htmlFor = 'evalRunSelect';
-    const select = el('select');
-    select.id = 'evalRunSelect';
-    for (const run of state.runs) {
-      const title = run.name || run.model;
-      select.add(new Option(`${title} · ${run.date}（已记录 ${runCoverage(run)} / ${state.questions.length} 题）`, run.id));
+    bar.append(levels);
+    const rows=state.questions.filter(q=>!review.group || (review.group==='hard'?q.hard:
+      review.group==='normal'?!q.hard:state.questionDocId.get(q.id)===review.group)).map(score);
+    const sum=key=>rows.reduce((n,x)=>n+Number(x[key]),0);
+    const n=rows.length, found=sum('tp'), fp=sum('fp'), negatives=n*(state.catalog.documents.length-1);
+    const grid=el('div','review-grid');
+    for(const [name,value,desc] of [
+      ['召回率 / 查全率',found/n,found+' / '+n+' 题找对文件'],
+      ['文档查准率',sum('precision')/n,'逐题去重后取平均'],
+      ['假阳性率',fp/negatives,fp+' / '+negatives+' 个负例'],
+      ['标注位置召回率',sum('fraction')/n,sum('complete')+' / '+n+' 题位置齐全']
+    ]) {
+      const tile=el('div','review-tile');
+      tile.append(el('span','',name),el('strong','',pct(value)),el('small','',desc));
+      grid.append(tile);
     }
-    select.value = state.selectedRun;
-    select.onchange = () => {
-      state.selectedRun = select.value;
-      renderRunDetail();
-    };
-    bar.append(label, select);
-    const detail = el('div');
-    detail.id = 'evalRunDetail';
-    root.append(bar, detail);
-    renderRunDetail();
-  }
-
-  function renderRunDetail() {
-    const host = byId('evalRunDetail');
-    if (!host) return;
-    host.replaceChildren();
-    const run = state.runs.find(item => item.id === state.selectedRun);
-    if (!run) return;
-
-    const entries = [];
-    let unknownIds = [];
-    for (const question of state.questions) {
-      const entry = run.answers[question.id];
-      if (entry) entries.push({ question, entry });
+    const help=el('details','review-help');
+    help.append(el('summary','','评测方法与指标说明'),
+      el('p','','只把问题正文交给本地 '+state.data.model+' 编成 512 维向量，在 4 个知识库的 '+state.data.chunks+' 个正文分块中联合检索。未提示正确来源，关闭关键词检索和重排，向量阈值为 0。仅测 RAG 的检索阶段，未调用 DeepSeek、生成答案或模型裁判。'),
+      el('p','','每题请求 20 条，服务可能合并相邻分块。按实际返回顺序取前 K 条，文件去重后计分。每题标注 1 份正确文件，另外 9 份视为负例。'),
+      el('p','','召回率即查全率，表示找到正确文件的题目占比。查准率按每题命中正确文件数除以返回文件数，再取平均。假阳性率按误召回的非目标文件数除以全部负例数计算，分母与查准率不同。'),
+      el('p','','当前范围内，正确召回 '+found+'，漏召回 '+(n-found)+'，误召回 '+fp+'，正确排除 '+(negatives-fp)+'。'),
+      el('p','','位置召回率按每题覆盖的标注位置比例取平均。Word 对照小节、PPT 对照幻灯片、Excel 对照行、独立图对照整张图。合并结果包含目标即计入，不表示精确指向单幅图，也不表示答案正确。'),
+      el('p','','展开可见实际排名、接口分数和来源位置。摘录按该次分块编号从入库快照提取，合并时优先展示命中分块，长数字等已省略。分块从 1 编号，页码对应右侧预览。题目来自 10 份样本，仅供工程复核。'));
+    const tools=el('div','review-bar');
+    const search=el('input','review-query');
+    search.type='search';search.placeholder='搜索题号、问题、文档或召回摘录';search.value=review.query;
+    search.setAttribute('aria-label','搜索评测结果');
+    const list=el('div','review-list');
+    const count=el('small','review-sub');
+    function update() {
+      review.query=search.value;
+      const query=normalize(review.query);
+      const visible=rows.filter(s=>(!review.status || (review.status==='miss'?!s.tp:review.status==='incomplete'?!s.complete:review.status==='false'?s.fp>0:s.complete)) &&
+        (!query || questionMatches(docBy(s.doc),s.q,query) || s.hits.some(h=>normalize(h.excerpt).includes(query))));
+      count.textContent='明细 '+visible.length+' / '+n;
+      list.replaceChildren(...visible.map(reviewEntry));
+      if(!visible.length) list.append(el('p','empty','没有符合条件的题目'));
     }
-    unknownIds = Object.keys(run.answers).filter(qid => !state.questionById.has(qid));
-    const counts = { correct: 0, partial: 0, incorrect: 0, unrated: 0 };
-    for (const { entry } of entries) counts[entry.verdict]++;
-    const evaluatedCount = counts.correct + counts.partial + counts.incorrect;
-
-    const card = el('article', 'eval-run-card');
-    const head = el('div', 'eval-run-head');
-    const identity = el('div', 'eval-run-ident');
-    identity.append(
-      el('span', 'eval-kicker', '评测轮次'),
-      el('h3', 'eval-run-name', run.name || run.model),
-      el('p', 'eval-run-model', `模型：${run.model} · 评测日期：${run.date}`)
-    );
-    if (run.note) identity.append(el('p', 'eval-run-note', run.note));
-
-    const metrics = el('div', 'eval-metrics');
-    const addMetric = (label, value) => {
-      const item = el('div', 'eval-metric');
-      item.append(el('span', '', label), el('strong', '', value));
-      metrics.append(item);
-    };
-    addMetric('已记录题目', `${entries.length} / ${state.questions.length}`);
-    for (const metric of run.metrics) addMetric(metric.label, metric.value);
-    head.append(identity, metrics);
-    card.append(head);
-
-    if (run.summary) {
-      const summary = el('p', 'eval-run-summary');
-      summary.append(el('strong', '', '结果说明：'), document.createTextNode(run.summary));
-      card.append(summary);
-    }
-
-    if (entries.length || unknownIds.length) {
-      const tools = el('div', 'eval-run-tools');
-      if (evaluatedCount) {
-        for (const [key, label] of [['correct', '正确'], ['partial', '部分正确'], ['incorrect', '错误']]) {
-          if (counts[key]) tools.append(el('span', 'eval-chip ' + VERDICTS[key].cls, `${label} ${counts[key]}`));
-        }
-        if (counts.unrated) tools.append(el('span', 'eval-chip', `未评 ${counts.unrated}`));
-      } else if (entries.length) {
-        tools.append(el('span', 'eval-chip', '尚未人工判定'));
-      }
-      if (unknownIds.length) {
-        const warning = el('span', 'eval-chip warn', `${unknownIds.length} 条记录不在当前目录`);
-        warning.title = '目录中不存在：' + unknownIds.join('、');
-        tools.append(warning);
-      }
-      if (tools.childNodes.length) card.append(tools);
-    }
-
-    if (!entries.length) {
-      const box = el('div', 'eval-empty compact');
-      box.append(
-        el('strong', '', '这一轮还没有模型回答'),
-        el('p', '', '记录中暂时没有能对应到当前题目目录的回答。')
-      );
-      card.append(box);
-    } else {
-      const list = el('div', 'eval-record-list');
-      for (const { question, entry } of entries) {
-        const item = el('details', 'eval-record');
-        const itemHead = el('summary', 'eval-record-head');
-        const verdict = VERDICTS[entry.verdict];
-        itemHead.append(
-          el('span', 'eval-record-question', question.question),
-          el('span', 'eval-verdict ' + verdict.cls, verdict.label),
-          chevron()
-        );
-        const questionDocId = state.questionDocId.get(question.id);
-        if (questionDocId) itemHead.addEventListener('click', () => setPreviewDoc(questionDocId));
-        const body = el('div', 'eval-record-body');
-        const modelBlock = el('div', 'eval-record-block eval-model-answer');
-        modelBlock.append(
-          el('span', 'eval-label', '模型回答'),
-          el('div', 'eval-model-text', entry.answer)
-        );
-        if (entry.comment) {
-          const comment = el('p', 'eval-comment');
-          comment.append(el('strong', '', '评语：'), document.createTextNode(entry.comment));
-          modelBlock.append(comment);
-        }
-        const reference = el('div', 'eval-record-block eval-reference');
-        reference.append(
-          el('span', 'eval-label', '参考答案'),
-          el('p', '', question.answer)
-        );
-        if (question.evidence) {
-          const evidence = el('p', 'eval-evidence-note');
-          evidence.append(el('strong', '', '依据位置：'), document.createTextNode(question.evidence));
-          reference.append(evidence);
-        }
-        body.append(modelBlock, reference);
-        item.append(itemHead, body);
-        list.append(item);
-      }
-      card.append(list);
-    }
-    host.append(card);
+    search.oninput=update;
+    tools.append(search,options('筛选明细',[['','全部明细'],['incomplete','位置未齐（含漏召回）'],['miss','未命中文档'],['false','有误召回'],['complete','位置齐全']],review.status,v=>{review.status=v;update()}),count);
+    root.append(bar,grid,help,tools,list);
+    update();
   }
 
   function previewDocument() {
@@ -735,6 +654,7 @@
 
   function selectTab(tab, focus) {
     state.tab = tab;
+    history.replaceState(null,'',tab==='runs'?'#results'+(review.current?'/'+review.current:''):'#catalog');
     for (const name of ['catalog', 'runs']) {
       const button = byId(name === 'catalog' ? 'evalTabCatalog' : 'evalTabRuns');
       const selected = name === tab;
@@ -763,6 +683,11 @@
       event.preventDefault();
       selectTab(next === 0 ? 'catalog' : 'runs', true);
     });
+    byId('evalHard').onclick=event=>{
+      const b=event.currentTarget;
+      b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));
+      renderCatalog();
+    };
     byId('evalSearch').addEventListener('input', renderCatalog);
     byId('evalPreviewImage').addEventListener('click', () => byId('evalPreviewOpen').click());
     byId('evalPreviewPrev').onclick = () => setPreviewPage(state.previewPage - 1);
