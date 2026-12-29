@@ -189,7 +189,7 @@
     setLoading();
     let catalog;
     try {
-      catalog = validateCatalog(await requestJson('./evaluation/catalog.json'));
+      catalog = validateCatalog(await requestJson('./evaluation/catalog.json?v=5'));
     } catch (error) {
       if (ticket === loadTicket) showFailure(error);
       return;
@@ -215,8 +215,8 @@
     state.openDocs = new Set(catalog.documents.length ? [catalog.documents[0].id] : []);
 
     try {
-      const data = (await requestJson('./evaluation/records.json?v=3')).retrieval;
-      if (!data || data.source !== catalog.sourceSha256 ||
+      const data = (await requestJson('./evaluation/records.json?v=5')).retrieval;
+      if (!data || data.scoring !== 'evidence-points-v5' || data.source !== catalog.sourceSha256 ||
           state.questions.some(q => !Array.isArray(data.results?.[q.id]?.hits))) {
         throw new Error('题库与评测结果版本不一致，请刷新后重试。');
       }
@@ -406,9 +406,11 @@
     const hits=row.hits.slice(0,review.k);
     const files=new Set(hits.map(h=>h.doc));
     const tp=Number(files.has(doc));
-    const n=new Set(hits.flatMap(h=>h.matched)).size;
+    const matched=new Set(hits.flatMap(h=>h.matched));
+    const n=matched.size;
+    const missing=row.points.filter((_,i)=>!matched.has(i));
     return {q,doc,row,hits,tp,fp:files.size-tp,precision:tp/(files.size||1),
-            fraction:n/row.total,n,complete:n===row.total};
+            fraction:n/row.total,n,missing,complete:n===row.total};
   }
 
   function options(label,pairs,init,onChange) {
@@ -430,18 +432,19 @@
     meta.append(el('span','',q.number),el('span','',docBy(doc).title));
     if(q.embeddedFigure) meta.append(chip('插图','warn'));
     text.append(meta,el('span','',q.question));
-    const tag=complete ? chip('位置齐全','good') : tp ? chip('位置未齐','warn') : chip('未命中文档','bad');
+    const tag=complete ? chip('要点齐全','good') : tp ? chip('要点未齐','warn') : chip('未命中文档','bad');
     head.append(text,tag,chevron());
     card.append(head);
     const body=el('div','eval-q-body');
     function expand() {
       if(body.childElementCount)return;
       const ref=el('div','eval-reference');
-      ref.append(fieldBlock('参考答案',q.answer),fieldBlock('目标位置',q.evidence),pageLinks(doc,q.pages));
+      ref.append(fieldBlock('参考答案',q.answer),fieldBlock('原文依据',q.evidence),pageLinks(doc,q.pages));
       const rank=row.hits.findIndex(h=>h.doc===doc)+1;
       const first=row.hits.findIndex(h=>h.matched.length)+1;
-      body.append(ref,el('strong','review-detail','Top '+review.k+' · 覆盖 '+s.n+'/'+row.total+' 处 · 文档查准率 '+pct(s.precision)+' · '+row.ms+' ms'),
-        el('p','review-sub','正确文件'+(rank?'排第 '+rank:'未召回')+'，标注位置'+(first?'首次出现在第 '+first+' 条':'未召回')+'。实际返回 '+row.hits.length+' 条。'));
+      body.append(ref,el('strong','review-detail','Top '+review.k+' · 覆盖 '+s.n+'/'+row.total+' 个要点 · 文档查准率 '+pct(s.precision)+' · '+row.ms+' ms'),
+        el('p','review-sub','正确文件'+(rank?'排第 '+rank:'未召回')+'，相关依据'+(first?'首次出现在第 '+first+' 条':'未召回')+'。实际返回 '+row.hits.length+' 条。'));
+      if(s.n && s.missing.length) body.append(el('p','review-sub','未覆盖的要点　'+s.missing.join('、')));
       const list=el('div','review-hits');
       function renderHits(all) {
         list.replaceChildren();
@@ -450,8 +453,10 @@
           const item=el('article','review-hit');
           const title=el('div','review-meta');
           title.append(el('strong','','#'+(i+1)),el('span','',h.score.toFixed(4)),
-            h.matched.length ? chip('命中位置','good') : h.doc===doc ? chip('同文件其他位置','warn') : chip('非目标文件','bad'));
+            h.matched.length ? chip('命中依据','good') : h.doc===doc ? chip('同文件其他位置','warn') : chip('非目标文件','bad'));
           item.append(title,el('strong','review-title',docBy(h.doc).title+' · '+h.location),el('p','',h.excerpt));
+          if(h.matched.length && h.matched.length<row.total)
+            item.append(el('p','review-sub','支持要点　'+h.matched.map(m=>row.points[m]).join('、')));
           if(h.pages.length) item.append(pageLinks(h.doc,h.pages));
           else item.append(control('查看该文档',()=>showDoc(h.doc,1,true)));
           list.append(item);
@@ -507,7 +512,7 @@
       ['召回率 / 查全率',found/n,found+' / '+n+' 题找对文件'],
       ['文档查准率',sum('precision')/n,'逐题去重后取平均'],
       ['假阳性率',fp/negatives,fp+' / '+negatives+' 个负例'],
-      ['标注位置召回率',sum('fraction')/n,sum('complete')+' / '+n+' 题位置齐全']
+      ['要点召回率',sum('fraction')/n,sum('complete')+' / '+n+' 题要点齐全']
     ]) {
       const tile=el('div','review-tile');
       tile.append(el('span','',name),el('strong','',pct(value)),el('small','',desc));
@@ -529,7 +534,7 @@
       if(!visible.length) list.append(el('p','empty','没有符合条件的题目'));
     }
     search.oninput=update;
-    tools.append(search,options('筛选明细',[['','全部明细'],['incomplete','位置未齐（含漏召回）'],['miss','未命中文档'],['false','有误召回'],['complete','位置齐全']],review.status,v=>{review.status=v;update()}),count);
+    tools.append(search,options('筛选明细',[['','全部明细'],['incomplete','要点未齐（含漏召回）'],['miss','未命中文档'],['false','有误召回'],['complete','要点齐全']],review.status,v=>{review.status=v;update()}),count);
     root.append(bar,grid,tools,list);
     update();
   }
