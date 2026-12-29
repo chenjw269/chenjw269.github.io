@@ -488,7 +488,9 @@
     const bar=el('div','review-bar');
     const groups=[['','全部题目'],['embeddedFigure','文档+插图题目'],
       ...state.catalog.documents.map(d=>[d.id,d.title])];
-    bar.append(options('评测范围',groups,review.group,v=>{review.group=v;review.current='';renderRuns()}));
+    const scope=el('div','review-scope');
+    scope.append(options('评测范围',groups,review.group,v=>{review.group=v;review.current='';renderRuns()}),chevron());
+    bar.append(scope);
     const levels=el('div','review-levels');
     for(const k of [1,5,20]){
       const b=control('Top '+k,()=>{review.k=k;renderRuns()},'level');
@@ -511,14 +513,6 @@
       tile.append(el('span','',name),el('strong','',pct(value)),el('small','',desc));
       grid.append(tile);
     }
-    const help=el('details','review-help');
-    help.append(el('summary','','评测方法与指标说明'),
-      el('p','','只把问题正文交给本地 '+state.data.model+' 编成 512 维向量，在 4 个知识库的 '+state.data.chunks+' 个正文分块中联合检索。未提示正确来源，关闭关键词检索和重排，向量阈值为 0。仅测 RAG 的检索阶段，未调用 DeepSeek、生成答案或模型裁判。'),
-      el('p','','每题请求 20 条，服务可能合并相邻分块。按实际返回顺序取前 K 条，文件去重后计分。每题标注 1 份正确文件，另外 9 份视为负例。'),
-      el('p','','召回率即查全率，表示找到正确文件的题目占比。查准率按每题命中正确文件数除以返回文件数，再取平均。假阳性率按误召回的非目标文件数除以全部负例数计算，分母与查准率不同。'),
-      el('p','','当前范围内，正确召回 '+found+'，漏召回 '+(n-found)+'，误召回 '+fp+'，正确排除 '+(negatives-fp)+'。'),
-      el('p','','位置召回率按每题覆盖的标注位置比例取平均。Word 对照小节、PPT 对照幻灯片、Excel 对照行、独立图对照整张图。合并结果包含目标即计入，不表示精确指向单幅图，也不表示答案正确。'),
-      el('p','','展开可见实际排名、接口分数和来源位置。摘录按该次分块编号从入库快照提取，合并时优先展示命中分块，长数字等已省略。分块从 1 编号，页码对应右侧预览。题目来自 10 份样本，仅供工程复核。'));
     const tools=el('div','review-bar');
     const search=el('input','review-query');
     search.type='search';search.placeholder='搜索题号、问题、文档或召回摘录';search.value=review.query;
@@ -536,7 +530,7 @@
     }
     search.oninput=update;
     tools.append(search,options('筛选明细',[['','全部明细'],['incomplete','位置未齐（含漏召回）'],['miss','未命中文档'],['false','有误召回'],['complete','位置齐全']],review.status,v=>{review.status=v;update()}),count);
-    root.append(bar,grid,help,tools,list);
+    root.append(bar,grid,tools,list);
     update();
   }
 
