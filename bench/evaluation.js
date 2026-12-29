@@ -486,8 +486,8 @@
       return;
     }
     const bar=el('div','review-bar');
-    const groups=[['','全部题目'], ...state.catalog.documents.map(d=>[d.id,d.title]),
-      ['embeddedFigure','文档中夹带插图']];
+    const groups=[['','全部题目'],['embeddedFigure','文档+插图题目'],
+      ...state.catalog.documents.map(d=>[d.id,d.title])];
     bar.append(options('评测范围',groups,review.group,v=>{review.group=v;review.current='';renderRuns()}));
     const levels=el('div','review-levels');
     for(const k of [1,5,20]){
