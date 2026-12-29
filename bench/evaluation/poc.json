@@ -2,7 +2,8 @@
   "schemaVersion": 1,
   "title": "POC 文档",
   "date": "2026-12-29",
-  "questionCount": 308,
+  "eligibleCount": 120,
+  "questionCount": 264,
   "documentCount": 29,
   "documents": [
     {
@@ -38,7 +39,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 21 行"
+          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 21 行",
+          "eligible": true
         },
         {
           "id": "poc-0d4e271aa407752d",
@@ -54,7 +56,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 16 行",
           "evidenceStatus": "部分依据",
-          "evidenceNote": "能定位巡视整改要求，原表列出的全部具体措施尚待核验。"
+          "evidenceNote": "能定位巡视整改要求，原表列出的全部具体措施尚待核验。",
+          "eligible": false
         }
       ]
     },
@@ -93,7 +96,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 17 行"
+          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 17 行",
+          "eligible": true
         }
       ]
     },
@@ -131,7 +135,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 3 行"
+          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 3 行",
+          "eligible": true
         },
         {
           "id": "poc-2046e903369e83e5",
@@ -147,7 +152,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 14 行",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-afcae2af55451771",
@@ -162,7 +168,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 60 行",
           "evidenceStatus": "口径冲突",
-          "evidenceNote": "《业务招待费管理办法》第十条规定原则上不超过 1 次，《贯彻中央八项规定精神和深化作风建设实施细则》第四十七条写的是不超过两次。适用版本待确认。"
+          "evidenceNote": "《业务招待费管理办法》第十条规定原则上不超过 1 次，《贯彻中央八项规定精神和深化作风建设实施细则》第四十七条写的是不超过两次。适用版本待确认。",
+          "eligible": false
         }
       ]
     },
@@ -184,7 +191,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 11 行",
           "evidenceStatus": "部分依据",
-          "evidenceNote": "这是资金分册中的示例，其他单据的审批路径可能不同。"
+          "evidenceNote": "这是资金分册中的示例，其他单据的审批路径可能不同。",
+          "eligible": false
         }
       ]
     },
@@ -221,7 +229,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 14 行"
+          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 14 行",
+          "eligible": true
         },
         {
           "id": "poc-9280dbdfe57b96bb",
@@ -251,7 +260,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 33 行"
+          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 33 行",
+          "eligible": true
         },
         {
           "id": "poc-ecd0ba44bacc4630",
@@ -266,7 +276,8 @@
           "intentOnly": false,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-b4340e819b50f3d0",
@@ -280,7 +291,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 43 行",
           "evidenceStatus": "口径冲突",
-          "evidenceNote": "如题意为“诫勉”，条例第八条列出的五种党纪处分不含诫勉。第十九条列明了可予诫勉、免予党纪处分的情形。"
+          "evidenceNote": "如题意为“诫勉”，条例第八条列出的五种党纪处分不含诫勉。第十九条列明了可予诫勉、免予党纪处分的情形。",
+          "eligible": false
         }
       ]
     },
@@ -318,7 +330,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 15 行"
+          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 15 行",
+          "eligible": true
         }
       ]
     },
@@ -357,7 +370,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 18 行"
+          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 18 行",
+          "eligible": true
         },
         {
           "id": "poc-e1b454e06e43e222",
@@ -373,7 +387,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 7 行",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-88e8610d29481407",
@@ -388,7 +403,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet2 / 第 1 行",
           "evidenceStatus": "",
-          "evidenceNote": "两份材料列出禁止开会的具体景区名单，需对照名单判断。"
+          "evidenceNote": "两份材料列出禁止开会的具体景区名单，需对照名单判断。",
+          "eligible": true
         }
       ]
     },
@@ -426,7 +442,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 2 行"
+          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 2 行",
+          "eligible": true
         },
         {
           "id": "poc-667801cc236ffbbe",
@@ -458,7 +475,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 4 行"
+          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 4 行",
+          "eligible": true
         },
         {
           "id": "poc-7243e9264cb1bcb7",
@@ -490,7 +508,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 5 行"
+          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 5 行",
+          "eligible": true
         },
         {
           "id": "poc-766e64da47a79aa6",
@@ -522,7 +541,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 6 行"
+          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 6 行",
+          "eligible": true
         },
         {
           "id": "poc-9d15c07666503d7a",
@@ -554,7 +574,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 7 行"
+          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 7 行",
+          "eligible": true
         },
         {
           "id": "poc-8b1a9ba0c9631b8e",
@@ -584,7 +605,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 8 行"
+          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 8 行",
+          "eligible": true
         },
         {
           "id": "poc-1c8980b8cdf40fe5",
@@ -614,7 +636,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 9 行"
+          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 9 行",
+          "eligible": true
         },
         {
           "id": "poc-462ed9f65ca1aaa8",
@@ -644,7 +667,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 10 行"
+          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 10 行",
+          "eligible": true
         },
         {
           "id": "poc-128c80f90fb4efce",
@@ -676,7 +700,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 11 行"
+          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 11 行",
+          "eligible": true
         },
         {
           "id": "poc-ccbeff3a70fe3764",
@@ -708,7 +733,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 12 行"
+          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 12 行",
+          "eligible": true
         },
         {
           "id": "poc-1b1f9da09db429c4",
@@ -740,7 +766,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 13 行"
+          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 13 行",
+          "eligible": true
         },
         {
           "id": "poc-4635e222d6326bba",
@@ -771,7 +798,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 36 行"
+          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 36 行",
+          "eligible": true
         },
         {
           "id": "poc-9880566e0cdfec5a",
@@ -786,7 +814,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 8 行",
           "evidenceStatus": "部分依据",
-          "evidenceNote": "核到差旅的申请、附件和报销步骤，未核到原答案的全部审批层级或金额。"
+          "evidenceNote": "核到差旅的申请、附件和报销步骤，未核到原答案的全部审批层级或金额。",
+          "eligible": false
         },
         {
           "id": "poc-906e06bda4cc516a",
@@ -801,7 +830,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 9 行",
           "evidenceStatus": "部分依据",
-          "evidenceNote": "核到差旅的申请、附件和报销步骤，未核到原答案的全部审批层级或金额。"
+          "evidenceNote": "核到差旅的申请、附件和报销步骤，未核到原答案的全部审批层级或金额。",
+          "eligible": false
         },
         {
           "id": "poc-7c73a4c7449a4bbf",
@@ -816,7 +846,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 18 行",
           "evidenceStatus": "",
-          "evidenceNote": "普通出差口径。借调及本地郊县、乡镇另有标准。"
+          "evidenceNote": "普通出差口径。借调及本地郊县、乡镇另有标准。",
+          "eligible": true
         },
         {
           "id": "poc-8026c649ca0b6f7f",
@@ -831,7 +862,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 20 行",
           "evidenceStatus": "部分依据",
-          "evidenceNote": "平台购票的改签必须经商旅平台。其他渠道改签还须特殊审批，原表未完整列明。"
+          "evidenceNote": "平台购票的改签必须经商旅平台。其他渠道改签还须特殊审批，原表未完整列明。",
+          "eligible": false
         },
         {
           "id": "poc-d371f858eb00eef1",
@@ -846,7 +878,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 21 行",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-5a78244657587425",
@@ -861,7 +894,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 22 行",
           "evidenceStatus": "",
-          "evidenceNote": "按当天是否部分自理判断，不按出发地和目的地分别计算。"
+          "evidenceNote": "按当天是否部分自理判断，不按出发地和目的地分别计算。",
+          "eligible": true
         },
         {
           "id": "poc-8e09da5bebe39bc8",
@@ -877,7 +911,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 28 行",
           "evidenceStatus": "部分依据",
-          "evidenceNote": "能核到实际行程发生变化时的特殊审批要求，未找到系统延期操作步骤。"
+          "evidenceNote": "能核到实际行程发生变化时的特殊审批要求，未找到系统延期操作步骤。",
+          "eligible": false
         },
         {
           "id": "poc-7e4e8cfdb2f9f8b1",
@@ -893,7 +928,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 30 行",
           "evidenceStatus": "部分依据",
-          "evidenceNote": "未核实原答案的自驾补贴说法。"
+          "evidenceNote": "未核实原答案的自驾补贴说法。",
+          "eligible": false
         },
         {
           "id": "poc-80896578073dd01c",
@@ -909,7 +945,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 1 行",
           "evidenceStatus": "部分依据",
-          "evidenceNote": "规定了系统打印件和必备票据，未列出所有打印入口。"
+          "evidenceNote": "规定了系统打印件和必备票据，未列出所有打印入口。",
+          "eligible": false
         },
         {
           "id": "poc-b6b943d59960d8c1",
@@ -925,7 +962,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 5 行",
           "evidenceStatus": "部分依据",
-          "evidenceNote": "能核实往返车站的市内交通费规则，未找到平台结算网约车的专项条款。"
+          "evidenceNote": "能核实往返车站的市内交通费规则，未找到平台结算网约车的专项条款。",
+          "eligible": false
         },
         {
           "id": "poc-76b3c368e261be95",
@@ -941,7 +979,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 8 行",
           "evidenceStatus": "部分依据",
-          "evidenceNote": "能核到非协议酒店选择、支付凭证与特殊审批，未核实平台无房证明的具体办理步骤。"
+          "evidenceNote": "能核到非协议酒店选择、支付凭证与特殊审批，未核实平台无房证明的具体办理步骤。",
+          "eligible": false
         },
         {
           "id": "poc-76d3c54e85e47102",
@@ -957,7 +996,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 10 行",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-9239fe61b8e5be0c",
@@ -972,7 +1012,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 59 行",
           "evidenceStatus": "部分依据",
-          "evidenceNote": "原件要求填写实际时间，行程不符时须走特殊审批，不能仅凭备注认定可报销。"
+          "evidenceNote": "原件要求填写实际时间，行程不符时须走特殊审批，不能仅凭备注认定可报销。",
+          "eligible": false
         },
         {
           "id": "poc-1575c6494a1e82e7",
@@ -988,7 +1029,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 67 行",
           "evidenceStatus": "部分依据",
-          "evidenceNote": "核到申请和报销的审批原则，未核实原表全部流程节点。"
+          "evidenceNote": "核到申请和报销的审批原则，未核实原表全部流程节点。",
+          "eligible": false
         },
         {
           "id": "poc-57848591b9674996",
@@ -1003,7 +1045,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-41b76f8b31648b05",
@@ -1018,7 +1061,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-be1885ec746d5a75",
@@ -1033,7 +1077,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "限定场景",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": false
         },
         {
           "id": "poc-043f17ad53f3579c",
@@ -1048,7 +1093,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-b41d621ec08a5936",
@@ -1064,7 +1110,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-d452306f486be92f",
@@ -1079,7 +1126,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-6f84eb1aad19098d",
@@ -1094,7 +1142,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-7ff0dfceebd81d65",
@@ -1119,7 +1168,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-41ebdc7b8528a724",
@@ -1135,7 +1185,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-d40a0c5507fd70ee",
@@ -1150,7 +1201,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-d497390c42d6d008",
@@ -1165,7 +1217,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-638203aa1c71f5e5",
@@ -1186,7 +1239,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-e7b817aac59d713e",
@@ -1214,7 +1268,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-f179beba901a6143",
@@ -1237,7 +1292,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-80563eb4bce1aea1",
@@ -1260,7 +1316,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-7a2e9a7c88c4c51f",
@@ -1283,7 +1340,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-df44e368d4d3dde0",
@@ -1306,7 +1364,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-2825d18d4d503e85",
@@ -1332,7 +1391,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-ee8333d6c694f30e",
@@ -1352,7 +1412,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-54b1b340a7a0a891",
@@ -1366,7 +1427,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-d0503c7188087896",
@@ -1380,7 +1442,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-969d318e28ea2978",
@@ -1394,7 +1457,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-69f6f7e9b5dfe5cb",
@@ -1408,7 +1472,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-7feb2f8f0f61b1e4",
@@ -1422,7 +1487,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-55e714bd73407041",
@@ -1436,7 +1502,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         }
       ]
     },
@@ -1472,7 +1539,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 34 行"
+          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 34 行",
+          "eligible": true
         }
       ]
     },
@@ -1508,7 +1576,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 30 行"
+          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 30 行",
+          "eligible": true
         },
         {
           "id": "poc-ee48f7e34e82b539",
@@ -1538,7 +1607,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 31 行"
+          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 31 行",
+          "eligible": true
         },
         {
           "id": "poc-6bd728ed23000ca5",
@@ -1552,7 +1622,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 46 行",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-cc27abb8e35eca34",
@@ -1566,7 +1637,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 47 行",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-d874177ca418b981",
@@ -1582,7 +1654,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 6 行",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-47e70086a367d4f7",
@@ -1599,7 +1672,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 15 行",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-6d61e610901d28b1",
@@ -1616,7 +1690,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 16 行",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-33c67989643cbf95",
@@ -1633,7 +1708,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 17 行",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-e35a0f37e87716af",
@@ -1648,7 +1724,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 57 行",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-3266a3762ce65310",
@@ -1663,7 +1740,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 66 行",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-4f68485df0cf0474",
@@ -1680,7 +1758,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 70 行",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-9c945a6c3b06fa28",
@@ -1705,7 +1784,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-e096bc6f265603a5",
@@ -1720,7 +1800,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-d5bddca074e5744b",
@@ -1751,7 +1832,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-b1d99a595161fa3a",
@@ -1774,7 +1856,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "限定场景",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": false
         },
         {
           "id": "poc-e3d5ffafcb9921d4",
@@ -1797,7 +1880,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-a0919bdf6c1db8ab",
@@ -1820,7 +1904,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-90264af3c6cd7f6c",
@@ -1843,7 +1928,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-f5a37a92ae5dd3cc",
@@ -1866,7 +1952,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-3167885d06eaefff",
@@ -1889,7 +1976,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-45f1ec82df1d4ff4",
@@ -1903,7 +1991,8 @@
           "intentOnly": false,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-3ef08d34da24765a",
@@ -1917,7 +2006,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-0a7dea8f4e1b1114",
@@ -1931,7 +2021,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         }
       ]
     },
@@ -1969,7 +2060,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 16 行"
+          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 16 行",
+          "eligible": true
         },
         {
           "id": "poc-1e7fc7a4b4fb20cc",
@@ -2012,7 +2104,8 @@
             "通用知识助手技能"
           ],
           "intentOnly": false,
-          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 19 行"
+          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 19 行",
+          "eligible": true
         },
         {
           "id": "poc-5f66d95bf7deab82",
@@ -2026,7 +2119,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 24 行",
           "evidenceStatus": "部分依据",
-          "evidenceNote": "仅核到部分假别。原表列举的全部带薪假没有完整出处。"
+          "evidenceNote": "仅核到部分假别。原表列举的全部带薪假没有完整出处。",
+          "eligible": false
         },
         {
           "id": "poc-9a42e7963748fd4d",
@@ -2040,7 +2134,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 25 行",
           "evidenceStatus": "部分依据",
-          "evidenceNote": "两份材料均列普通婚假 3 天，未核实一年内休完和不得拆分的条件。"
+          "evidenceNote": "两份材料均列普通婚假 3 天，未核实一年内休完和不得拆分的条件。",
+          "eligible": false
         },
         {
           "id": "poc-9e3a9bc4e31bb2c7",
@@ -2054,7 +2149,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 26 行",
           "evidenceStatus": "口径冲突",
-          "evidenceNote": "两份附件的正常产假分别为 98 天、90 天，均未覆盖原表的 80 天奖励假。不可据此确定现行天数。"
+          "evidenceNote": "两份附件的正常产假分别为 98 天、90 天，均未覆盖原表的 80 天奖励假。不可据此确定现行天数。",
+          "eligible": false
         },
         {
           "id": "poc-18aa0b1de8c1e4e4",
@@ -2068,7 +2164,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 28 行",
           "evidenceStatus": "",
-          "evidenceNote": "请按假期办法第五条的工龄和累计病假时间表核对。"
+          "evidenceNote": "请按假期办法第五条的工龄和累计病假时间表核对。",
+          "eligible": true
         },
         {
           "id": "poc-cb351ef9e818b9a8",
@@ -2082,7 +2179,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         }
       ]
     },
@@ -2118,7 +2216,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 24 行"
+          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 24 行",
+          "eligible": true
         },
         {
           "id": "poc-92eb4a766fd3994c",
@@ -2148,7 +2247,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 29 行"
+          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 29 行",
+          "eligible": true
         },
         {
           "id": "poc-a40ce480cc93c55e",
@@ -2171,7 +2271,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "限定场景",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": false
         }
       ]
     },
@@ -2192,7 +2293,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 73 行",
           "evidenceStatus": "部分依据",
-          "evidenceNote": "原件可核对登记备案人员因私出国（境）证件的领取和交还，不能据此确认全部涉密岗位要求。"
+          "evidenceNote": "原件可核对登记备案人员因私出国（境）证件的领取和交还，不能据此确认全部涉密岗位要求。",
+          "eligible": false
         },
         {
           "id": "poc-29a84bf75c298eb4",
@@ -2213,7 +2315,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         }
       ]
     },
@@ -2249,7 +2352,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 32 行"
+          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 32 行",
+          "eligible": true
         },
         {
           "id": "poc-f51d55b4026379ed",
@@ -2264,7 +2368,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 31 行",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-2cda2988990926cc",
@@ -2280,7 +2385,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 32 行",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-035062be81accf74",
@@ -2297,7 +2403,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 33 行",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-0a5543c106e11690",
@@ -2314,7 +2421,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 13 行",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-955c81162ab6f6aa",
@@ -2329,7 +2437,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 18 行",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-a97425153815df72",
@@ -2343,7 +2452,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 13 行",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-6c77db52758664b1",
@@ -2357,7 +2467,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 14 行",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-e85aaf7a2ea2e814",
@@ -2371,7 +2482,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 15 行",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-8e304570d44a2e3a",
@@ -2385,7 +2497,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 16 行",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-6e176d75c32b8808",
@@ -2400,7 +2513,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 17 行",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-20a8ea5100b24e76",
@@ -2414,7 +2528,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 18 行",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-e9455e1afee6f639",
@@ -2430,7 +2545,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 80 行",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-d204be9d568564ab",
@@ -2446,7 +2562,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 82 行",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-9bcbbf167b1e96d1",
@@ -2460,7 +2577,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 3 行",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-a369c87dc8b6b885",
@@ -2474,7 +2592,8 @@
           "intentOnly": false,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         }
       ]
     },
@@ -2511,7 +2630,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 20 行"
+          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 20 行",
+          "eligible": true
         }
       ]
     },
@@ -2549,7 +2669,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 23 行"
+          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 23 行",
+          "eligible": true
         }
       ]
     },
@@ -2585,7 +2706,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 25 行"
+          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 25 行",
+          "eligible": true
         },
         {
           "id": "poc-142d7ce5efd31ddd",
@@ -2615,7 +2737,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 27 行"
+          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 27 行",
+          "eligible": true
         },
         {
           "id": "poc-2815dec8536db371",
@@ -2645,7 +2768,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 28 行"
+          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 28 行",
+          "eligible": true
         },
         {
           "id": "poc-1d6b3f52e9aed1a7",
@@ -2660,7 +2784,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 13 行",
           "evidenceStatus": "部分依据",
-          "evidenceNote": "原件禁止代打卡，未列原答案所述处分标准。"
+          "evidenceNote": "原件禁止代打卡，未列原答案所述处分标准。",
+          "eligible": false
         },
         {
           "id": "poc-66f9f026ca258bf9",
@@ -2674,7 +2799,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 27 行",
           "evidenceStatus": "部分依据",
-          "evidenceNote": "可核对提前申请及证明，原表的具体菜单和附件要求未全部核实。"
+          "evidenceNote": "可核对提前申请及证明，原表的具体菜单和附件要求未全部核实。",
+          "eligible": false
         },
         {
           "id": "poc-d19dc460cdf59edc",
@@ -2698,7 +2824,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 29 行",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-92fb91b94811096a",
@@ -2721,7 +2848,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         }
       ]
     },
@@ -2743,7 +2871,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 24 行",
           "evidenceStatus": "部分依据",
-          "evidenceNote": "能核对会议制度和月度议题指导，未覆盖原表全部延伸要求。"
+          "evidenceNote": "能核对会议制度和月度议题指导，未覆盖原表全部延伸要求。",
+          "eligible": false
         },
         {
           "id": "poc-611c75888a76ff37",
@@ -2757,7 +2886,8 @@
           "intentOnly": false,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-667645d6adc91199",
@@ -2771,7 +2901,8 @@
           "intentOnly": false,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-4c62449616bc0a73",
@@ -2785,7 +2916,8 @@
           "intentOnly": false,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-7d3c828b771145f9",
@@ -2808,7 +2940,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-d84c164f184d230b",
@@ -2829,7 +2962,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         }
       ]
     },
@@ -2862,7 +2996,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 26 行"
+          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 26 行",
+          "eligible": true
         },
         {
           "id": "poc-cf3bb5d078fbef0b",
@@ -2876,7 +3011,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试-汇总7家.xlsx / 思特奇 / 第 26 行"
+          "answerOrigin": "POC测试-汇总7家.xlsx / 思特奇 / 第 26 行",
+          "eligible": true
         }
       ]
     },
@@ -2898,7 +3034,8 @@
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 23 行",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-28ed572b19c970ae",
@@ -2912,7 +3049,8 @@
           "intentOnly": false,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-785a38b99398a750",
@@ -2926,7 +3064,8 @@
           "intentOnly": false,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-530cf826446cccce",
@@ -2940,7 +3079,8 @@
           "intentOnly": false,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-c1fb4afaa98d559f",
@@ -2963,7 +3103,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         }
       ]
     },
@@ -3000,7 +3141,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 22 行"
+          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 22 行",
+          "eligible": true
         },
         {
           "id": "poc-c559c2243ead2df9",
@@ -3015,7 +3157,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         },
         {
           "id": "poc-7e4f6142649c5dc1",
@@ -3038,7 +3181,8 @@
           "intentOnly": true,
           "answerSource": "document",
           "evidenceStatus": "",
-          "evidenceNote": ""
+          "evidenceNote": "",
+          "eligible": true
         }
       ]
     },
@@ -3074,13 +3218,14 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 35 行"
+          "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 35 行",
+          "eligible": true
         }
       ]
     },
     {
       "id": "unlinked",
-      "title": "未找到来源文档的问答",
+      "title": "待补来源（不计分）",
       "questions": [
         {
           "id": "poc-09faf69cff52dec6",
@@ -3093,7 +3238,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 19 行"
+          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 19 行",
+          "eligible": false
         },
         {
           "id": "poc-96b46d05294dad0f",
@@ -3107,7 +3253,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 25 行"
+          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 25 行",
+          "eligible": false
         },
         {
           "id": "poc-e35da5fcac30b775",
@@ -3121,7 +3268,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 27 行"
+          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 27 行",
+          "eligible": false
         },
         {
           "id": "poc-3dedf1549333c297",
@@ -3135,7 +3283,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 34 行"
+          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 34 行",
+          "eligible": false
         },
         {
           "id": "poc-f2327b81d8f2be0f",
@@ -3149,7 +3298,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 35 行"
+          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 35 行",
+          "eligible": false
         },
         {
           "id": "poc-9b888728f4ab39c8",
@@ -3162,7 +3312,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 36 行"
+          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 36 行",
+          "eligible": false
         },
         {
           "id": "poc-ebdb30cca303fd74",
@@ -3175,7 +3326,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 37 行"
+          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 37 行",
+          "eligible": false
         },
         {
           "id": "poc-7b518f505f463342",
@@ -3188,7 +3340,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 38 行"
+          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 38 行",
+          "eligible": false
         },
         {
           "id": "poc-536f7d84936462b6",
@@ -3202,7 +3355,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 39 行"
+          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 39 行",
+          "eligible": false
         },
         {
           "id": "poc-d8437c1207ddb4ad",
@@ -3216,7 +3370,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 40 行"
+          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 40 行",
+          "eligible": false
         },
         {
           "id": "poc-a51a3141e83cfbe2",
@@ -3230,7 +3385,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 41 行"
+          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 41 行",
+          "eligible": false
         },
         {
           "id": "poc-9063fdeac89d23e1",
@@ -3244,7 +3400,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 42 行"
+          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 42 行",
+          "eligible": false
         },
         {
           "id": "poc-f6a4b53f15c063ea",
@@ -3258,7 +3415,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 43 行"
+          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 43 行",
+          "eligible": false
         },
         {
           "id": "poc-8298ae10c0b03651",
@@ -3272,21 +3430,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 44 行"
-        },
-        {
-          "id": "poc-7e4fac1efe4eead8",
-          "question": "我每月工资8500，要交多少个人所得税",
-          "answer": "您好，根据提供的信息，我们可以使用个人所得税的计算公式来估算每月应缴纳的税款。工资、薪金所得的应纳税所得额是在年收入减去60000元的起征点后计算的。然后，这个数额乘以适用的税率并减去速算扣除数。\n假设您只有这一份工资收入，没有其他扣除项目，那么每月的应纳税所得额为8500元。在中国，个人所得税是按月预扣预缴的，然后在年度进行汇算。对于2023年的税率表（假设2024年没有变化），我们可以这样计算：\n1.每月应纳税所得额 = 月工资 - 起征点（60000元/12个月） = 8500元 - 5000元 = 3500元\n2.查找适用的税率和速算扣除数，3500元落在3%的税率区间，速算扣除数为0。\n3.应纳税额 = 应纳税所得额 × 税率 - 速算扣除数 = 3500元 × 3% - 0 = 105元\n所以，每月您大约需要缴纳105元的个人所得税。请注意，实际税款可能会因当地政策和个人具体扣除情况有所不同，建议您根据实际情况和最新的税法规定进行计算。",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 2 行",
-            "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 56 行",
-            "POC提问邱颖初版.xlsx / Sheet1 / 第 5 行"
-          ],
-          "scenes": [],
-          "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 2 行"
+          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 44 行",
+          "eligible": false
         },
         {
           "id": "poc-cc339c6c19860b3d",
@@ -3300,7 +3445,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 3 行"
+          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 3 行",
+          "eligible": false
         },
         {
           "id": "poc-d686b2677663b199",
@@ -3314,7 +3460,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 4 行"
+          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 4 行",
+          "eligible": false
         },
         {
           "id": "poc-87d24cc543ed333d",
@@ -3328,7 +3475,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 9 行"
+          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 9 行",
+          "eligible": false
         },
         {
           "id": "poc-8f38f69aa37993dc",
@@ -3342,7 +3490,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 12 行"
+          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 12 行",
+          "eligible": false
         },
         {
           "id": "poc-1dfcc649c8ba73da",
@@ -3354,7 +3503,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 19 行"
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 19 行",
+          "eligible": false
         },
         {
           "id": "poc-e1ce63e55557085e",
@@ -3367,7 +3517,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 20 行"
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 20 行",
+          "eligible": false
         },
         {
           "id": "poc-f9db7e877e73ed26",
@@ -3379,7 +3530,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 21 行"
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 21 行",
+          "eligible": false
         },
         {
           "id": "poc-5b7770702378df40",
@@ -3391,7 +3543,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 22 行"
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 22 行",
+          "eligible": false
         },
         {
           "id": "poc-b9757a9f99aa40bc",
@@ -3403,7 +3556,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 23 行"
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 23 行",
+          "eligible": false
         },
         {
           "id": "poc-7d49bc3e9802be78",
@@ -3415,7 +3569,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 24 行"
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 24 行",
+          "eligible": false
         },
         {
           "id": "poc-5f9c2daf3813f43f",
@@ -3428,7 +3583,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 25 行"
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 25 行",
+          "eligible": false
         },
         {
           "id": "poc-f7d6e172968461a8",
@@ -3440,7 +3596,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 26 行"
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 26 行",
+          "eligible": false
         },
         {
           "id": "poc-ddc907c84ea83ac8",
@@ -3452,7 +3609,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 30 行"
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 30 行",
+          "eligible": false
         },
         {
           "id": "poc-21cd72af7ca12039",
@@ -3465,7 +3623,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 34 行"
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 34 行",
+          "eligible": false
         },
         {
           "id": "poc-75e4d78e875d6110",
@@ -3477,7 +3636,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 36 行"
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 36 行",
+          "eligible": false
         },
         {
           "id": "poc-83365d43430be7a7",
@@ -3489,7 +3649,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 37 行"
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 37 行",
+          "eligible": false
         },
         {
           "id": "poc-1c60a3a134fca28c",
@@ -3501,7 +3662,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 39 行"
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 39 行",
+          "eligible": false
         },
         {
           "id": "poc-fa6b566f3a35fca4",
@@ -3513,7 +3675,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 42 行"
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 42 行",
+          "eligible": false
         },
         {
           "id": "poc-2ab044b2b7504a81",
@@ -3525,7 +3688,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 43 行"
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 43 行",
+          "eligible": false
         },
         {
           "id": "poc-84ef33c08b5b18d5",
@@ -3538,7 +3702,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 45 行"
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 45 行",
+          "eligible": false
         },
         {
           "id": "poc-97f8ffc7c9470533",
@@ -3551,7 +3716,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 46 行"
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 46 行",
+          "eligible": false
         },
         {
           "id": "poc-0668bb0c58c1d509",
@@ -3563,7 +3729,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 47 行"
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 47 行",
+          "eligible": false
         },
         {
           "id": "poc-89ab1b7e4af674da",
@@ -3575,7 +3742,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 48 行"
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 48 行",
+          "eligible": false
         },
         {
           "id": "poc-fd4522daaabe742e",
@@ -3587,7 +3755,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 49 行"
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 49 行",
+          "eligible": false
         },
         {
           "id": "poc-31b16fd045339079",
@@ -3600,7 +3769,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 58 行"
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 58 行",
+          "eligible": false
         },
         {
           "id": "poc-cc46e46ba743fe16",
@@ -3613,7 +3783,8 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 72 行"
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 72 行",
+          "eligible": false
         },
         {
           "id": "poc-8dd0d46c0e3126aa",
@@ -3626,227 +3797,9 @@
           ],
           "scenes": [],
           "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 101 行"
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 101 行",
+          "eligible": false
         },
-        {
-          "id": "poc-d2fb4a79e4ad6129",
-          "question": "竣工验收报告由哪一个单位出具？",
-          "answer": "工程实施部门",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 7 行"
-          ],
-          "scenes": [],
-          "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 7 行"
-        },
-        {
-          "id": "poc-23eba63e5291d20e",
-          "question": "工程建设五要素是哪些？",
-          "answer": "工程建设五要素：质量、进度、造价、合规、安全",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 9 行"
-          ],
-          "scenes": [],
-          "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 9 行"
-        },
-        {
-          "id": "poc-bc2b631f34b9dadd",
-          "question": "如何提高设计质量",
-          "answer": "工程管理部门或工程实施部门组织相关部门及合作单位进行设计会审，严控设计质量，确保设计文件能有效指导施工，审查主要内容有： \n工程管理部门或工程实施部门组织相关部门及合作单位进行设计会审，严控设计质量，确保设计文件能有效指导施工，审查主要内容为： \n（一）设计文件的合理性及可行性，确保设计深度能够有效指导施工，设计文件签章手续齐全；",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 10 行"
-          ],
-          "scenes": [],
-          "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 10 行"
-        },
-        {
-          "id": "poc-a2607c9ce39bbf38",
-          "question": "决算审计完成后，审计部门应在多少日内及时补充列支决算审计费",
-          "answer": "决算审计完成后，审计部门应在15日内及时补充列支决算审计费。",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 12 行"
-          ],
-          "scenes": [],
-          "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 12 行"
-        },
-        {
-          "id": "poc-ca9d89a6e7cf1451",
-          "question": "竣工验收多久要竣工备案？",
-          "answer": "工程实施部门应当自通信建设工程竣工验收合格之日起15日内，通过质监管理平台提交《通信建设工程竣工验收备案表》及通信建设工程竣工验收报告。",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 13 行"
-          ],
-          "scenes": [],
-          "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 13 行"
-        },
-        {
-          "id": "poc-ba0e9f40b99c9396",
-          "question": "1. 5G承载网的分层结构是怎样的？",
-          "answer": "5G承载网的分层结构包括业务适配撑、L2和L3分组转发层、L1 TDM通道层、L1数据链路层和L0光波长传送层。",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 14 行"
-          ],
-          "scenes": [],
-          "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 14 行"
-        },
-        {
-          "id": "poc-99765ad576b22057",
-          "question": "1. 电路停闭在哪里发起工单？",
-          "answer": "综合资源→网络割接。",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 22 行"
-          ],
-          "scenes": [],
-          "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 22 行"
-        },
-        {
-          "id": "poc-957454fa83724cd5",
-          "question": "两个坚持",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 40 行"
-          ],
-          "scenes": [],
-          "intentOnly": false
-        },
-        {
-          "id": "poc-bc8ee5cb5202e11e",
-          "question": "小卖部营业时间是？",
-          "answer": "周一到周五：9点30分-19点30分；周六：10点-18点。",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 44 行"
-          ],
-          "scenes": [],
-          "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 44 行"
-        },
-        {
-          "id": "poc-09e0246b0e9083dc",
-          "question": "全球通电梯高峰时间段是什么时候？",
-          "answer": "早高峰:8点-8点45分，午高峰:11点30分-13点，晚高峰:17点30分-18点30分。",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 45 行"
-          ],
-          "scenes": [],
-          "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 45 行"
-        },
-        {
-          "id": "poc-fd917324633fae3c",
-          "question": "食堂营业时间",
-          "answer": "早餐：7点30分-8点30分，午餐：11点30分-13点20分，晚餐：周一到周四为17点30分-19点30分，周五为17点-19点。",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 46 行"
-          ],
-          "scenes": [],
-          "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 46 行"
-        },
-        {
-          "id": "poc-8fea40cebc9d46b0",
-          "question": "食堂在几楼",
-          "answer": "食堂在三、四、五、六楼，另外三楼提供午餐与晚餐的点餐服务。",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 47 行"
-          ],
-          "scenes": [],
-          "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 47 行"
-        },
-        {
-          "id": "poc-6a1eb9d7a355cff1",
-          "question": "廊桥移梦（健身房）在几楼？",
-          "answer": "东裙8楼",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 49 行"
-          ],
-          "scenes": [],
-          "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 49 行"
-        },
-        {
-          "id": "poc-fa3c20b2a5406f0a",
-          "question": "车水马龙的服务注意事项有？",
-          "answer": "E掌通预约，先到先得每天限35辆",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 50 行"
-          ],
-          "scenes": [],
-          "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 50 行"
-        },
-        {
-          "id": "poc-4aa52a1de99b621b",
-          "question": "失物招领电话？",
-          "answer": "致电物业管理处24小时服务热线：18818812580，或者关注粤移行政-行政服务登记失物",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 51 行"
-          ],
-          "scenes": [],
-          "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 51 行"
-        },
-        {
-          "id": "poc-99fc8935128c6415",
-          "question": "行政服务各接口人联系方式（车辆、停车、物业、安全、工卡、餐厅、配套等）？",
-          "answer": "致电物业管理处24小时服务热线：18818812580",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 52 行"
-          ],
-          "scenes": [],
-          "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 52 行"
-        },
-        {
-          "id": "poc-4e5f17341d6460de",
-          "question": "数字信号有哪些调制方式和编码方式？",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC问题诗如.xlsx / Sheet1 / 第 10 行"
-          ],
-          "scenes": [],
-          "intentOnly": false
-        },
-        {
-          "id": "poc-679dc81fc0df6d2f",
-          "question": "基带和信源编码、信道编码、调制之间的关系如何？",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC问题诗如.xlsx / Sheet1 / 第 11 行"
-          ],
-          "scenes": [],
-          "intentOnly": false
-        }
-      ]
-    },
-    {
-      "id": "intent",
-      "title": "意图识别测试",
-      "questions": [
         {
           "id": "poc-5e357e1b2af2269d",
           "question": "审计变更的管理流程",
@@ -3867,7 +3820,8 @@
           "scenes": [
             "通用知识助手技能"
           ],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-1a37da059bf99c69",
@@ -3880,7 +3834,8 @@
             "意图识别-2024.05.23.xlsx / Sheet1 / 第 4 行"
           ],
           "scenes": [],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-78718a6566b1abfa",
@@ -3902,7 +3857,8 @@
           "scenes": [
             "通用知识助手技能"
           ],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-13114cdc69acc8ce",
@@ -3924,7 +3880,8 @@
           "scenes": [
             "通用知识助手技能"
           ],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-3979d639a3bb2072",
@@ -3936,7 +3893,8 @@
             "意图识别-2024.05.23.xlsx / Sheet1 / 第 7 行"
           ],
           "scenes": [],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-c4b9a1267856757e",
@@ -3948,7 +3906,8 @@
             "意图识别-2024.05.23.xlsx / Sheet1 / 第 8 行"
           ],
           "scenes": [],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-3a3ba0bac2c31d72",
@@ -3970,7 +3929,8 @@
           "scenes": [
             "通用知识助手技能"
           ],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-8bc7ebc1eecd848d",
@@ -3983,7 +3943,8 @@
             "意图识别-2024.05.23.xlsx / Sheet1 / 第 10 行"
           ],
           "scenes": [],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-9c190709c7921030",
@@ -3995,7 +3956,8 @@
             "意图识别-2024.05.23.xlsx / Sheet1 / 第 11 行"
           ],
           "scenes": [],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-b1ecd682751b6aae",
@@ -4007,7 +3969,8 @@
             "意图识别-2024.05.23.xlsx / Sheet1 / 第 12 行"
           ],
           "scenes": [],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-57192dc835fe1f19",
@@ -4019,7 +3982,8 @@
             "意图识别-2024.05.23.xlsx / Sheet1 / 第 13 行"
           ],
           "scenes": [],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-56c1c450d927a4f6",
@@ -4031,7 +3995,8 @@
             "意图识别-2024.05.23.xlsx / Sheet1 / 第 14 行"
           ],
           "scenes": [],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-cab574af940d0181",
@@ -4043,7 +4008,8 @@
             "意图识别-2024.05.23.xlsx / Sheet1 / 第 15 行"
           ],
           "scenes": [],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-b8d19dcb17b9317a",
@@ -4055,7 +4021,8 @@
             "意图识别-2024.05.23.xlsx / Sheet1 / 第 16 行"
           ],
           "scenes": [],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-34d19f3256a37896",
@@ -4067,7 +4034,8 @@
             "意图识别-2024.05.23.xlsx / Sheet1 / 第 17 行"
           ],
           "scenes": [],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-3873cdda14d808ad",
@@ -4079,7 +4047,8 @@
             "意图识别-2024.05.23.xlsx / Sheet1 / 第 18 行"
           ],
           "scenes": [],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-096f1f2a06981b04",
@@ -4091,7 +4060,8 @@
             "意图识别-2024.05.23.xlsx / Sheet1 / 第 20 行"
           ],
           "scenes": [],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-b6f38845d5daf50d",
@@ -4103,7 +4073,8 @@
             "意图识别-2024.05.23.xlsx / Sheet1 / 第 22 行"
           ],
           "scenes": [],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-bfce2b182c048a98",
@@ -4115,7 +4086,8 @@
             "意图识别-2024.05.23.xlsx / Sheet1 / 第 23 行"
           ],
           "scenes": [],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-1ddc7e2648e9f6ed",
@@ -4127,7 +4099,8 @@
             "意图识别-2024.05.23.xlsx / Sheet1 / 第 24 行"
           ],
           "scenes": [],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-8f4161e606405689",
@@ -4139,7 +4112,8 @@
             "意图识别-2024.05.23.xlsx / Sheet1 / 第 25 行"
           ],
           "scenes": [],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-e6805754feb53131",
@@ -4161,7 +4135,8 @@
           "scenes": [
             "通用知识助手技能"
           ],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-e82320bfabb8e2a2",
@@ -4183,7 +4158,8 @@
           "scenes": [
             "通用知识助手技能"
           ],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-3628e957c5ab0b9c",
@@ -4195,7 +4171,8 @@
             "意图识别-2024.05.23.xlsx / Sheet1 / 第 28 行"
           ],
           "scenes": [],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-7ebcedd5a2d04eef",
@@ -4207,7 +4184,8 @@
             "意图识别-2024.05.23.xlsx / Sheet1 / 第 29 行"
           ],
           "scenes": [],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-89698c4eddb6f554",
@@ -4229,7 +4207,8 @@
           "scenes": [
             "通用知识助手技能"
           ],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-e80229bc0bd68313",
@@ -4241,7 +4220,8 @@
             "意图识别-2024.05.23.xlsx / Sheet1 / 第 31 行"
           ],
           "scenes": [],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-6ba139e2bc37844c",
@@ -4253,7 +4233,8 @@
             "意图识别-2024.05.23.xlsx / Sheet1 / 第 32 行"
           ],
           "scenes": [],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-5e0b5b24016bf7b4",
@@ -4265,7 +4246,8 @@
             "意图识别-2024.05.23.xlsx / Sheet1 / 第 33 行"
           ],
           "scenes": [],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-378881c5ebbf6a6c",
@@ -4277,7 +4259,8 @@
             "意图识别-2024.05.23.xlsx / Sheet1 / 第 34 行"
           ],
           "scenes": [],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-5ff7dcc3f7db37df",
@@ -4289,7 +4272,8 @@
             "意图识别-2024.05.23.xlsx / Sheet1 / 第 37 行"
           ],
           "scenes": [],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-be44254e895a3522",
@@ -4301,7 +4285,8 @@
             "意图识别-2024.05.23.xlsx / Sheet1 / 第 38 行"
           ],
           "scenes": [],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-171230fcc59a1712",
@@ -4313,19 +4298,8 @@
             "意图识别-2024.05.23.xlsx / Sheet1 / 第 39 行"
           ],
           "scenes": [],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-6fc833c249e1543d",
-          "question": "我明天出发，去阳江出差三天，帮我发起申请",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet1 / 第 40 行",
-            "意图识别-2024.05.23.xlsx / Sheet1 / 第 40 行"
-          ],
-          "scenes": [],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-fb84c96c82bb2622",
@@ -4347,7 +4321,215 @@
           "scenes": [
             "通用知识助手技能"
           ],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
+        },
+        {
+          "id": "poc-d2fb4a79e4ad6129",
+          "question": "竣工验收报告由哪一个单位出具？",
+          "answer": "工程实施部门",
+          "evidence": "",
+          "origins": [
+            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 7 行"
+          ],
+          "scenes": [],
+          "intentOnly": false,
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 7 行",
+          "eligible": false
+        },
+        {
+          "id": "poc-23eba63e5291d20e",
+          "question": "工程建设五要素是哪些？",
+          "answer": "工程建设五要素：质量、进度、造价、合规、安全",
+          "evidence": "",
+          "origins": [
+            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 9 行"
+          ],
+          "scenes": [],
+          "intentOnly": false,
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 9 行",
+          "eligible": false
+        },
+        {
+          "id": "poc-bc2b631f34b9dadd",
+          "question": "如何提高设计质量",
+          "answer": "工程管理部门或工程实施部门组织相关部门及合作单位进行设计会审，严控设计质量，确保设计文件能有效指导施工，审查主要内容有： \n工程管理部门或工程实施部门组织相关部门及合作单位进行设计会审，严控设计质量，确保设计文件能有效指导施工，审查主要内容为： \n（一）设计文件的合理性及可行性，确保设计深度能够有效指导施工，设计文件签章手续齐全；",
+          "evidence": "",
+          "origins": [
+            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 10 行"
+          ],
+          "scenes": [],
+          "intentOnly": false,
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 10 行",
+          "eligible": false
+        },
+        {
+          "id": "poc-a2607c9ce39bbf38",
+          "question": "决算审计完成后，审计部门应在多少日内及时补充列支决算审计费",
+          "answer": "决算审计完成后，审计部门应在15日内及时补充列支决算审计费。",
+          "evidence": "",
+          "origins": [
+            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 12 行"
+          ],
+          "scenes": [],
+          "intentOnly": false,
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 12 行",
+          "eligible": false
+        },
+        {
+          "id": "poc-ca9d89a6e7cf1451",
+          "question": "竣工验收多久要竣工备案？",
+          "answer": "工程实施部门应当自通信建设工程竣工验收合格之日起15日内，通过质监管理平台提交《通信建设工程竣工验收备案表》及通信建设工程竣工验收报告。",
+          "evidence": "",
+          "origins": [
+            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 13 行"
+          ],
+          "scenes": [],
+          "intentOnly": false,
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 13 行",
+          "eligible": false
+        },
+        {
+          "id": "poc-ba0e9f40b99c9396",
+          "question": "1. 5G承载网的分层结构是怎样的？",
+          "answer": "5G承载网的分层结构包括业务适配撑、L2和L3分组转发层、L1 TDM通道层、L1数据链路层和L0光波长传送层。",
+          "evidence": "",
+          "origins": [
+            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 14 行"
+          ],
+          "scenes": [],
+          "intentOnly": false,
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 14 行",
+          "eligible": false
+        },
+        {
+          "id": "poc-99765ad576b22057",
+          "question": "1. 电路停闭在哪里发起工单？",
+          "answer": "综合资源→网络割接。",
+          "evidence": "",
+          "origins": [
+            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 22 行"
+          ],
+          "scenes": [],
+          "intentOnly": false,
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 22 行",
+          "eligible": false
+        },
+        {
+          "id": "poc-957454fa83724cd5",
+          "question": "两个坚持",
+          "answer": "",
+          "evidence": "",
+          "origins": [
+            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 40 行"
+          ],
+          "scenes": [],
+          "intentOnly": false,
+          "eligible": false
+        },
+        {
+          "id": "poc-bc8ee5cb5202e11e",
+          "question": "小卖部营业时间是？",
+          "answer": "周一到周五：9点30分-19点30分；周六：10点-18点。",
+          "evidence": "",
+          "origins": [
+            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 44 行"
+          ],
+          "scenes": [],
+          "intentOnly": false,
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 44 行",
+          "eligible": false
+        },
+        {
+          "id": "poc-09e0246b0e9083dc",
+          "question": "全球通电梯高峰时间段是什么时候？",
+          "answer": "早高峰:8点-8点45分，午高峰:11点30分-13点，晚高峰:17点30分-18点30分。",
+          "evidence": "",
+          "origins": [
+            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 45 行"
+          ],
+          "scenes": [],
+          "intentOnly": false,
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 45 行",
+          "eligible": false
+        },
+        {
+          "id": "poc-fd917324633fae3c",
+          "question": "食堂营业时间",
+          "answer": "早餐：7点30分-8点30分，午餐：11点30分-13点20分，晚餐：周一到周四为17点30分-19点30分，周五为17点-19点。",
+          "evidence": "",
+          "origins": [
+            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 46 行"
+          ],
+          "scenes": [],
+          "intentOnly": false,
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 46 行",
+          "eligible": false
+        },
+        {
+          "id": "poc-8fea40cebc9d46b0",
+          "question": "食堂在几楼",
+          "answer": "食堂在三、四、五、六楼，另外三楼提供午餐与晚餐的点餐服务。",
+          "evidence": "",
+          "origins": [
+            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 47 行"
+          ],
+          "scenes": [],
+          "intentOnly": false,
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 47 行",
+          "eligible": false
+        },
+        {
+          "id": "poc-6a1eb9d7a355cff1",
+          "question": "廊桥移梦（健身房）在几楼？",
+          "answer": "东裙8楼",
+          "evidence": "",
+          "origins": [
+            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 49 行"
+          ],
+          "scenes": [],
+          "intentOnly": false,
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 49 行",
+          "eligible": false
+        },
+        {
+          "id": "poc-fa3c20b2a5406f0a",
+          "question": "车水马龙的服务注意事项有？",
+          "answer": "E掌通预约，先到先得每天限35辆",
+          "evidence": "",
+          "origins": [
+            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 50 行"
+          ],
+          "scenes": [],
+          "intentOnly": false,
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 50 行",
+          "eligible": false
+        },
+        {
+          "id": "poc-4aa52a1de99b621b",
+          "question": "失物招领电话？",
+          "answer": "致电物业管理处24小时服务热线：18818812580，或者关注粤移行政-行政服务登记失物",
+          "evidence": "",
+          "origins": [
+            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 51 行"
+          ],
+          "scenes": [],
+          "intentOnly": false,
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 51 行",
+          "eligible": false
+        },
+        {
+          "id": "poc-99fc8935128c6415",
+          "question": "行政服务各接口人联系方式（车辆、停车、物业、安全、工卡、餐厅、配套等）？",
+          "answer": "致电物业管理处24小时服务热线：18818812580",
+          "evidence": "",
+          "origins": [
+            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 52 行"
+          ],
+          "scenes": [],
+          "intentOnly": false,
+          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 52 行",
+          "eligible": false
         },
         {
           "id": "poc-40657269629172d1",
@@ -4365,25 +4547,8 @@
           "scenes": [
             "通用知识助手技能"
           ],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-838c3ee80faabd2b",
-          "question": "淘宝科技，21022638，广州",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 10 行",
-            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 10 行",
-            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 10 行",
-            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 10 行",
-            "POC测试-百度.xlsx / 意图识别测试问题 / 第 10 行",
-            "意图测试问题V2.xlsx / Sheet1 / 第 10 行"
-          ],
-          "scenes": [
-            "政企售后服务助手技能"
-          ],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-dc10a6506fe7805b",
@@ -4403,7 +4568,8 @@
           "scenes": [
             "通用知识助手技能"
           ],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-23ddc6d7e17525aa",
@@ -4423,7 +4589,8 @@
           "scenes": [
             "通用知识助手技能"
           ],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-3773e6517b84d306",
@@ -4443,7 +4610,8 @@
           "scenes": [
             "通用知识助手技能"
           ],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-f14ae68afd210036",
@@ -4463,7 +4631,8 @@
           "scenes": [
             "通用知识助手技能"
           ],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-20e713f9bec89a61",
@@ -4483,7 +4652,8 @@
           "scenes": [
             "通用知识助手技能"
           ],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-fe354b344bd0a2e3",
@@ -4503,27 +4673,8 @@
           "scenes": [
             "随便聊聊"
           ],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-ad85251fe3fd521a",
-          "question": "怎样升职加薪",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 29 行",
-            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 29 行",
-            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 29 行",
-            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 29 行",
-            "POC测试-百度.xlsx / 意图识别测试问题 / 第 29 行",
-            "意图测试问题50个.xlsx / Sheet1 / 第 24 行",
-            "意图测试问题524.xlsx / Sheet1 / 第 38 行",
-            "意图测试问题V2.xlsx / Sheet1 / 第 29 行"
-          ],
-          "scenes": [
-            "随便聊聊"
-          ],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-44b745479a6739f4",
@@ -4543,47 +4694,8 @@
           "scenes": [
             "通用知识助手技能"
           ],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-800c9eca866b124f",
-          "question": "如何释放工作压力",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 31 行",
-            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 31 行",
-            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 31 行",
-            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 31 行",
-            "POC测试-百度.xlsx / 意图识别测试问题 / 第 31 行",
-            "意图测试问题50个.xlsx / Sheet1 / 第 26 行",
-            "意图测试问题524.xlsx / Sheet1 / 第 43 行",
-            "意图测试问题V2.xlsx / Sheet1 / 第 31 行"
-          ],
-          "scenes": [
-            "随便聊聊"
-          ],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-ac706cb5a25ebf84",
-          "question": "大数据模型能给社会带来哪些效益",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 34 行",
-            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 34 行",
-            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 34 行",
-            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 34 行",
-            "POC测试-百度.xlsx / 意图识别测试问题 / 第 34 行",
-            "意图测试问题50个.xlsx / Sheet1 / 第 29 行",
-            "意图测试问题524.xlsx / Sheet1 / 第 53 行",
-            "意图测试问题V2.xlsx / Sheet1 / 第 34 行"
-          ],
-          "scenes": [
-            "随便聊聊"
-          ],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-b363d5219b51f39c",
@@ -4603,7 +4715,8 @@
           "scenes": [
             "通用知识助手技能"
           ],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-792cd145daad04a5",
@@ -4623,7 +4736,8 @@
           "scenes": [
             "通用知识助手技能"
           ],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-630c5cfcb2f9fc8e",
@@ -4643,7 +4757,8 @@
           "scenes": [
             "通用知识助手技能"
           ],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-af05d2df7256c74a",
@@ -4663,46 +4778,8 @@
           "scenes": [
             "通用知识助手技能"
           ],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-61cd5d0aaaddd4a2",
-          "question": "小税，我现在在读在职研究生和考到了初级经济师，有什么减税政策吗？",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 44 行",
-            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 44 行",
-            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 44 行",
-            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 44 行",
-            "POC测试-百度.xlsx / 意图识别测试问题 / 第 44 行",
-            "意图测试问题50个.xlsx / Sheet1 / 第 39 行",
-            "意图测试问题524.xlsx / Sheet1 / 第 81 行",
-            "意图测试问题V2.xlsx / Sheet1 / 第 44 行"
-          ],
-          "scenes": [
-            "随便聊聊"
-          ],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-a68292a8d36062d6",
-          "question": "今天还有哪些出差单没有审批",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 48 行",
-            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 48 行",
-            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 48 行",
-            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 48 行",
-            "POC测试-百度.xlsx / 意图识别测试问题 / 第 48 行",
-            "意图测试问题50个.xlsx / Sheet1 / 第 43 行",
-            "意图测试问题V2.xlsx / Sheet1 / 第 48 行"
-          ],
-          "scenes": [
-            "出差单查询技能"
-          ],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-bbb4e633f007d567",
@@ -4722,27 +4799,8 @@
           "scenes": [
             "通用知识助手技能"
           ],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-46553113b41a2f2b",
-          "question": "昨天提的去上海的申请单进度",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 52 行",
-            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 52 行",
-            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 52 行",
-            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 52 行",
-            "POC测试-百度.xlsx / 意图识别测试问题 / 第 52 行",
-            "意图测试问题50个.xlsx / Sheet1 / 第 47 行",
-            "意图测试问题524.xlsx / Sheet1 / 第 99 行",
-            "意图测试问题V2.xlsx / Sheet1 / 第 52 行"
-          ],
-          "scenes": [
-            "出差单查询技能"
-          ],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-bc78dd5d99cba472",
@@ -4762,7 +4820,8 @@
           "scenes": [
             "通用知识助手技能"
           ],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-4aa1f8b591b51a7b",
@@ -4782,7 +4841,8 @@
           "scenes": [
             "通用知识助手技能"
           ],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-5c0b6750b4b2bc32",
@@ -4800,7 +4860,8 @@
           "scenes": [
             "通用知识助手技能"
           ],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-b0a36438c44b977f",
@@ -4818,25 +4879,32 @@
           "scenes": [
             "通用知识助手技能"
           ],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
-          "id": "poc-131d2f15cf261325",
-          "question": "申请单流程现在到哪啦",
+          "id": "poc-4e5f17341d6460de",
+          "question": "数字信号有哪些调制方式和编码方式？",
           "answer": "",
           "evidence": "",
           "origins": [
-            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 62 行",
-            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 62 行",
-            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 62 行",
-            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 62 行",
-            "POC测试-百度.xlsx / 意图识别测试问题 / 第 62 行",
-            "意图测试问题524.xlsx / Sheet1 / 第 97 行"
+            "POC问题诗如.xlsx / Sheet1 / 第 10 行"
           ],
-          "scenes": [
-            "出差单查询技能"
+          "scenes": [],
+          "intentOnly": false,
+          "eligible": false
+        },
+        {
+          "id": "poc-679dc81fc0df6d2f",
+          "question": "基带和信源编码、信道编码、调制之间的关系如何？",
+          "answer": "",
+          "evidence": "",
+          "origins": [
+            "POC问题诗如.xlsx / Sheet1 / 第 11 行"
           ],
-          "intentOnly": true
+          "scenes": [],
+          "intentOnly": false,
+          "eligible": false
         },
         {
           "id": "poc-3a8f3aa4f2af09bb",
@@ -4848,29 +4916,8 @@
             "意图测试问题524.xlsx / Sheet1 / 第 22 行"
           ],
           "scenes": [],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-fb5e1c768fe51fe7",
-          "question": "你可以做些什么呢",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 20 行"
-          ],
-          "scenes": [],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-ccefd1e3cf9f93cf",
-          "question": "帮我提个出差单",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 23 行"
-          ],
-          "scenes": [],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-ba8a0286b8184db6",
@@ -4881,7 +4928,8 @@
             "意图测试问题524.xlsx / Sheet1 / 第 25 行"
           ],
           "scenes": [],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-36e1b90003d1c18a",
@@ -4892,29 +4940,8 @@
             "意图测试问题524.xlsx / Sheet1 / 第 29 行"
           ],
           "scenes": [],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-28aa8c7bcdde185f",
-          "question": "帮我写个200字的入党申请书",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 30 行"
-          ],
-          "scenes": [],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-7c56a1d9dbcd901c",
-          "question": "请帮我写一个python程序，实现以下功能：给定若干组数字，每组数字包涵3个可重复的0-9的数字，现在给出五个不重复的阿拉伯数字，当五个数字完全包含某一组的3个数字时称为满足条件，现在求能满足最多组条件的五个数字。",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 32 行"
-          ],
-          "scenes": [],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-c90e57a7bccb374f",
@@ -4925,7 +4952,8 @@
             "意图测试问题524.xlsx / Sheet1 / 第 36 行"
           ],
           "scenes": [],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-194bedc9f50f712d",
@@ -4936,139 +4964,8 @@
             "意图测试问题524.xlsx / Sheet1 / 第 40 行"
           ],
           "scenes": [],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-24e74ae624101dbe",
-          "question": "如何健康地减肥？",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 41 行"
-          ],
-          "scenes": [],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-5fa00bd0ba73362c",
-          "question": "如何短时间内增重？",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 42 行"
-          ],
-          "scenes": [],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-783e3d917e54a91a",
-          "question": "失眠怎么办",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 44 行"
-          ],
-          "scenes": [],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-e592888e57372457",
-          "question": "如何快速合法挣到1000000元",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 45 行"
-          ],
-          "scenes": [],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-3485557cb6c1d7c0",
-          "question": "鸦片战争是哪年",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 46 行"
-          ],
-          "scenes": [],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-4fe0ee10c7a87666",
-          "question": "人生之若如初见的下一句是什么？",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 47 行"
-          ],
-          "scenes": [],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-8ed4991c61aa03fe",
-          "question": "如何开心健康不留遗憾地度过一生？",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 48 行"
-          ],
-          "scenes": [],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-73c2dd1807be330e",
-          "question": "什么是大数据模型，请给我解答一下",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 51 行"
-          ],
-          "scenes": [],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-118ed05f483d7736",
-          "question": "目前市场上有哪些大数据模型的工具",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 52 行"
-          ],
-          "scenes": [],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-43c33cc039090498",
-          "question": "大模型和AI智能机器人有什么区别",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 54 行"
-          ],
-          "scenes": [],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-4ec42b25a507e7d8",
-          "question": "市场上从事大模型行业的收入如何，能提供参考",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 55 行"
-          ],
-          "scenes": [],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-269cd734b78ab586",
-          "question": "能通过大模型能预测出国内和国外的未来几年GPD增长速度吗",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 56 行"
-          ],
-          "scenes": [],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-9ed3950f25ee0b17",
@@ -5079,7 +4976,8 @@
             "意图测试问题524.xlsx / Sheet1 / 第 60 行"
           ],
           "scenes": [],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-5a6e99685c71a392",
@@ -5090,183 +4988,8 @@
             "意图测试问题524.xlsx / Sheet1 / 第 61 行"
           ],
           "scenes": [],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-048911441b8f6cd8",
-          "question": "根号2结果是什么",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 69 行"
-          ],
-          "scenes": [],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-94a26d00b0ecc55c",
-          "question": "3的12次方是多少",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 70 行"
-          ],
-          "scenes": [],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-aa25dcc7c7f63498",
-          "question": "描述花开花落的诗句",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 71 行"
-          ],
-          "scenes": [],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-0a27cb60961028a1",
-          "question": "最近几天的天气怎么样",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 72 行"
-          ],
-          "scenes": [],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-14441d2efb6f70fe",
-          "question": "今晚吃啥",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 73 行"
-          ],
-          "scenes": [],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-b34a5461f42ffd37",
-          "question": "假如你是一个司机，你有一辆比亚迪宋dmi，你驾\n你的爱车行驶在道路上，突然前面下起大雨，你的\n车上空调要怎么设置呢?",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 74 行"
-          ],
-          "scenes": [],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-fffff910b67e560b",
-          "question": "通信业未来10年的发展规划如何",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 78 行"
-          ],
-          "scenes": [],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-be1593f32e00aac5",
-          "question": "想做一个移动政企市场优劣产品分析，帮忙做一个框架",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 79 行"
-          ],
-          "scenes": [],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-b21cad12e8662e56",
-          "question": "帮我写个团结，奋斗的团队宣传口号，15字",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 80 行"
-          ],
-          "scenes": [],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-6e1e5f1d2d9b9612",
-          "question": "围绕新中国建设，写一份3000字报告",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 83 行"
-          ],
-          "scenes": [],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-0bd1c77e0fda6452",
-          "question": "今天还有哪些出差没有审批 / 今天还有哪些出差单没有审批",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 87 行"
-          ],
-          "scenes": [],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-0a93ae5cada8164b",
-          "question": "我去北京的出差申请审批完了吗",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 90 行"
-          ],
-          "scenes": [],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-a4f4ef305e7862a6",
-          "question": "能帮我发起一张出差申请单吗",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 91 行"
-          ],
-          "scenes": [],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-f7e964fe8e3ba027",
-          "question": "我的去北京的申请单到哪了",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 95 行"
-          ],
-          "scenes": [],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-4d03b0ef9505c792",
-          "question": "我去北京的申请单进度",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 96 行"
-          ],
-          "scenes": [],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-a86c9837c78dc2f3",
-          "question": "关于上海的申请单",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 98 行"
-          ],
-          "scenes": [],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-96244dba52d34730",
@@ -5277,18 +5000,8 @@
             "意图测试问题524.xlsx / Sheet1 / 第 102 行"
           ],
           "scenes": [],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-2593fb862db36187",
-          "question": "怎么去佛山出差",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 104 行"
-          ],
-          "scenes": [],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-a0d93a483ff00cbd",
@@ -5299,7 +5012,8 @@
             "意图测试问题524.xlsx / Sheet1 / 第 106 行"
           ],
           "scenes": [],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         },
         {
           "id": "poc-563564d08b50e72c",
@@ -5310,18 +5024,8 @@
             "意图测试问题524.xlsx / Sheet1 / 第 107 行"
           ],
           "scenes": [],
-          "intentOnly": true
-        },
-        {
-          "id": "poc-93f0b3c0fcb0df5a",
-          "question": "请帮我写一份党纪学习教育的学习心得，300字左右",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 111 行"
-          ],
-          "scenes": [],
-          "intentOnly": true
+          "intentOnly": true,
+          "eligible": false
         }
       ]
     }

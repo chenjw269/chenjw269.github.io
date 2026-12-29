@@ -310,7 +310,7 @@
       ...(question.embeddedFigure ? [chip('插图','warn')] : []),
       ...(!question.answer ? [chip('缺答案','warn')] : []),
       ...(!question.evidence ? [chip('缺来源','warn')] : []),
-      ...(question.evidenceStatus ? [chip(question.evidenceStatus, 'warn')] : []),
+      ...(question.evidenceStatus ? [chip(question.evidenceStatus + ' · 不计分', 'warn')] : []),
       chevron()
     );
     const body = el('div', 'eval-q-body');
@@ -391,7 +391,7 @@
     byId('evalNoResults').hidden = shown !== 0;
     byId('evalSearchCount').textContent = query
       ? `找到 ${shown} / ${state.questions.length} 道题`
-      : `共 ${state.questions.length} 道题`;
+      : isPoc ? `共 ${state.questions.length} 题，${state.catalog.eligibleCount} 题可评测` : `共 ${state.questions.length} 道题`;
     if (!isPoc && firstVisible && !visibleDocs.has(state.previewDocId)) {
       state.previewDocId = firstVisible;
       state.previewPage = 0;
