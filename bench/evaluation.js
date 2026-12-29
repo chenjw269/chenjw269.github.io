@@ -254,18 +254,14 @@
 
   function renderSummary() {
     const catalog=state.catalog;
-    const hard=state.questions.filter(q=>q.hard).length;
     const n=state.questions.length;
     byId('evalUpdated').textContent='题目更新于 '+catalog.date;
     byId('evalCatalogTitle').textContent=displayTitle(catalog.title);
     byId('evalCatalogCount').textContent=String(n);
     byId('evalRunsCount').textContent=state.data?String(n):'0';
-    byId('evalStatus').textContent=state.data?'检索评测 · '+state.data.date+' · '+state.data.model:'暂无匹配的检索结果';
-    byId('evalStatus').classList.toggle('ready',!!state.data);
-    byId('evalHard').textContent='仅看困难题 · '+hard;
     const stats=byId('evalStats');
     stats.replaceChildren();
-    for (const [value,label] of [[n,'题目'],[catalog.documents.length,'来源文档'],[hard,'困难插图题'],
+    for (const [value,label] of [[n,'题目'],[catalog.documents.length,'来源文档'],
         [state.data?Object.keys(state.data.results).length:0,'已测题目']]) {
       const item=el('div','eval-stat');
       item.append(el('strong','',String(value)),el('span','',label));
@@ -328,21 +324,20 @@
     let firstVisible = '';
 
     for (const doc of state.catalog.documents) {
-      const hard = byId('evalHard').getAttribute('aria-pressed')==='true';
-      const questions=doc.questions.filter(q=>(!hard || q.hard) && (!query || questionMatches(doc,q,query)));
+      const questions = query ? doc.questions.filter(q => questionMatches(doc, q, query)) : doc.questions;
       if (!questions.length) continue;
       shown += questions.length;
       visibleDocs.add(doc.id);
       if (!firstVisible) {
         firstVisible=doc.id;
-        if(query || hard) showDoc(doc.id,questions[0].pages[0]);
+        if(query) showDoc(doc.id,questions[0].pages[0]);
       }
 
       const wrapper = el('section', 'eval-doc');
       const card = el('details', 'eval-doc-card');
-      card.open = !!query || hard || state.openDocs.has(doc.id);
+      card.open = !!query || state.openDocs.has(doc.id);
       card.addEventListener('toggle', () => {
-        if (query || hard || !card.isConnected) return;
+        if (query || !card.isConnected) return;
         if (card.open) state.openDocs.add(doc.id);
         else state.openDocs.delete(doc.id);
       });
@@ -683,11 +678,6 @@
       event.preventDefault();
       selectTab(next === 0 ? 'catalog' : 'runs', true);
     });
-    byId('evalHard').onclick=event=>{
-      const b=event.currentTarget;
-      b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));
-      renderCatalog();
-    };
     byId('evalSearch').addEventListener('input', renderCatalog);
     byId('evalPreviewImage').addEventListener('click', () => byId('evalPreviewOpen').click());
     byId('evalPreviewPrev').onclick = () => setPreviewPage(state.previewPage - 1);
