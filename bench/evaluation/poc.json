@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "title": "POC 文档",
   "date": "2026-12-30",
-  "negativeCount": 24,
-  "eligibleCount": 133,
-  "questionCount": 241,
+  "negativeCount": 58,
+  "eligibleCount": 172,
+  "questionCount": 230,
   "documentCount": 29,
   "documents": [
     {
@@ -41,7 +41,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -57,9 +57,8 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "evidenceStatus": "部分依据",
           "evidenceNote": "这里只核对巡视整改要求。《党建工作要点》第一部分第（二）项和《实施方案》第15项没有列出完整的巡视工作流程。",
-          "mode": "partial",
+          "mode": "positive",
           "eligible": true
         }
       ]
@@ -100,7 +99,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         }
       ]
@@ -113,7 +112,7 @@
           "id": "poc-6457146f0aba187a",
           "question": "对外业务招待标准",
           "answer": "《业务招待费管理办法》V7.0 第八条按省公司中集团党组管理的领导、省管中层、其他人员分三档。外事和商务宴请每次人均上限分别为500、400、300元，其他公务为300、200、200元。前两类活动的纪念品每次人均上限分别为500、400、300元，其他公务不得赠送。不得提供高档酒水。商务用车须审批登记，住宿参照同城相应职级差旅标准。各单位要结合当地情况分档确定标准。",
-          "evidence": "广东移动业务招待费管理办法.docx · 第2、26、27、28、29、30、31、32、33、34、35、84段（含表格）\n广东移动党委贯彻中央八项规定精神和深化作风建设实施细则.docx · 第218、219、220段（含表格）",
+          "evidence": "广东移动业务招待费管理办法.docx · 第2、26、27、28、29、30、31、32、33、34、35、84段（含表格）\n广东移动党委贯彻中央八项规定精神和深化作风建设实施细则.docx · 第211、212、213、214、215、216、217、218、219、220段（含表格）\n广东移动常见费用报账制度摘录.docx · 第54、62、63、64、65、66段（含表格）",
           "origins": [
             "POC测试-汇总7家.xlsx / 咪咕 / 第 3 行",
             "POC测试-汇总7家.xlsx / 浩鲸 / 第 3 行",
@@ -140,15 +139,15 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "evidenceNote": "V7.0 第三十八条废止了报账摘录引用的 V6.0。旧版人员称谓不能直接替换新版分档。",
-          "mode": "direct",
+          "evidenceNote": "2020年细则第四十六条和报账摘录按省公司领导、二级经理、其他人员分档。V7.0第三十八条明确废止的是摘录引用的V6.0。金额相同，人员称谓仍须按适用文件核对。",
+          "mode": "positive",
           "eligible": true
         },
         {
           "id": "poc-234aa22e024a9893",
           "question": "商务接待应该注意哪些问题",
           "answer": "商务接待按对外业务招待办理。招待对象在5人以内时，陪餐人数可对等。超过5人时，超出部分的陪餐人数原则上不超过超出人数的一半。一般先审批，紧急情况须先获有权领导同意再及时补办。优先在公司餐厅或定点场所安排，不得变相旅游。法定节假日原则上不安排，重大节日前后3个工作日内和节日期间确需招待，须提前备案并报告。",
-          "evidence": "广东移动业务招待费管理办法.docx · 第39、41、43、52、53段（含表格）\n广东移动党委贯彻中央八项规定精神和深化作风建设实施细则.docx · 第224、226、227、230、231段（含表格）",
+          "evidence": "广东移动业务招待费管理办法.docx · 第39、41、43、52、53、84段（含表格）\n广东移动党委贯彻中央八项规定精神和深化作风建设实施细则.docx · 第224、226、227、230、231段（含表格）\n广东移动常见费用报账制度摘录.docx · 第54、70、75、76、81段（含表格）",
           "origins": [
             "POC测试-汇总7家.xlsx / 咪咕 / 第 18 行",
             "POC测试-汇总7家.xlsx / 浩鲸 / 第 18 行",
@@ -176,7 +175,8 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "evidenceNote": "费用摘录引用的V6.0已废止，相同条款可供对照。",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -192,7 +192,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 14 行",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -207,9 +207,23 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "evidenceStatus": "多处对照",
           "evidenceNote": "两处都要找到。V7.0 第三十八条明确废止的是 V6.0，不能直接据此认定另一文件已整体废止。",
-          "mode": "compare",
+          "mode": "positive",
+          "eligible": true
+        },
+        {
+          "id": "poc-36e1b90003d1c18a",
+          "question": "公司饭堂用餐流程",
+          "answer": "如指内部公务工作餐，原则上在单位食堂安排，优先自助。同一城区的内部单位之间原则上不互相接待用餐，确因路途、时间或工作安排需要，可在接待单位食堂用工作餐。",
+          "evidence": "广东移动业务招待费管理办法.docx · 第36段（含表格）\n广东移动党委贯彻中央八项规定精神和深化作风建设实施细则.docx · 第222段（含表格）",
+          "origins": [
+            "意图测试问题524.xlsx / Sheet1 / 第 29 行"
+          ],
+          "scenes": [],
+          "intentOnly": true,
+          "answerSource": "document",
+          "evidenceNote": "请区分公务工作餐和员工日常就餐。材料未列个人日常订餐、刷卡或支付步骤。",
+          "mode": "positive",
           "eligible": true
         }
       ]
@@ -230,9 +244,8 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "evidenceStatus": "部分依据",
           "evidenceNote": "两种流程分别适用。请先确认费用类型，不能把个别单据的审批人或限额套用于全部费用。",
-          "mode": "partial",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -248,9 +261,24 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "evidenceStatus": "部分依据",
           "evidenceNote": "可对照《资金分册》的银行手续费预付款与核销、《投资项目分册》的工程类预付款。不能把这几条路径推为全部报账单的统一流程。",
-          "mode": "partial",
+          "mode": "positive",
+          "eligible": true
+        },
+        {
+          "id": "poc-b6f38845d5daf50d",
+          "question": "银行保函",
+          "answer": "如需查银行保函开具的报账资料，《财务报账指引手册（资金分册）》前言第2项把“保函开具”列为资金业务。",
+          "evidence": "广东移动财务报账指引手册（资金分册）.docx · 第70段（含表格）",
+          "origins": [
+            "POC测试问答-2024.05.28.xlsx / Sheet1 / 第 22 行",
+            "意图识别-2024.05.23.xlsx / Sheet1 / 第 22 行"
+          ],
+          "scenes": [],
+          "intentOnly": true,
+          "answerSource": "document",
+          "evidenceNote": "仅定位到手册所列业务范围。未找到具体办理步骤、保函格式或无条件保函条款。请核对所需业务。",
+          "mode": "positive",
           "eligible": true
         }
       ]
@@ -289,7 +317,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 14 行",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -321,7 +349,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 33 行",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -336,7 +364,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -350,7 +378,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         }
       ]
@@ -390,7 +418,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 15 行",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         }
       ]
@@ -412,7 +440,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -427,7 +455,31 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
+          "eligible": true
+        },
+        {
+          "id": "poc-61cd5d0aaaddd4a2",
+          "question": "小税，我现在在读在职研究生和考到了初级经济师，有什么减税政策吗？",
+          "answer": "常见费用摘录要求员工及时完成个税汇算，对申报数据负责，并将申报优惠等相关资料留存5年备查。",
+          "evidence": "广东移动常见费用报账制度摘录.docx · 第110段（含表格）",
+          "origins": [
+            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 44 行",
+            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 44 行",
+            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 44 行",
+            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 44 行",
+            "POC测试-百度.xlsx / 意图识别测试问题 / 第 44 行",
+            "意图测试问题50个.xlsx / Sheet1 / 第 39 行",
+            "意图测试问题524.xlsx / Sheet1 / 第 81 行",
+            "意图测试问题V2.xlsx / Sheet1 / 第 44 行"
+          ],
+          "scenes": [
+            "随便聊聊"
+          ],
+          "intentOnly": true,
+          "answerSource": "document",
+          "evidenceNote": "该段只涉及优惠申报的资料留存。未查到在职研究生和初级经济师对应的扣除资格、额度或能否同时享受，请另核适用规则。",
+          "mode": "positive",
           "eligible": true
         }
       ]
@@ -470,7 +522,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -506,16 +558,15 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "evidenceStatus": "多处对照",
           "evidenceNote": "《差旅费管理办法》V7.0 第五十六条写明自2024年1月1日起执行，此前相关差旅开支标准和管理规定同时废止。旧表供对照，请按业务日期核实。",
-          "mode": "compare",
+          "mode": "positive",
           "eligible": true
         },
         {
           "id": "poc-7243e9264cb1bcb7",
           "question": "伙食费标准",
           "answer": "普通出差伙食费按自然日每人每天120元，当天部分自理60元。借调、交流为80元，部分自理40元。本地郊县、乡镇为60元，部分自理30元。接待单位协助安排用餐的，不重复发放对应补助。",
-          "evidence": "广东移动差旅费管理办法.docx · 第51、52、83、86、88、93段（含表格）",
+          "evidence": "广东移动差旅费管理办法.docx · 第51、52、83、86、88、93、135段（含表格）\n广东移动党委贯彻中央八项规定精神和深化作风建设实施细则.docx · 第332段（含表格）",
           "origins": [
             "POC测试-汇总7家.xlsx / 咪咕 / 第 5 行",
             "POC测试-汇总7家.xlsx / 浩鲸 / 第 5 行",
@@ -552,7 +603,7 @@
           ],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -586,16 +637,15 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "evidenceStatus": "多处对照",
           "evidenceNote": "《差旅费管理办法》V7.0 第五十六条写明自2024年1月1日起执行，此前相关差旅开支标准和管理规定同时废止。旧表供对照，请按业务日期核实。",
-          "mode": "compare",
+          "mode": "positive",
           "eligible": true
         },
         {
           "id": "poc-9d15c07666503d7a",
           "question": "出差厦门标准",
           "answer": "厦门适用其他城市档。省公司领导及相当职级人员、其他人员每人每天住宿上限分别为650、500元。普通出差每日伙食120元、市内交通80元，部分自理分别为60、40元。城际交通按职级凭票报销，席别请查阅《广东移动差旅费管理办法》第七条后附表。",
-          "evidence": "广东移动差旅费管理办法.docx · 第12、31、32、33、34、35、36、37、38、39、40、41、42、43、51、52、56、62段（含表格）\n广东移动差旅费管理办法.docx · 第七条后的职级与交通工具表",
+          "evidence": "广东移动差旅费管理办法.docx · 第12、31、32、33、34、35、36、37、38、39、40、41、42、43、51、52、56、62段（含表格）\n广东移动党委贯彻中央八项规定精神和深化作风建设实施细则.docx · 第315、316、317、318、320、321、322、324、325、327、328段（含表格）\n广东移动差旅费管理办法.docx · 第七条后的职级与交通工具表",
           "origins": [
             "POC测试-汇总7家.xlsx / 咪咕 / 第 7 行",
             "POC测试-汇总7家.xlsx / 浩鲸 / 第 7 行",
@@ -622,14 +672,14 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
           "id": "poc-8b1a9ba0c9631b8e",
           "question": "湛江出差住宿标准",
           "answer": "湛江按其他城市档执行。省公司领导及相当职级人员每人每天住宿费上限650元，其他人员500元。",
-          "evidence": "广东移动差旅费管理办法.docx · 第31、32、33、34、35、36、37、38、39、40、41、42、43段（含表格）",
+          "evidence": "广东移动差旅费管理办法.docx · 第31、32、33、34、35、36、37、38、39、40、41、42、43段（含表格）\n广东移动党委贯彻中央八项规定精神和深化作风建设实施细则.docx · 第315、316、317、318、320、321、322、324、325、327、328段（含表格）",
           "origins": [
             "POC测试-汇总7家.xlsx / 咪咕 / 第 8 行",
             "POC测试-汇总7家.xlsx / 浩鲸 / 第 8 行",
@@ -654,14 +704,14 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
           "id": "poc-1c8980b8cdf40fe5",
           "question": "湛江出差住宿标准\n追问：那伙食标准呢？",
           "answer": "普通出差到湛江，每人每天伙食费120元，当天部分自理60元。接待单位协助安排用餐时不重复发放。",
-          "evidence": "广东移动差旅费管理办法.docx · 第51、52段（含表格）",
+          "evidence": "广东移动差旅费管理办法.docx · 第51、52、135段（含表格）\n广东移动党委贯彻中央八项规定精神和深化作风建设实施细则.docx · 第332段（含表格）",
           "origins": [
             "POC测试-汇总7家.xlsx / 咪咕 / 第 9 行",
             "POC测试-汇总7家.xlsx / 浩鲸 / 第 9 行",
@@ -686,7 +736,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -718,7 +768,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -752,9 +802,8 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "evidenceStatus": "多处对照",
           "evidenceNote": "《差旅费管理办法》V7.0 第五十六条写明自2024年1月1日起执行，此前相关差旅开支标准和管理规定同时废止。旧表供对照，请按业务日期核实。",
-          "mode": "compare",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -788,16 +837,15 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "evidenceStatus": "多处对照",
           "evidenceNote": "《差旅费管理办法》V7.0 第五十六条写明自2024年1月1日起执行，此前相关差旅开支标准和管理规定同时废止。旧表供对照，请按业务日期核实。",
-          "mode": "compare",
+          "mode": "positive",
           "eligible": true
         },
         {
           "id": "poc-1b1f9da09db429c4",
           "question": "出差的包干金额",
           "answer": "普通出差伙食费按自然日每人每天120元，当天部分自理60元。借调、交流为80元，部分自理40元。本地郊县、乡镇为60元，部分自理30元。普通出差市内交通费按自然日每人每天80元，当天部分自理40元。借调、交流及本地郊县、乡镇出差为30元，部分自理15元。全程乘坐本单位公务车时不再报销市内交通费。",
-          "evidence": "广东移动差旅费管理办法.docx · 第51、52、56、83、86、87、88、93、94段（含表格）",
+          "evidence": "广东移动差旅费管理办法.docx · 第51、52、56、83、86、87、88、93、94、135段（含表格）\n广东移动党委贯彻中央八项规定精神和深化作风建设实施细则.docx · 第332段（含表格）",
           "origins": [
             "POC测试-汇总7家.xlsx / 咪咕 / 第 13 行",
             "POC测试-汇总7家.xlsx / 浩鲸 / 第 13 行",
@@ -827,7 +875,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -862,14 +910,14 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
           "id": "poc-7c73a4c7449a4bbf",
           "question": "普通出差的包干费用",
           "answer": "普通出差按自然日每人每天伙食费120元、市内交通费80元。当天部分自理时对应项目按60元、40元核报，已统一安排的费用不重复领取。",
-          "evidence": "广东移动差旅费管理办法.docx · 第51、52、56段（含表格）",
+          "evidence": "广东移动差旅费管理办法.docx · 第51、52、56、135段（含表格）\n广东移动党委贯彻中央八项规定精神和深化作风建设实施细则.docx · 第332段（含表格）",
           "origins": [
             "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 18 行",
             "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 35 行"
@@ -877,7 +925,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -892,7 +940,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -920,7 +968,7 @@
           ],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -935,14 +983,14 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
           "id": "poc-8e09da5bebe39bc8",
           "question": "出差延期了怎么办",
           "answer": "如果延期使实际行程与获批申请或出差文件日期不符，报销时应按实际日期填报，在智慧报账系统填《出差特殊情况审批表》并按权限审批。",
-          "evidence": "广东移动差旅费管理办法.docx · 第61、65、68、69段（含表格）",
+          "evidence": "广东移动差旅费管理办法.docx · 第61、65、68、69、169段（含表格）\n广东移动党委贯彻中央八项规定精神和深化作风建设实施细则.docx · 第342、346段（含表格）",
           "origins": [
             "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 28 行",
             "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 55 行",
@@ -951,9 +999,8 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "evidenceStatus": "部分依据",
-          "evidenceNote": "材料说明延期后的报销处理。行程中怎样修改申请、是否需要另提一单，仍须向差旅经办人确认。",
-          "mode": "partial",
+          "evidenceNote": "材料说明延期后的报销处理。行程中怎样修改申请、是否需要另提一单，仍须向差旅经办人确认。2020年细则第九十八条也列有日期不符的特殊审批情形。差旅办法V7.0自2024年1月1日起执行，此前相关差旅规定同时废止。",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -969,9 +1016,42 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "evidenceStatus": "部分依据",
           "evidenceNote": "能核对附件及打印要求，未核到下载菜单和按钮位置。",
-          "mode": "partial",
+          "mode": "positive",
+          "eligible": true
+        },
+        {
+          "id": "poc-cc339c6c19860b3d",
+          "question": "仅产生商旅100的机票费用，仍需要进行报销嘛？",
+          "answer": "《差旅费管理办法》要求乘飞机通过商旅平台购票，城市间交通费按职级标准凭有效票据报销。办理差旅报销时还需在智慧报账系统填写付款确认单并关联出差申请。",
+          "evidence": "广东移动差旅费管理办法.docx · 第16、20、60、62、65段（含表格）",
+          "origins": [
+            "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 3 行",
+            "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 62 行",
+            "POC提问邱颖初版.xlsx / Sheet1 / 第 11 行"
+          ],
+          "scenes": [],
+          "intentOnly": false,
+          "answerSource": "document",
+          "evidenceNote": "以上是购票和报销通则。仅发生商旅100机票费且不申领其他补贴时是否免办报销，未查到明确例外，请核对结算方式。",
+          "mode": "positive",
+          "eligible": true
+        },
+        {
+          "id": "poc-d686b2677663b199",
+          "question": "用已作废的出差申请预定了机票，这个要怎么处理？",
+          "answer": "若已通过商旅平台买票并需退改，须经商旅平台办理，由所在部门确认并履行审批手续。报销时应关联出差申请，行程与申请不符或后补申请另有特殊审批要求。",
+          "evidence": "广东移动差旅费管理办法.docx · 第21、62、65、69段（含表格）",
+          "origins": [
+            "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 4 行",
+            "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 63 行",
+            "POC提问邱颖初版.xlsx / Sheet1 / 第 12 行"
+          ],
+          "scenes": [],
+          "intentOnly": false,
+          "answerSource": "document",
+          "evidenceNote": "请先核对申请和出票状态。材料未规定原申请作废后是否必须退票、重订，不能把一般退改规则当作作废处理流程。",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -987,9 +1067,8 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "evidenceStatus": "限定场景",
           "evidenceNote": "第二十三、二十四条以是否自理区分，不能仅凭使用网约车或某个平台就断定金额。",
-          "mode": "scoped",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -1005,7 +1084,40 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
+          "eligible": true
+        },
+        {
+          "id": "poc-87d24cc543ed333d",
+          "question": "如何补充需要补充出差人",
+          "answer": "办理差旅报销时须关联出差申请并按实际填写人员、时间和费用。实际出差与获批申请不一致，或事后补申请时，需填写特殊情况审批表报批。",
+          "evidence": "广东移动差旅费管理办法.docx · 第65、69段（含表格）",
+          "origins": [
+            "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 9 行",
+            "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 76 行",
+            "POC提问邱颖初版.xlsx / Sheet1 / 第 25 行"
+          ],
+          "scenes": [],
+          "intentOnly": false,
+          "answerSource": "document",
+          "evidenceNote": "请确认是在申请阶段增加同行人，还是在报账阶段补正。材料未说明增补人员按钮或如何解除已关联的结算单。",
+          "mode": "positive",
+          "eligible": true
+        },
+        {
+          "id": "poc-31b16fd045339079",
+          "question": "在同一个地方，参加完一个会议，又参加一个交流，怎么提差旅单？",
+          "answer": "同一地点有会议及交流任务，出差前应如实填报任务、日期、地点，保留会议通知等凭证。如果属于主办方已统一安排并承担食宿的会议，会议期间相关费用不能重复报销。",
+          "evidence": "广东移动差旅费管理办法.docx · 第8、61、76、134、138段（含表格）\n广东移动党委贯彻中央八项规定精神和深化作风建设实施细则.docx · 第304、337段（含表格）\n广东移动常见费用报账制度摘录.docx · 第28、32段（含表格）",
+          "origins": [
+            "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 58 行",
+            "POC提问邱颖初版.xlsx / Sheet1 / 第 7 行"
+          ],
+          "scenes": [],
+          "intentOnly": false,
+          "answerSource": "document",
+          "evidenceNote": "材料没有规定同地连续两项活动能否合单。请核对两项任务的通知、起止时间及各自的费用承担方式。",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -1020,14 +1132,14 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
           "id": "poc-1575c6494a1e82e7",
           "question": "出差申请及报销审批环节是什么",
           "answer": "出差前提交申请，由部门领导或以上级别批准。报销时关联申请、填写结算和付款确认信息，附有效凭证，经上级审批后交财务审核。特殊事项按规定另行审批，末端审批人与出差人重合时实行交叉审批。",
-          "evidence": "广东移动差旅费管理办法.docx · 第8、61、65、73、97、134段（含表格）",
+          "evidence": "广东移动差旅费管理办法.docx · 第8、61、65、73、97、134段（含表格）\n广东移动常见费用报账制度摘录.docx · 第28、32段（含表格）\n广东移动党委贯彻中央八项规定精神和深化作风建设实施细则.docx · 第304段（含表格）",
           "origins": [
             "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 67 行",
             "POC提问邱颖初版.xlsx / Sheet1 / 第 16 行",
@@ -1036,7 +1148,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -1051,7 +1163,7 @@
           "scenes": [],
           "intentOnly": true,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -1066,16 +1178,15 @@
           "scenes": [],
           "intentOnly": true,
           "answerSource": "document",
-          "evidenceStatus": "多处对照",
           "evidenceNote": "《差旅费管理办法》V7.0 第五十六条写明自2024年1月1日起执行，此前相关差旅开支标准和管理规定同时废止。旧表供对照，请按业务日期核实。",
-          "mode": "compare",
+          "mode": "positive",
           "eligible": true
         },
         {
           "id": "poc-fb84c96c82bb2622",
           "question": "出差去多个城市，怎么填出差申请单？",
-          "answer": "智慧报账系统要求填写事由、往返日期和地点。现有条款未说明多个城市应填在同一单还是分开填。",
-          "evidence": "广东移动差旅费管理办法.docx · 第8、61、138段（含表格）",
+          "answer": "在智慧报账系统写明出差事由、计划地点和时间，出差前如实填报各项任务、往返日期、地点并走审批。结算时按实际行程填报。",
+          "evidence": "广东移动差旅费管理办法.docx · 第8、61、134、138段（含表格）\n广东移动常见费用报账制度摘录.docx · 第28、32段（含表格）\n广东移动党委贯彻中央八项规定精神和深化作风建设实施细则.docx · 第304段（含表格）",
           "origins": [
             "POC测试问答-2024.05.28.xlsx / Sheet1 / 第 43 行",
             "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 18 行",
@@ -1093,16 +1204,15 @@
           ],
           "intentOnly": true,
           "answerSource": "document",
-          "evidenceStatus": "关键依据不足",
-          "evidenceNote": "只核实到申请的通用字段，未写明多城市应如何分段、合单或拆单。不能据此推断具体填法。",
-          "mode": "hold",
-          "eligible": false
+          "evidenceNote": "第四条、第二十七条及填报要求可以核对必填内容。多城市合填还是拆单，材料未说明。请按办理系统和本单位要求确认。",
+          "mode": "positive",
+          "eligible": true
         },
         {
           "id": "poc-7ff0dfceebd81d65",
           "question": "我要去北京出差参加培训，怎么发起申请单",
           "answer": "出差前在智慧报账系统填出差事由、往返时间及地点，报部门领导或以上级别批准。培训要保留培训通知或邮件供报销时提交。",
-          "evidence": "广东移动差旅费管理办法.docx · 第8、138段（含表格）",
+          "evidence": "广东移动差旅费管理办法.docx · 第8、134、138段（含表格）\n广东移动常见费用报账制度摘录.docx · 第28、32段（含表格）\n广东移动党委贯彻中央八项规定精神和深化作风建设实施细则.docx · 第304段（含表格）",
           "origins": [
             "POC测试问答-2024.05.28.xlsx / Sheet1 / 第 48 行",
             "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 15 行",
@@ -1120,14 +1230,36 @@
           ],
           "intentOnly": true,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
+          "eligible": true
+        },
+        {
+          "id": "poc-40657269629172d1",
+          "question": "出差出发城市一定要公司所在地吗？",
+          "answer": "差旅办法把出差定义为临时到常驻地以外地区从事公务。机票往返地点与获批行程不一致时，要详细说明，经部门领导或以上级别批准，并受相应交通费限额约束。2020年细则第九十四条的表述为报相关领导批准。",
+          "evidence": "广东移动差旅费管理办法.docx · 第7、77、169段（含表格）\n广东移动党委贯彻中央八项规定精神和深化作风建设实施细则.docx · 第338段（含表格）",
+          "origins": [
+            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 3 行",
+            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 3 行",
+            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 3 行",
+            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 3 行",
+            "POC测试-百度.xlsx / 意图识别测试问题 / 第 3 行",
+            "意图测试问题V2.xlsx / Sheet1 / 第 3 行"
+          ],
+          "scenes": [
+            "通用知识助手技能"
+          ],
+          "intentOnly": true,
+          "answerSource": "document",
+          "evidenceNote": "常驻地、公司所在地和获批行程是不同概念。未找到必须从公司所在地出发的规定。差旅办法V7.0自2024年1月1日起执行，此前相关差旅开支标准和管理规定同时废止。",
+          "mode": "positive",
           "eligible": true
         },
         {
           "id": "poc-638203aa1c71f5e5",
           "question": "机票时间超出出差申请单时间，可以报账吗",
           "answer": "机票日期超出审批行程时，不能按原单直接认定可报。应如实填报实际行程，办理特殊情况审批，按要求提供票据，最终由财务审核。",
-          "evidence": "广东移动差旅费管理办法.docx · 第61、62、65、68、69、99段（含表格）",
+          "evidence": "广东移动差旅费管理办法.docx · 第61、62、65、68、69、99、169段（含表格）\n广东移动党委贯彻中央八项规定精神和深化作风建设实施细则.docx · 第342、346段（含表格）",
           "origins": [
             "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 4 行",
             "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 4 行",
@@ -1151,14 +1283,15 @@
           ],
           "intentOnly": true,
           "answerSource": "document",
-          "mode": "direct",
+          "evidenceNote": "2020年细则第九十八条也列有日期不符的特殊审批情形。差旅办法V7.0自2024年1月1日起执行，此前相关差旅规定同时废止。",
+          "mode": "positive",
           "eligible": true
         },
         {
           "id": "poc-e7b817aac59d713e",
           "question": "出差申请需要领导审批吗",
           "answer": "需要。出差前应提交出差申请，经部门领导或以上级别领导批准。",
-          "evidence": "广东移动差旅费管理办法.docx · 第8、134段（含表格）",
+          "evidence": "广东移动差旅费管理办法.docx · 第8、134段（含表格）\n广东移动常见费用报账制度摘录.docx · 第28、32段（含表格）\n广东移动党委贯彻中央八项规定精神和深化作风建设实施细则.docx · 第304段（含表格）",
           "origins": [
             "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 5 行",
             "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 21 行",
@@ -1179,7 +1312,7 @@
           ],
           "intentOnly": true,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -1202,7 +1335,7 @@
           ],
           "intentOnly": true,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -1235,14 +1368,14 @@
           ],
           "intentOnly": true,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
           "id": "poc-d0503c7188087896",
           "question": "出差申请流程",
           "answer": "出差前在智慧报账系统填写出差事由、往返日期和地点，提交部门领导或以上级别领导审批。没有出差文件时，在申请里说明原因。",
-          "evidence": "广东移动差旅费管理办法.docx · 第8、138段（含表格）",
+          "evidence": "广东移动差旅费管理办法.docx · 第8、61、134、138段（含表格）\n广东移动常见费用报账制度摘录.docx · 第28、32段（含表格）\n广东移动党委贯彻中央八项规定精神和深化作风建设实施细则.docx · 第304段（含表格）",
           "origins": [
             "意图测试问题524.xlsx / Sheet1 / 第 27 行",
             "POC测试问答-2024.05.28.xlsx / Sheet1 / 第 46 行",
@@ -1262,7 +1395,7 @@
           "scenes": [],
           "intentOnly": true,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -1276,23 +1409,22 @@
           "scenes": [],
           "intentOnly": true,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
           "id": "poc-2593fb862db36187",
           "question": "怎么去佛山出差",
           "answer": "若问办理手续，出差前在智慧报账系统如实填写事由、往返日期和地点，提交部门领导或以上级别领导审批。",
-          "evidence": "广东移动差旅费管理办法.docx · 第8、138段（含表格）",
+          "evidence": "广东移动差旅费管理办法.docx · 第8、61、134、138段（含表格）\n广东移动常见费用报账制度摘录.docx · 第28、32段（含表格）\n广东移动党委贯彻中央八项规定精神和深化作风建设实施细则.docx · 第304段（含表格）",
           "origins": [
             "意图测试问题524.xlsx / Sheet1 / 第 104 行"
           ],
           "scenes": [],
           "intentOnly": true,
           "answerSource": "document",
-          "evidenceStatus": "限定场景",
           "evidenceNote": "这条适用于申请出差。若要交通路线，现有条款不提供去佛山的具体车次和路线。",
-          "mode": "scoped",
+          "mode": "positive",
           "eligible": true
         }
       ]
@@ -1330,7 +1462,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         }
       ]
@@ -1368,7 +1500,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 30 行",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -1400,7 +1532,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 31 行",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -1414,7 +1546,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 46 行",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -1428,7 +1560,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 47 行",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -1444,7 +1576,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 6 行",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -1461,7 +1593,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -1478,7 +1610,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 16 行",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -1495,7 +1627,22 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 17 行",
-          "mode": "direct",
+          "mode": "positive",
+          "eligible": true
+        },
+        {
+          "id": "poc-89ab1b7e4af674da",
+          "question": "目前集团稽核系统已具备费用基础数据的费用有：",
+          "answer": "如果指集团网络费用稽核管理系统（三费系统），合同问答和操作手册都列出网络电费、租赁费、铁塔费。其与合同系统交互的信息包括合同草稿、基本信息和履行信息。",
+          "evidence": "广东移动合同管理系统标准问答.xlsx · data 第42行\n广东移动集中化合同管理系统操作手册.docx · 第1059段（含表格）",
+          "origins": [
+            "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 48 行"
+          ],
+          "scenes": [],
+          "intentOnly": false,
+          "answerSource": "document",
+          "evidenceNote": "请确认系统全称。管理的费用类别与已经接入的费用基础数据清单有区别，材料不能确认代维、维保等具体数据已接入。",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -1510,7 +1657,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -1525,7 +1672,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -1542,7 +1689,75 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
+          "eligible": true
+        },
+        {
+          "id": "poc-78718a6566b1abfa",
+          "question": "中国移动站点租赁费集中稽核规范",
+          "answer": "若指集团网络费用稽核管理系统，租赁费属于其管理范围。三费报账的费用发生时间必须在合同履行期内，基站资源租赁合同等规定类型才能从合同系统同步。",
+          "evidence": "广东移动合同管理系统标准问答.xlsx · data 第42、43行\n广东移动集中化合同管理系统操作手册.docx · 第1059、1064、1066段（含表格）",
+          "origins": [
+            "POC测试问答-2024.05.28.xlsx / Sheet1 / 第 5 行",
+            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 7 行",
+            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 7 行",
+            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 7 行",
+            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 7 行",
+            "POC测试-百度.xlsx / 意图识别测试问题 / 第 7 行",
+            "意图测试问题50个.xlsx / Sheet1 / 第 3 行",
+            "意图测试问题524.xlsx / Sheet1 / 第 4 行",
+            "意图测试问题V2.xlsx / Sheet1 / 第 7 行",
+            "意图识别-2024.05.23.xlsx / Sheet1 / 第 5 行"
+          ],
+          "scenes": [
+            "通用知识助手技能"
+          ],
+          "intentOnly": true,
+          "answerSource": "document",
+          "evidenceNote": "两份合同材料能核对站点租赁费的报账控制。站点租赁费集中稽核规范全文及其他稽核环节未找到。",
+          "mode": "positive",
+          "eligible": true
+        },
+        {
+          "id": "poc-13114cdc69acc8ce",
+          "question": "大市场基础业务",
+          "answer": "若查客户类合同，合同系统把基础业务销售列为业务销售合同的一类。若查渠道费用，渠道手册列有“新和教育基础业务扣费数据（月增量）”，提供时间列为每月2号。",
+          "evidence": "广东移动合同管理系统标准问答.xlsx · data 第91行\n广东移动集中化合同管理系统操作手册.docx · 第1863段（含表格）\n集客渠道费用集中化生产支撑手册.docx · 第128、132、146、148段（含表格）",
+          "origins": [
+            "POC测试问答-2024.05.28.xlsx / Sheet1 / 第 6 行",
+            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 8 行",
+            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 8 行",
+            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 8 行",
+            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 8 行",
+            "POC测试-百度.xlsx / 意图识别测试问题 / 第 8 行",
+            "意图测试问题50个.xlsx / Sheet1 / 第 4 行",
+            "意图测试问题524.xlsx / Sheet1 / 第 5 行",
+            "意图测试问题V2.xlsx / Sheet1 / 第 8 行",
+            "意图识别-2024.05.23.xlsx / Sheet1 / 第 6 行"
+          ],
+          "scenes": [
+            "通用知识助手技能"
+          ],
+          "intentOnly": true,
+          "answerSource": "document",
+          "evidenceNote": "请区分销售合同分类和渠道扣费数据。两处都不提供大市场全部基础业务的目录。",
+          "mode": "positive",
+          "eligible": true
+        },
+        {
+          "id": "poc-c4b9a1267856757e",
+          "question": "集中稽核系统",
+          "answer": "如指集团网络费用稽核管理系统，简称三费系统，主要管理网络电费、租赁费和铁塔费。合同生效后数据实时同步，同步受合同类型限制。若指集客渠道费用，地市负责稽核和报账，并向省集客和信息系统部反馈。",
+          "evidence": "广东移动合同管理系统标准问答.xlsx · data 第42、255、43行\n广东移动集中化合同管理系统操作手册.docx · 第1059、1066、3245段（含表格）\n集客渠道费用集中化生产支撑手册.docx · 第42段（含表格）",
+          "origins": [
+            "POC测试问答-2024.05.28.xlsx / Sheet1 / 第 8 行",
+            "意图识别-2024.05.23.xlsx / Sheet1 / 第 8 行"
+          ],
+          "scenes": [],
+          "intentOnly": true,
+          "answerSource": "document",
+          "evidenceNote": "请核对费用类型。三费系统和集客渠道费用集中化生产是两套业务，不能互相代替。",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -1557,9 +1772,8 @@
           "scenes": [],
           "intentOnly": true,
           "answerSource": "document",
-          "evidenceStatus": "限定场景",
           "evidenceNote": "请按所在单位、合同类型和金额核对具体环节。",
-          "mode": "scoped",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -1584,7 +1798,7 @@
           ],
           "intentOnly": true,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -1599,7 +1813,7 @@
           "scenes": [],
           "intentOnly": true,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -1616,9 +1830,8 @@
           "scenes": [],
           "intentOnly": true,
           "answerSource": "document",
-          "evidenceStatus": "限定场景",
           "evidenceNote": "这里列的是制度体系和主要流程。如需操作步骤，请先确认是起草、审批还是履行。",
-          "mode": "scoped",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -1649,7 +1862,7 @@
           ],
           "intentOnly": true,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -1672,16 +1885,15 @@
           ],
           "intentOnly": true,
           "answerSource": "document",
-          "evidenceStatus": "限定场景",
           "evidenceNote": "第254、255行明确涉及合同查询。第42行描述系统间交换的数据，不能据此认定每个角色都能看到全部字段。",
-          "mode": "scoped",
+          "mode": "positive",
           "eligible": true
         },
         {
           "id": "poc-b363d5219b51f39c",
           "question": "员工有培训吗",
-          "answer": "有。例如新员工或没有合同起草资格的员工，可联系当地合同管理员参加合同起草培训。另有针对党员、干部的履职能力培训。",
-          "evidence": "广东移动合同管理系统标准问答.xlsx · data 第56、57行\n广东移动集中化合同管理系统操作手册.docx · 第1632、1638段（含表格）\n广东移动党委巩固拓展主题教育成果实施方案.docx · 第12段（含表格）",
+          "answer": "有。例如新员工或没有合同起草资格的员工，可联系当地合同管理员参加合同起草培训。另有针对党员、干部的履职能力培训。党建工作要点还提及党员教育培训。",
+          "evidence": "广东移动合同管理系统标准问答.xlsx · data 第56、57行\n广东移动集中化合同管理系统操作手册.docx · 第1632、1638段（含表格）\n广东移动党委巩固拓展主题教育成果实施方案.docx · 第9、11、12、23段（含表格）\n广东移动直属党委党建工作要点.docx · 第15段（含表格）",
           "origins": [
             "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 35 行",
             "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 35 行",
@@ -1697,8 +1909,8 @@
           ],
           "intentOnly": true,
           "answerSource": "document",
-          "evidenceNote": "以上是两类有明确出处的培训，不能推断所有员工的必修课或统一学时。",
-          "mode": "direct",
+          "evidenceNote": "以上为不同岗位和身份的培训实例，不能据此推断全员统一课表或学时。",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -1721,7 +1933,7 @@
           ],
           "intentOnly": true,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -1744,7 +1956,7 @@
           ],
           "intentOnly": true,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -1775,7 +1987,7 @@
           ],
           "intentOnly": true,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -1798,7 +2010,29 @@
           ],
           "intentOnly": true,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
+          "eligible": true
+        },
+        {
+          "id": "poc-b0a36438c44b977f",
+          "question": "剩余投资",
+          "answer": "如查投资项目余额，计划建设管理系统与合同系统交互项目余额、预算冻结及占用、预算调整和投资项目变更等信息。资本类单项合同起草时必须关联项目。",
+          "evidence": "广东移动合同管理系统标准问答.xlsx · data 第31行\n广东移动集中化合同管理系统操作手册.docx · 第1005段（含表格）",
+          "origins": [
+            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 60 行",
+            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 60 行",
+            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 60 行",
+            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 60 行",
+            "POC测试-百度.xlsx / 意图识别测试问题 / 第 60 行",
+            "意图测试问题V2.xlsx / Sheet1 / 第 60 行"
+          ],
+          "scenes": [
+            "通用知识助手技能"
+          ],
+          "intentOnly": true,
+          "answerSource": "document",
+          "evidenceNote": "请核对是否指投资项目余额。材料未提供某个具体项目的实时剩余额度，也未给出所有剩余资金的处理办法。",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -1812,7 +2046,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -1826,7 +2060,7 @@
           "scenes": [],
           "intentOnly": true,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -1840,7 +2074,7 @@
           "scenes": [],
           "intentOnly": true,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         }
       ]
@@ -1852,8 +2086,8 @@
         {
           "id": "poc-6569f7b4ff29f49b",
           "question": "哪些情况视为旷工，当月工资如何计算？",
-          "answer": "按《员工假期管理办法》第七条，除不可抗力外，未按规定请假而不上班或不按时上下班按旷工处理。当天迟到或早退满30分钟按半天，满4小时按一天，按月累计。当月固定收入按劳动合同规定的月标准工资乘以（月平均工作天数减旷工天数），再除以月平均工作天数。",
-          "evidence": "广东移动员工假期管理办法.doc · 第80、100、102、103、105、107、119、120段（含表格）",
+          "answer": "按《员工假期管理办法》第七条，除不可抗力外，未按规定请假而不上班或不按时上下班按旷工处理。当天迟到或早退满30分钟按半天，满4小时按一天，按月累计。当月固定收入按劳动合同规定的月标准工资乘以（月平均工作天数减旷工天数），再除以月平均工作天数。未按规定办理病假审批或提交虚假证明后已休假的，以及事假结束后未经批准不归岗的，也按旷工处理。",
+          "evidence": "广东移动员工假期管理办法.doc · 第80、100、102、103、105、107、119、120段（含表格）\n广东移动本部员工考勤管理办法.doc · 第10、27段（含表格）",
           "origins": [
             "POC测试-汇总7家.xlsx / 咪咕 / 第 16 行",
             "POC测试-汇总7家.xlsx / 浩鲸 / 第 16 行",
@@ -1880,14 +2114,15 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "evidenceNote": "本部考勤办法第5.1条另列迟到、早退30分钟按半天处理。全天界限及固定收入公式见员工假期办法。",
+          "mode": "positive",
           "eligible": true
         },
         {
           "id": "poc-1e7fc7a4b4fb20cc",
           "question": "请问我们的病假申请有什么要求",
-          "answer": "一般需当地三甲医院医生证明、病历和收费票据等，地市可按实际确定医院等级。经医疗管理人员审核，原则上提前在人力资源系统申报并获批。一次超过20个工作日须公司分管领导审批。突发疾病应及时请示，获批后休假，上班后两个工作日内补办。",
-          "evidence": "广东移动员工假期管理办法.doc · 第34、35、79段（含表格）",
+          "answer": "一般需当地三甲医院医生证明、病历和收费票据等，地市可按实际确定医院等级。经医疗管理人员审核，原则上提前在人力资源系统申报并获批。一次超过20个工作日须公司分管领导审批。突发疾病应及时请示，获批后休假，上班后两个工作日内补办。本部考勤办法还要求提前向考勤管理员交证明，特殊情况可在休假结束后两个工作日内补交。",
+          "evidence": "广东移动员工假期管理办法.doc · 第34、35、79段（含表格）\n广东移动本部员工考勤管理办法.doc · 第24段（含表格）",
           "origins": [
             "POC测试-汇总7家.xlsx / 咪咕 / 第 19 行",
             "POC测试-汇总7家.xlsx / 浩鲸 / 第 19 行",
@@ -1925,14 +2160,14 @@
           ],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
           "id": "poc-5e0b5b24016bf7b4",
           "question": "员工工伤",
-          "answer": "如果问工伤假，两份历史假期表均列有工伤假，具体按政府有关规定办理。",
-          "evidence": "广东移动员工假期管理办法.doc · 第124、225、226段（含表格）\n广东移动本部员工考勤管理办法.doc · 第240、241段（含表格）",
+          "answer": "如果问工伤假，两份历史假期表均列有工伤假，具体按政府有关规定办理。人力资源文件材料归档细则还列有工伤致残诊断书、确定致残等级的材料。",
+          "evidence": "广东移动员工假期管理办法.doc · 第124、225、226段（含表格）\n广东移动本部员工考勤管理办法.doc · 第240、241段（含表格）\n广东移动人力资源文件归档整理细则.doc · 第164段（含表格）",
           "origins": [
             "POC测试问答-2024.05.28.xlsx / Sheet1 / 第 33 行",
             "意图识别-2024.05.23.xlsx / Sheet1 / 第 33 行"
@@ -1940,9 +2175,8 @@
           "scenes": [],
           "intentOnly": true,
           "answerSource": "document",
-          "evidenceStatus": "限定场景",
-          "evidenceNote": "这两处不能确定工伤认定、待遇金额和停止享受待遇的条件。",
-          "mode": "scoped",
+          "evidenceNote": "材料未明确工伤认定程序、保险待遇金额或停止享受条件。",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -1956,40 +2190,38 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "evidenceStatus": "部分依据",
           "evidenceNote": "这些条款能证明具体待遇，不能据此列出公司全部带薪假期，也不能把部分发薪等同全薪。",
-          "mode": "partial",
+          "mode": "positive",
           "eligible": true
         },
         {
           "id": "poc-9a42e7963748fd4d",
           "question": "婚假天数多少天",
-          "answer": "两份历史假期附表均列普通婚假3天。",
-          "evidence": "广东移动员工假期管理办法.doc · 第190、191段（含表格）\n广东移动本部员工考勤管理办法.doc · 第194、195段（含表格）",
+          "answer": "两份历史附表均列婚假3天、晚婚假另加10天。",
+          "evidence": "广东移动员工假期管理办法.doc · 第190、191、193、194段（含表格）\n广东移动本部员工考勤管理办法.doc · 第194、195、198、199段（含表格）",
           "origins": [
             "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 25 行"
           ],
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "evidenceNote": "这是本批材料中的规定，实际请假请确认适用版本。",
-          "mode": "direct",
+          "evidenceNote": "这里只复述两份历史附表，不能据此认定目前还可享受加假。请按适用时间和单位核实。",
+          "mode": "positive",
           "eligible": true
         },
         {
           "id": "poc-9e3a9bc4e31bb2c7",
           "question": "产假天数多少天",
-          "answer": "《员工假期管理办法》附表列正常产假98天，《本部员工考勤管理办法》附表3列90天，两者均写明含产前15天。请结合所在单位、适用时间和人力部门确认的版本判断。",
-          "evidence": "广东移动员工假期管理办法.doc · 第5、124、196、197、198段（含表格）\n广东移动本部员工考勤管理办法.doc · 第5、6、117、203、204、205段（含表格）",
+          "answer": "正常产假在《员工假期管理办法》附表为98天，在《本部员工考勤管理办法》附表3为90天，均含产前15天。两份历史表还分别列出难产加30天、独生加35天、晚育加15天、多胞胎每多生一个加15天。",
+          "evidence": "广东移动员工假期管理办法.doc · 第5、124、196、197、198、201、202、205、206、209、210、213、214段（含表格）\n广东移动本部员工考勤管理办法.doc · 第5、6、117、203、204、205、209、210、214、215、219、220、224、225段（含表格）",
           "origins": [
             "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 26 行"
           ],
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "evidenceStatus": "多处对照",
-          "evidenceNote": "两份附表都要找到。原问答表另加80天奖励假，现有两处不能支持把178天作为唯一答案。",
-          "mode": "compare",
+          "evidenceNote": "两个正常产假天数须分别召回。加假项目有各自条件，不能直接相加。原问答表写的是98天加80天奖励假，共178天。两份附表都不足以证明这80天奖励假。实际办理请核对单位、时间和人力部门确认的版本。",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -2003,14 +2235,38 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
+          "eligible": true
+        },
+        {
+          "id": "poc-dc10a6506fe7805b",
+          "question": "什么时候停止享受工伤保险以及公司有关员工工伤待遇",
+          "answer": "员工假期办法和本部考勤表均列工伤假按政府有关规定办理。人力资源归档细则列有工伤致残诊断书、确定致残等级材料等。",
+          "evidence": "广东移动员工假期管理办法.doc · 第124、225、226段（含表格）\n广东移动本部员工考勤管理办法.doc · 第240、241段（含表格）\n广东移动人力资源文件归档整理细则.doc · 第164段（含表格）",
+          "origins": [
+            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 16 行",
+            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 16 行",
+            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 16 行",
+            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 16 行",
+            "POC测试-百度.xlsx / 意图识别测试问题 / 第 16 行",
+            "意图测试问题50个.xlsx / Sheet1 / 第 11 行",
+            "意图测试问题524.xlsx / Sheet1 / 第 16 行",
+            "意图测试问题V2.xlsx / Sheet1 / 第 16 行"
+          ],
+          "scenes": [
+            "通用知识助手技能"
+          ],
+          "intentOnly": true,
+          "answerSource": "document",
+          "evidenceNote": "这些是工伤假和工伤材料的规定，不能据此确定保险待遇金额、停止享受待遇的时间或条件，请核对适用的工伤保险文件。",
+          "mode": "positive",
           "eligible": true
         },
         {
           "id": "poc-630c5cfcb2f9fc8e",
           "question": "公司节假日前后管理规定",
           "answer": "如果问连休，原则上连接国庆、春节等长假前后的年休假不超过5天。如果问业务招待，法定节假日原则上不安排，重大节日前后3个工作日内及节日期间确需招待须提前向同级主责部门备案并向同级纪委报告。",
-          "evidence": "广东移动员工假期管理办法.doc · 第21段（含表格）\n广东移动业务招待费管理办法.docx · 第53段（含表格）\n广东移动党委贯彻中央八项规定精神和深化作风建设实施细则.docx · 第231段（含表格）",
+          "evidence": "广东移动员工假期管理办法.doc · 第21段（含表格）\n广东移动业务招待费管理办法.docx · 第53、84段（含表格）\n广东移动党委贯彻中央八项规定精神和深化作风建设实施细则.docx · 第231段（含表格）\n广东移动常见费用报账制度摘录.docx · 第54、81段（含表格）",
           "origins": [
             "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 38 行",
             "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 38 行",
@@ -2026,9 +2282,8 @@
           ],
           "intentOnly": true,
           "answerSource": "document",
-          "evidenceStatus": "限定场景",
-          "evidenceNote": "请按休假或招待分别核对，两项适用场景不同。",
-          "mode": "scoped",
+          "evidenceNote": "请按休假或招待分别核对，两项适用场景不同。费用摘录引用的V6.0已废止，相同条款可供对照。",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -2042,9 +2297,23 @@
           "scenes": [],
           "intentOnly": true,
           "answerSource": "document",
-          "evidenceStatus": "部分依据",
           "evidenceNote": "仅核对附表中的节日天数，现有材料没有对应年度的放假安排。",
-          "mode": "partial",
+          "mode": "positive",
+          "eligible": true
+        },
+        {
+          "id": "poc-5a6e99685c71a392",
+          "question": "公司工资结算标准",
+          "answer": "如果查考勤影响，病假工资按工龄和病假时间等计算，事假按事假天数扣减并扣发相应变动收入，旷工影响当月固定收入，探亲假照发固定收入并按工作日扣减变动收入。本部未休年休假另有支付条件。",
+          "evidence": "广东移动员工假期管理办法.doc · 第37、57、60、61、77、83、84、91、93、96、105、107、119、120、125段（含表格）\n广东移动本部员工考勤管理办法.doc · 第37、38段（含表格）",
+          "origins": [
+            "意图测试问题524.xlsx / Sheet1 / 第 61 行"
+          ],
+          "scenes": [],
+          "intentOnly": true,
+          "answerSource": "document",
+          "evidenceNote": "以上仅为不同考勤情形的结算规则。请按实际假别、适用单位和文件版本核对，不能据此确定公司统一发薪日或所有薪酬项目。",
+          "mode": "positive",
           "eligible": true
         }
       ]
@@ -2082,9 +2351,8 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "evidenceStatus": "限定场景",
           "evidenceNote": "假日已包含在题述出车量内，不能重复相加。若按次、按天结算且三个假日均在市外5天内，市内均为工作日，则为15×20＋2×50＋2×100＋1×150＝750元。这只是该情形的结果。",
-          "mode": "scoped",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -2117,7 +2385,24 @@
           "intentOnly": false,
           "answerSource": "document",
           "evidenceNote": "按本批省本部租赁车办法附表核对，200公里是计费分界。",
-          "mode": "direct",
+          "mode": "positive",
+          "eligible": true
+        },
+        {
+          "id": "poc-e35da5fcac30b775",
+          "question": "怎么申请公务网约车",
+          "answer": "若指省本部部门申请租赁车辆，需通过车辆管理系统提交。若指个人出差期间乘车，差旅办法规定了市内交通的包干办法及用车例外。",
+          "evidence": "广东移动省本部租赁车辆费用预算管理办法.doc · 第49段（含表格）\n广东移动差旅费管理办法.docx · 第55、56段（含表格）\n广东移动党委贯彻中央八项规定精神和深化作风建设实施细则.docx · 第333段（含表格）",
+          "origins": [
+            "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 27 行",
+            "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 54 行",
+            "POC提问邱颖初版.xlsx / Sheet1 / 第 3 行"
+          ],
+          "scenes": [],
+          "intentOnly": false,
+          "answerSource": "document",
+          "evidenceNote": "请核对用车类型。两种材料都没有写明公务网约车的下单入口，不能据此认定在商旅100申请。",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -2140,9 +2425,8 @@
           ],
           "intentOnly": true,
           "answerSource": "document",
-          "evidenceStatus": "限定场景",
           "evidenceNote": "依据为租赁车辆办法附件1，仅覆盖驾驶员，不能推出全员有这项补贴。",
-          "mode": "scoped",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -2165,7 +2449,7 @@
           ],
           "intentOnly": true,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -2188,7 +2472,23 @@
           ],
           "intentOnly": true,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
+          "eligible": true
+        },
+        {
+          "id": "poc-3a8f3aa4f2af09bb",
+          "question": "派车申请在哪审批？",
+          "answer": "省本部部门租赁用车在车辆管理系统提交申请。作风建设细则另要求车辆调度实行电子化审批。",
+          "evidence": "广东移动省本部租赁车辆费用预算管理办法.doc · 第49段（含表格）\n广东移动党委贯彻中央八项规定精神和深化作风建设实施细则.docx · 第185、186段（含表格）",
+          "origins": [
+            "意图测试问题50个.xlsx / Sheet1 / 第 16 行",
+            "意图测试问题524.xlsx / Sheet1 / 第 22 行"
+          ],
+          "scenes": [],
+          "intentOnly": true,
+          "answerSource": "document",
+          "evidenceNote": "请先区分申请人提交和审批人处理。两处分别说明提交入口和审批方式，未指明审批人的待办菜单。",
+          "mode": "positive",
           "eligible": true
         }
       ]
@@ -2197,6 +2497,21 @@
       "id": "POC-18",
       "title": "广东移动党委贯彻中央八项规定精神和深化作风建设实施细则",
       "questions": [
+        {
+          "id": "poc-fd4522daaabe742e",
+          "question": "被审计单位和专业管理部门应聚焦问题立行立改。在审计过程中，发现的问题符合以下情形的，应启动立行立改工作：",
+          "answer": "《作风建设实施细则》第一百四十三条要求巡察监督中发现的有关问题推动立行立改。第一百四十四条要求审计部门把违反中央八项规定精神的问题、线索按程序反馈或移交。",
+          "evidence": "广东移动党委贯彻中央八项规定精神和深化作风建设实施细则.docx · 第443、444段（含表格）",
+          "origins": [
+            "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 49 行"
+          ],
+          "scenes": [],
+          "intentOnly": false,
+          "answerSource": "document",
+          "evidenceNote": "巡察整改和审计移交的主体、范围不同。两条没有列全被审计单位启动立行立改的条件，请核对审计专项制度。",
+          "mode": "positive",
+          "eligible": true
+        },
         {
           "id": "poc-bc2c0d341d343cea",
           "question": "领导的护照怎么管理",
@@ -2209,16 +2524,15 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "evidenceStatus": "限定场景",
           "evidenceNote": "请确认是否属于登记备案人员、是否是因私证件。因公出访另有规定。",
-          "mode": "scoped",
+          "mode": "positive",
           "eligible": true
         },
         {
           "id": "poc-378881c5ebbf6a6c",
           "question": "宿舍和周转房",
-          "answer": "若问异地任职周转住房，作风建设细则第一百零三条限定适用人员，规定每套建筑面积不超过140平方米，水电燃气由个人承担。若问出差住单位宿舍，差旅办法第三十一条允许说明后不提供住宿发票，只报城市间交通、伙食和市内交通费。",
-          "evidence": "广东移动党委贯彻中央八项规定精神和深化作风建设实施细则.docx · 第336、361、362、363、364、365、367段（含表格）\n广东移动差旅费管理办法.docx · 第75段（含表格）",
+          "answer": "若问异地任职周转住房，作风建设细则第一百零三条限定适用人员，规定每套建筑面积不超过140平方米，水电燃气由个人承担。若问出差住单位宿舍，差旅办法第三十一条允许说明后不提供住宿发票，只报城市间交通、伙食和市内交通费。对公司产权的周转住房，另有禁止豪华装修、按简朴实用原则配置家具家电的规定。",
+          "evidence": "广东移动党委贯彻中央八项规定精神和深化作风建设实施细则.docx · 第336、361、362、363、364、365、366、367段（含表格）\n广东移动差旅费管理办法.docx · 第75段（含表格）",
           "origins": [
             "POC测试问答-2024.05.28.xlsx / Sheet1 / 第 34 行",
             "意图识别-2024.05.23.xlsx / Sheet1 / 第 34 行"
@@ -2226,9 +2540,8 @@
           "scenes": [],
           "intentOnly": true,
           "answerSource": "document",
-          "evidenceStatus": "部分依据",
           "evidenceNote": "请区分异地任职和出差住宿。材料未给出一般员工宿舍申请流程。",
-          "mode": "partial",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -2249,25 +2562,80 @@
           ],
           "intentOnly": true,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
-          "id": "poc-3a8f3aa4f2af09bb",
-          "question": "派车申请在哪审批？",
-          "answer": "部门用车在车辆管理系统提交，车辆调度实行电子化审批。材料未说明审批人的办理入口。",
-          "evidence": "广东移动党委贯彻中央八项规定精神和深化作风建设实施细则.docx · 第186段（含表格）\n广东移动省本部租赁车辆费用预算管理办法.doc · 第49段（含表格）",
+          "id": "poc-3773e6517b84d306",
+          "question": "中国移动广东公司高清视频会议系统",
+          "answer": "按作风建设细则，一天以内的会议原则上采用音频、视频形式，总结、通报、表彰及专项部署等会议主要采用视频会。",
+          "evidence": "广东移动党委贯彻中央八项规定精神和深化作风建设实施细则.docx · 第68、70段（含表格）",
           "origins": [
-            "意图测试问题50个.xlsx / Sheet1 / 第 16 行",
-            "意图测试问题524.xlsx / Sheet1 / 第 22 行"
+            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 20 行",
+            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 20 行",
+            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 20 行",
+            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 20 行",
+            "POC测试-百度.xlsx / 意图识别测试问题 / 第 20 行",
+            "意图测试问题50个.xlsx / Sheet1 / 第 15 行",
+            "意图测试问题524.xlsx / Sheet1 / 第 21 行",
+            "意图测试问题V2.xlsx / Sheet1 / 第 20 行"
           ],
-          "scenes": [],
+          "scenes": [
+            "通用知识助手技能"
+          ],
           "intentOnly": true,
           "answerSource": "document",
-          "evidenceStatus": "关键依据不足",
-          "evidenceNote": "提交用车申请与审批是两件事。未找到审批人进入哪个系统、菜单的说明。",
-          "mode": "hold",
-          "eligible": false
+          "evidenceNote": "可核对视频会议适用场景。未核实广东公司高清视频会议系统的登录地址、预订方式和设备操作，请按需要确认。",
+          "mode": "positive",
+          "eligible": true
+        },
+        {
+          "id": "poc-44b745479a6739f4",
+          "question": "港澳通行证如何办理",
+          "answer": "若属于公司登记备案人员且因私出境，应至少提前10天提出申请，获批后按要求领取证件，返回后10天内交还。纪律处分条例第九十一条另列违规办理前往港澳通行证等情形。",
+          "evidence": "广东移动党委贯彻中央八项规定精神和深化作风建设实施细则.docx · 第396、398、399、400、401段（含表格）\n中国共产党纪律处分条例.docx · 第91段（含表格）",
+          "origins": [
+            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 30 行",
+            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 30 行",
+            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 30 行",
+            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 30 行",
+            "POC测试-百度.xlsx / 意图识别测试问题 / 第 30 行",
+            "意图测试问题50个.xlsx / Sheet1 / 第 25 行",
+            "意图测试问题524.xlsx / Sheet1 / 第 39 行",
+            "意图测试问题V2.xlsx / Sheet1 / 第 30 行"
+          ],
+          "scenes": [
+            "通用知识助手技能"
+          ],
+          "intentOnly": true,
+          "answerSource": "document",
+          "evidenceNote": "请先核对本人是否属于登记备案人员，以及所办证件的具体类型。这些材料仅涉及内部审批、证件管理和纪律，不能替代出入境证件申办指南。",
+          "mode": "positive",
+          "eligible": true
+        },
+        {
+          "id": "poc-4aa1f8b591b51a7b",
+          "question": "现在能申请什么型号的电脑",
+          "answer": "作风建设细则要求办公设备按集团和省公司集中采购产品目录及集采结果配置。若属领导人员，表中另列便携式和台式计算机的数量及价格上限。",
+          "evidence": "广东移动党委贯彻中央八项规定精神和深化作风建设实施细则.docx · 第134、135、136、140、141、142、145、146、147、149、150、151、166段（含表格）",
+          "origins": [
+            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 57 行",
+            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 57 行",
+            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 57 行",
+            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 57 行",
+            "POC测试-百度.xlsx / 意图识别测试问题 / 第 57 行",
+            "意图测试问题50个.xlsx / Sheet1 / 第 52 行",
+            "意图测试问题524.xlsx / Sheet1 / 第 108 行",
+            "意图测试问题V2.xlsx / Sheet1 / 第 57 行"
+          ],
+          "scenes": [
+            "通用知识助手技能"
+          ],
+          "intentOnly": true,
+          "answerSource": "document",
+          "evidenceNote": "请按岗位和当前集采目录核实。文件中的设备类别和限额不能作为目前可申领的具体型号。",
+          "mode": "positive",
+          "eligible": true
         }
       ]
     },
@@ -2304,7 +2672,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试-汇总7家.xlsx / 咪咕 / 第 32 行",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -2319,7 +2687,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 31 行",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -2335,7 +2703,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -2352,7 +2720,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 33 行",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -2369,7 +2737,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -2384,7 +2752,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 18 行",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -2398,7 +2766,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 13 行",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -2412,7 +2780,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 14 行",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -2426,7 +2794,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 15 行",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -2440,9 +2808,8 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "evidenceStatus": "多处对照",
           "evidenceNote": "同一工作表有两条菜单路径，请对照实际界面选择。两行均应召回。",
-          "mode": "compare",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -2457,7 +2824,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 17 行",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -2471,7 +2838,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 18 行",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -2487,7 +2854,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 80 行",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -2503,7 +2870,23 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 82 行",
-          "mode": "direct",
+          "mode": "positive",
+          "eligible": true
+        },
+        {
+          "id": "poc-6ba139e2bc37844c",
+          "question": "一次性转资和非一次性转资",
+          "answer": "如果关注转资失败，数智供应链问答列有订单物料行任务编码错误的处理。未接收时可做订单变更，已接收时需先退接收再变更。",
+          "evidence": "广东移动数智供应链管理系统常见问题.xlsx · 用户侧 第101、121行",
+          "origins": [
+            "POC测试问答-2024.05.28.xlsx / Sheet1 / 第 32 行",
+            "意图识别-2024.05.23.xlsx / Sheet1 / 第 32 行"
+          ],
+          "scenes": [],
+          "intentOnly": true,
+          "answerSource": "document",
+          "evidenceNote": "请核对是否是订单转资操作问题。两行是同一故障的处理，不能说明一次性和非一次性转资的划分标准。",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -2517,7 +2900,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 3 行",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -2531,7 +2914,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -2545,9 +2928,8 @@
           "scenes": [],
           "intentOnly": true,
           "answerSource": "document",
-          "evidenceStatus": "部分依据",
           "evidenceNote": "供应商侧第68行列出了入口网址。员工侧直登地址未核实，用户侧第463行给出的是工单平台，不能互换。",
-          "mode": "partial",
+          "mode": "positive",
           "eligible": true
         }
       ]
@@ -2586,7 +2968,62 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
+          "eligible": true
+        },
+        {
+          "id": "poc-75e4d78e875d6110",
+          "question": "在使用电脑设备时，有哪些数据管理的要求？",
+          "answer": "如果处理的是政企社会渠道信息、渠道费用生产数据或经营信息，渠道手册要求遵守保密制度、岗位安全责任并严格管理敏感信息。外部人员未经许可不能动用全球通大厦内的公司电脑或复制文件。",
+          "evidence": "集客渠道费用集中化生产支撑手册.docx · 第44段（含表格）\n广东全球通大厦出入管理规定.docx · 第127段（含表格）",
+          "origins": [
+            "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 36 行"
+          ],
+          "scenes": [],
+          "intentOnly": false,
+          "answerSource": "document",
+          "evidenceNote": "分别适用于渠道业务人员和来访人员。材料没有覆盖全员电脑使用中的全部数据管理要求。",
+          "mode": "positive",
+          "eligible": true
+        },
+        {
+          "id": "poc-be44254e895a3522",
+          "question": "专线问题",
+          "answer": "若指集客渠道费用，手册列有“跨市专线分成系数管理”，首次需配置，后续变动再配置，时限为每月3日24点前。",
+          "evidence": "集客渠道费用集中化生产支撑手册.docx · 第92、94段（含表格）",
+          "origins": [
+            "POC测试问答-2024.05.28.xlsx / Sheet1 / 第 38 行",
+            "意图识别-2024.05.23.xlsx / Sheet1 / 第 38 行"
+          ],
+          "scenes": [],
+          "intentOnly": true,
+          "answerSource": "document",
+          "evidenceNote": "只核到跨市专线分成系数的维护要求。若查专线开通、故障或资费，请另行确认业务场景。",
+          "mode": "positive",
+          "eligible": true
+        },
+        {
+          "id": "poc-af05d2df7256c74a",
+          "question": "信息系统部部门领导职责分工如何",
+          "answer": "集客渠道费用手册中，省信息系统部支撑集中化生产运营。业务系统开发室牵头系统建设开发，账务结算室负责集中计算、调度和生产质量，应用维护室负责系统维护、上线及故障处理。",
+          "evidence": "集客渠道费用集中化生产支撑手册.docx · 第27、28、29、30、31、32、33、34、35、37、38段（含表格）",
+          "origins": [
+            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 39 行",
+            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 39 行",
+            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 39 行",
+            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 39 行",
+            "POC测试-百度.xlsx / 意图识别测试问题 / 第 39 行",
+            "意图测试问题50个.xlsx / Sheet1 / 第 34 行",
+            "意图测试问题524.xlsx / Sheet1 / 第 63 行",
+            "意图测试问题V2.xlsx / Sheet1 / 第 39 行"
+          ],
+          "scenes": [
+            "通用知识助手技能"
+          ],
+          "intentOnly": true,
+          "answerSource": "document",
+          "evidenceNote": "这是渠道费用业务的部门和科室职责。材料未列领导个人姓名及分管关系，请按对应部门的分工文件核对。",
+          "mode": "positive",
           "eligible": true
         }
       ]
@@ -2626,7 +3063,29 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "id": "POC-22",
+      "title": "广东移动财务报账指引手册（税务分册）",
+      "questions": [
+        {
+          "id": "poc-cc46e46ba743fe16",
+          "question": "增值税销项税税率",
+          "answer": "税务分册在“三代手续费返还”的报账示例中要求选择“6%其他服务”。办理增值税结转时，另需核对属地的进项税和销项税发生额。",
+          "evidence": "广东移动财务报账指引手册（税务分册）.docx · 第157、334段（含表格）",
+          "origins": [
+            "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 72 行",
+            "POC提问邱颖初版.xlsx / Sheet1 / 第 21 行"
+          ],
+          "scenes": [],
+          "intentOnly": false,
+          "answerSource": "document",
+          "evidenceNote": "这是特定收入的报账示例和结转核对要求。无法由此推得所有业务的销项税率，请先确认业务类型和适用时间。",
+          "mode": "positive",
           "eligible": true
         }
       ]
@@ -2638,8 +3097,8 @@
         {
           "id": "poc-5fe72fe511bc13ad",
           "question": "除年休假外，员工休假审批流程包含哪些内容?",
-          "answer": "省本部员工按附表1-1向考勤管理员提交申请，核定假期及天数后，在人力资源系统中逐级申请，获批后休假。第4.5条规定年休假和事假以外的假期需提前提交证明，特殊情况可在假期结束后两个工作日内补交。",
-          "evidence": "广东移动本部员工考勤管理办法.doc · 第23、24、60段（含表格）\n广东移动本部员工考勤管理办法.doc · 附表1-1 员工休假审批流程（除年休假外）",
+          "answer": "省本部员工按附表1-1向考勤管理员提交申请，核定假期及天数后，在人力资源系统中逐级申请，获批后休假。第4.5条规定年休假和事假以外的假期需提前提交证明，特殊情况可在假期结束后两个工作日内补交。员工假期办法另规定，一次病假或事假超过20个工作日，须公司分管领导审批。",
+          "evidence": "广东移动本部员工考勤管理办法.doc · 第23、24、60段（含表格）\n广东移动员工假期管理办法.doc · 第35、82段（含表格）\n广东移动本部员工考勤管理办法.doc · 附表1-1 员工休假审批流程（除年休假外）",
           "origins": [
             "POC测试-汇总7家.xlsx / 咪咕 / 第 25 行",
             "POC测试-汇总7家.xlsx / 浩鲸 / 第 25 行",
@@ -2664,14 +3123,15 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "evidenceNote": "本部审批表与员工假期办法分别核对，注意一次请假天数和累计天数的区别。",
+          "mode": "positive",
           "eligible": true
         },
         {
           "id": "poc-142d7ce5efd31ddd",
           "question": "各级领导的假期审批权限是如何划分的，具体涉及哪些假期类型？",
-          "answer": "按本部考勤办法附表，室负责人审批本室员工年休假。部门第一负责人审批普通员工病假、事假、探亲假及除年假外的其他带薪假，也审批本部门室负责人病假、事假、探亲假和其他带薪假。公司副总经理审批所分管的部门第一负责人、部门副总经理上述假期。总经理审批公司副总经理及所分管的部门第一负责人、部门副总经理上述假期。逐级审核、终级审批，病事假按累计天数计。",
-          "evidence": "广东移动本部员工考勤管理办法.doc · 第80、81、83、84、85、86、88、89、91、93、94段（含表格）",
+          "answer": "按本部考勤办法附表，室负责人审批本室员工年休假。部门第一负责人审批普通员工病假、事假、探亲假及除年假外的其他带薪假，也审批本部门室负责人病假、事假、探亲假和其他带薪假。公司副总经理审批所分管的部门第一负责人、部门副总经理上述假期。总经理审批公司副总经理及所分管的部门第一负责人、部门副总经理上述假期。逐级审核、终级审批，病事假按累计天数计。员工假期办法另规定，一次病假或事假超过20个工作日，须公司分管领导审批。",
+          "evidence": "广东移动本部员工考勤管理办法.doc · 第80、81、83、84、85、86、88、89、91、93、94段（含表格）\n广东移动员工假期管理办法.doc · 第35、82段（含表格）",
           "origins": [
             "POC测试-汇总7家.xlsx / 咪咕 / 第 27 行",
             "POC测试-汇总7家.xlsx / 浩鲸 / 第 27 行",
@@ -2696,7 +3156,8 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "evidenceNote": "本部审批表与员工假期办法分别核对，注意一次请假天数和累计天数的区别。",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -2728,14 +3189,14 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
           "id": "poc-1d6b3f52e9aed1a7",
           "question": "员工打卡造假会有什么后果",
-          "answer": "本部考勤办法禁止代打卡。现有材料不足以确定打卡造假的具体处分。",
-          "evidence": "广东移动本部员工考勤管理办法.doc · 第21、22段（含表格）",
+          "answer": "《本部员工考勤管理办法》第4.2条禁止替他人打卡。因故不能打卡或有考勤异常，应按第4.3条申报。若另有未经请假而缺勤的事实，须按旷工条款单独核定。",
+          "evidence": "广东移动本部员工考勤管理办法.doc · 第10、21、22段（含表格）\n广东移动员工假期管理办法.doc · 第102段（含表格）",
           "origins": [
             "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 13 行",
             "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 27 行"
@@ -2743,10 +3204,9 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "evidenceStatus": "关键依据不足",
-          "evidenceNote": "本部考勤办法禁止替人打卡。未写明打卡造假的处分档次，不能用旷工处罚代替。",
-          "mode": "hold",
-          "eligible": false
+          "evidenceNote": "材料未给出打卡造假的具体处分。不能凭代打卡一项直接套用迟到、旷工的扣薪或解约规定。",
+          "mode": "positive",
+          "eligible": true
         },
         {
           "id": "poc-d19dc460cdf59edc",
@@ -2769,14 +3229,14 @@
           ],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
           "id": "poc-92fb91b94811096a",
           "question": "休假怎么提单",
-          "answer": "在公司人力资源系统提前申报休假，按权限逐级审核、审批通过后再休假。遇不可抗力无法事先办理，应及时委托他人代办或事后补办。",
-          "evidence": "广东移动本部员工考勤管理办法.doc · 第23、94段（含表格）",
+          "answer": "除全国年节及纪念日假期外，员工应提前申报，经上级领导审批后休假。本部在人力资源系统中逐级申报。因不可抗力无法自行或事先办理时，应及时委托他人代办或事后补办。",
+          "evidence": "广东移动本部员工考勤管理办法.doc · 第23、94段（含表格）\n广东移动员工假期管理办法.doc · 第126段（含表格）",
           "origins": [
             "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 26 行",
             "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 26 行",
@@ -2792,14 +3252,14 @@
           ],
           "intentOnly": true,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
           "id": "poc-cb351ef9e818b9a8",
           "question": "怎么休产假",
           "answer": "省本部员工先向考勤管理员提交申请和证明，核定后在人力资源系统的“考勤管理—休假管理”提交休假申请，按权限审批。历史附表列出计划生育服务证和出生证明复印件、医院证明等。请查阅《广东移动本部员工考勤管理办法》附表1-1和附表3。",
-          "evidence": "广东移动本部员工考勤管理办法.doc · 第23、24、60、203、206段（含表格）\n广东移动本部员工考勤管理办法.doc · 附表1-1 员工休假审批流程（除年休假外）",
+          "evidence": "广东移动本部员工考勤管理办法.doc · 第23、24、60、94、203、206段（含表格）\n广东移动员工假期管理办法.doc · 第126段（含表格）\n广东移动本部员工考勤管理办法.doc · 附表1-1 员工休假审批流程（除年休假外）",
           "origins": [
             "意图测试问题524.xlsx / Sheet1 / 第 34 行",
             "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 27 行"
@@ -2807,7 +3267,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         }
       ]
@@ -2829,7 +3289,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -2851,7 +3311,7 @@
           ],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -2865,7 +3325,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -2879,7 +3339,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -2902,7 +3362,7 @@
           ],
           "intentOnly": true,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         }
       ]
@@ -2937,7 +3397,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -2953,7 +3413,23 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
+          "eligible": true
+        },
+        {
+          "id": "poc-57192dc835fe1f19",
+          "question": "案件管理",
+          "answer": "如果查人力资源档案，重大案件文件需即时归档。如果查法院判决支付，投资分册按供应商能否提供发票等条件区分处理。",
+          "evidence": "广东移动人力资源文件归档整理细则.doc · 第38段（含表格）\n广东移动财务报账指引手册（投资项目分册）.docx · 第1887、1888、1889段（含表格）",
+          "origins": [
+            "POC测试问答-2024.05.28.xlsx / Sheet1 / 第 13 行",
+            "意图识别-2024.05.23.xlsx / Sheet1 / 第 13 行"
+          ],
+          "scenes": [],
+          "intentOnly": true,
+          "answerSource": "document",
+          "evidenceNote": "请核对案件处理环节。档案归档和判决支付各有材料，不能作为公司案件管理制度全文。",
+          "mode": "positive",
           "eligible": true
         }
       ]
@@ -2975,7 +3451,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 23 行",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -2990,7 +3466,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -3004,7 +3480,7 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -3027,7 +3503,7 @@
           ],
           "intentOnly": true,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         }
       ]
@@ -3066,7 +3542,33 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
+          "eligible": true
+        },
+        {
+          "id": "poc-e6805754feb53131",
+          "question": "停车场的安全管理",
+          "answer": "全球通大厦规定员工家属随车进车库时需报备，电动自行车不能进大厦，自行车须停在负一层指定区域。",
+          "evidence": "广东全球通大厦出入管理规定.docx · 第119、124、125段（含表格）",
+          "origins": [
+            "POC测试问答-2024.05.28.xlsx / Sheet1 / 第 26 行",
+            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 12 行",
+            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 12 行",
+            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 12 行",
+            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 12 行",
+            "POC测试-百度.xlsx / 意图识别测试问题 / 第 12 行",
+            "意图测试问题50个.xlsx / Sheet1 / 第 7 行",
+            "意图测试问题524.xlsx / Sheet1 / 第 9 行",
+            "意图测试问题V2.xlsx / Sheet1 / 第 12 行",
+            "意图识别-2024.05.23.xlsx / Sheet1 / 第 26 行"
+          ],
+          "scenes": [
+            "通用知识助手技能"
+          ],
+          "intentOnly": true,
+          "answerSource": "document",
+          "evidenceNote": "这里只涉及车库出入和车辆停放限制，未列停车场事故处理或完整安全管理制度。",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -3081,9 +3583,71 @@
           "scenes": [],
           "intentOnly": true,
           "answerSource": "document",
-          "evidenceStatus": "限定场景",
           "evidenceNote": "适用于全球通大厦员工办卡入口。访客、驻点人员另有流程。",
-          "mode": "scoped",
+          "mode": "positive",
+          "eligible": true
+        },
+        {
+          "id": "poc-99fc8935128c6415",
+          "question": "行政服务各接口人联系方式（车辆、停车、物业、安全、工卡、餐厅、配套等）？",
+          "answer": "如果是全球通大厦出入服务，物业保安部负责外来人员证件检查，前台负责发放出入证件，西大堂一站式服务站负责驻点证等证件。紧急施工的出入管理联系人可咨询物业公司服务热线。",
+          "evidence": "广东全球通大厦出入管理规定.docx · 第14、15、17、18、105、107、108、109、116段（含表格）",
+          "origins": [
+            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 52 行"
+          ],
+          "scenes": [],
+          "intentOnly": false,
+          "answerSource": "document",
+          "evidenceNote": "出入规定第5.3.6条的号码用于特定来访报备。未见覆盖停车、餐厅等全部行政服务的联系人清单，请先核对服务事项。",
+          "mode": "positive",
+          "eligible": true
+        },
+        {
+          "id": "poc-23ddc6d7e17525aa",
+          "question": "通用办公设备维修申请流程？",
+          "answer": "若在全球通大厦且涉及非工作时间设备故障抢修，需求部门须发邮件说明人员信息并办理审批，人员由需求部门员工带入。办公家具维修人员进楼另有凭维修申请单等办理专项工作证的要求。",
+          "evidence": "广东全球通大厦出入管理规定.docx · 第114、116段（含表格）",
+          "origins": [
+            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 17 行",
+            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 17 行",
+            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 17 行",
+            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 17 行",
+            "POC测试-百度.xlsx / 意图识别测试问题 / 第 17 行",
+            "意图测试问题50个.xlsx / Sheet1 / 第 12 行",
+            "意图测试问题524.xlsx / Sheet1 / 第 17 行",
+            "意图测试问题V2.xlsx / Sheet1 / 第 17 行"
+          ],
+          "scenes": [
+            "通用知识助手技能"
+          ],
+          "intentOnly": true,
+          "answerSource": "document",
+          "evidenceNote": "这是抢修、维修人员进楼的流程。未查到普通办公设备报修工单的提交入口，请确认故障类型和地点。",
+          "mode": "positive",
+          "eligible": true
+        },
+        {
+          "id": "poc-f14ae68afd210036",
+          "question": "游泳池可以带家属吗？",
+          "answer": "全球通大厦允许员工家属由员工本人到西门登记后带进带出，活动范围限于配套服务区域。随车进入车库时需另行报备。",
+          "evidence": "广东全球通大厦出入管理规定.docx · 第119段（含表格）",
+          "origins": [
+            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 22 行",
+            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 22 行",
+            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 22 行",
+            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 22 行",
+            "POC测试-百度.xlsx / 意图识别测试问题 / 第 22 行",
+            "意图测试问题50个.xlsx / Sheet1 / 第 17 行",
+            "意图测试问题524.xlsx / Sheet1 / 第 24 行",
+            "意图测试问题V2.xlsx / Sheet1 / 第 22 行"
+          ],
+          "scenes": [
+            "通用知识助手技能"
+          ],
+          "intentOnly": true,
+          "answerSource": "document",
+          "evidenceNote": "大厦访客规则未点名游泳池。进入配套服务区不等于获得泳池使用资格，请另核泳池准入要求。",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -3108,24 +3672,23 @@
           ],
           "intentOnly": true,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
           "eligible": true
         },
         {
           "id": "poc-ba8a0286b8184db6",
           "question": "全球通大楼访客申请后收不到短信怎么办",
-          "answer": "通常应由被访人审批，普通访客凭审批通过的短信到西大堂前台办证。材料没有说明收不到短信时如何处理。",
-          "evidence": "广东全球通大厦出入管理规定.docx · 第44、100、103段（含表格）",
+          "answer": "普通访客要先提交信息，由被访人审批，收到审批通过的短信后到西大堂前台办证。可先核对审批是否完成。东裙楼开会访客另有凭会议通知办理的规定。",
+          "evidence": "广东全球通大厦出入管理规定.docx · 第44、45、103、106段（含表格）",
           "origins": [
             "意图测试问题524.xlsx / Sheet1 / 第 25 行"
           ],
           "scenes": [],
           "intentOnly": true,
           "answerSource": "document",
-          "evidenceStatus": "关键依据不足",
-          "evidenceNote": "明确的是正常审批和凭短信办证。未找到短信未送达时的补发、排查或替代办法。",
-          "mode": "hold",
-          "eligible": false
+          "evidenceNote": "请按来访类型核对。现有条款没有提供短信补发或短信故障处理步骤，不能把会议访客的例外用于普通访客。",
+          "mode": "positive",
+          "eligible": true
         }
       ]
     },
@@ -3162,7 +3725,23 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "mode": "direct",
+          "mode": "positive",
+          "eligible": true
+        },
+        {
+          "id": "poc-096f1f2a06981b04",
+          "question": "全程管控",
+          "answer": "合同全过程管理覆盖起草、审批、定稿打印、签署用印、归档、履行、变动、办结。党建材料中也有考评全流程闭环管理、发展党员全流程管理的要求。",
+          "evidence": "广东移动集中化合同管理系统操作手册.docx · 第464段（含表格）\n广东移动直属党委党建工作要点.docx · 第18段（含表格）\n党员应知应会（企业实践篇）.pdf · 第7页",
+          "origins": [
+            "POC测试问答-2024.05.28.xlsx / Sheet1 / 第 20 行",
+            "意图识别-2024.05.23.xlsx / Sheet1 / 第 20 行"
+          ],
+          "scenes": [],
+          "intentOnly": true,
+          "answerSource": "document",
+          "evidenceNote": "原题没有限定管控对象。请按合同管理、党建考评或党员发展分别查阅。",
+          "mode": "positive",
           "eligible": true
         }
       ]
@@ -3171,6 +3750,22 @@
       "id": "POC-29",
       "title": "广东移动财务报账指引手册（投资项目分册）",
       "questions": [
+        {
+          "id": "poc-9b888728f4ab39c8",
+          "question": "竣工验收主要工作内容包含",
+          "answer": "就投资项目的报账环节，投资类服务合同列有初验或终验的验收款，附件表列出结算表或造价审定书、验收文或签章的验收报告等。",
+          "evidence": "广东移动财务报账指引手册（投资项目分册）.docx · 第582、584、589、590、622、627段（含表格）",
+          "origins": [
+            "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 36 行",
+            "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 92 行"
+          ],
+          "scenes": [],
+          "intentOnly": false,
+          "answerSource": "document",
+          "evidenceNote": "这里能核对验收涉及的报账材料。竣工验收由谁组织、现场核验和决算的完整工作内容，仍需工程验收制度确认。",
+          "mode": "positive",
+          "eligible": true
+        },
         {
           "id": "poc-ebdb30cca303fd74",
           "question": "对合作单位违规违约行为处理，须以合同为依据，根据情节轻重主要包括哪几种形式？",
@@ -3183,9 +3778,8 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "evidenceStatus": "部分依据",
           "evidenceNote": "这两处只支持供应商赔偿和负面行为查询。原问答表列了六种处理方式，尚不能据此确认完整清单或处罚分级。",
-          "mode": "partial",
+          "mode": "positive",
           "eligible": true
         },
         {
@@ -3199,21 +3793,76 @@
           "scenes": [],
           "intentOnly": false,
           "answerSource": "document",
-          "evidenceStatus": "部分依据",
           "evidenceNote": "这里只覆盖投资分册的报废费用及赔款冲抵。责任鉴定、保险理赔、实物处置期限仍需相应管理制度。",
-          "mode": "partial",
+          "mode": "positive",
+          "eligible": true
+        },
+        {
+          "id": "poc-e82320bfabb8e2a2",
+          "question": "土建类工程项目初验竣工决算报表",
+          "answer": "若查工程验收款报账，投资分册的服务合同附件表中列有初验、终验，相关材料包括结算表或造价审定书、验收证明。",
+          "evidence": "广东移动财务报账指引手册（投资项目分册）.docx · 第582、584、585、589、590、622、627段（含表格）",
+          "origins": [
+            "POC测试问答-2024.05.28.xlsx / Sheet1 / 第 27 行",
+            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 13 行",
+            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 13 行",
+            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 13 行",
+            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 13 行",
+            "POC测试-百度.xlsx / 意图识别测试问题 / 第 13 行",
+            "意图测试问题50个.xlsx / Sheet1 / 第 8 行",
+            "意图测试问题524.xlsx / Sheet1 / 第 10 行",
+            "意图测试问题V2.xlsx / Sheet1 / 第 13 行",
+            "意图识别-2024.05.23.xlsx / Sheet1 / 第 27 行"
+          ],
+          "scenes": [
+            "通用知识助手技能"
+          ],
+          "intentOnly": true,
+          "answerSource": "document",
+          "evidenceNote": "请核对所需的是验收款报账附件还是竣工决算报表。前者可查，未找到土建类初验竣工决算报表模板。",
+          "mode": "positive",
+          "eligible": true
+        },
+        {
+          "id": "poc-d2fb4a79e4ad6129",
+          "question": "竣工验收报告由哪一个单位出具？",
+          "answer": "投资分册在验收证明中列出验收文或签章的验收报告。",
+          "evidence": "广东移动财务报账指引手册（投资项目分册）.docx · 第572、627段（含表格）",
+          "origins": [
+            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 7 行"
+          ],
+          "scenes": [],
+          "intentOnly": false,
+          "answerSource": "document",
+          "evidenceNote": "能核对报账认可的证明形式，但条文没有明确指定出具竣工验收报告的单位。请核对项目验收文件。",
+          "mode": "positive",
+          "eligible": true
+        },
+        {
+          "id": "poc-a2607c9ce39bbf38",
+          "question": "决算审计完成后，审计部门应在多少日内及时补充列支决算审计费",
+          "answer": "投资分册写明，在建工程审计费用分摊时可用工程类项目支出调整报账单，业务场景选“审计费调整”。举例中列出项目编号、任务编号和支出类型。",
+          "evidence": "广东移动财务报账指引手册（投资项目分册）.docx · 第843、845、861、899、901、904、905段（含表格）",
+          "origins": [
+            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 12 行"
+          ],
+          "scenes": [],
+          "intentOnly": false,
+          "answerSource": "document",
+          "evidenceNote": "可核实审计费调整的操作和实例。调整分摊与补充列支的时间要求不同，手册没有证明原表所列的15日期限。",
+          "mode": "positive",
           "eligible": true
         }
       ]
     },
     {
       "id": "unlinked",
-      "title": "未核实作答依据",
+      "title": "仅测误召回",
       "questions": [
         {
           "id": "poc-09faf69cff52dec6",
           "question": "如果员工在停车场内发生交通事故，他们应该怎么处理？",
-          "answer": "1、如果员工在停车场内发生交通事故，他们应当立即停车，保护现场。\n2、如果造成人身伤亡，他们应当立即抢救受伤人员，并迅速报告公安机关交通管理部门，同时向单位车辆管理部门报告事故情况。\n3、乘车人应当予以协助。\n4、此外，根据公司的规定，员工还应主动联系大厦停车场管理员或致电员工服务热线18818812580报备。公司会根据具体情况执行第四十八至四十九条的应急预案和处理流程。",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 19 行",
@@ -3222,15 +3871,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 19 行",
-          "evidenceStatus": "原表答案待核",
+          "originalAnswer": "1、如果员工在停车场内发生交通事故，他们应当立即停车，保护现场。\n2、如果造成人身伤亡，他们应当立即抢救受伤人员，并迅速报告公安机关交通管理部门，同时向单位车辆管理部门报告事故情况。\n3、乘车人应当予以协助。\n4、此外，根据公司的规定，员工还应主动联系大厦停车场管理员或致电员工服务热线18818812580报备。公司会根据具体情况执行第四十八至四十九条的应急预案和处理流程。",
+          "evidenceStatus": "仅测误召回",
           "evidenceNote": "问答表列有事故处理步骤。大厦出入规定5.3.6涉及非工作时间访客报备，不能证明停车场事故处理流程。",
-          "mode": "hold",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-96b46d05294dad0f",
           "question": "十一个坚持是什么？",
-          "answer": "十一个坚持：\n1. 坚持党对全面依法治国的领导\n2. 坚持以人民为中心\n3. 坚持中国特色社会主义法治道路\n4. 坚持依宪治国、依宪执政\n5. 坚持在法治轨道上推进国家治理体系和治理能力现代化\n6. 坚持建设中国特色社会主义法治体系\n7. 坚持依法治国、依法执政、依法行政共同推进，法治国家、法治政府、法治社会一体建设\n8. 坚持全面推进科学立法、严格执法、公正司法、全民守法\n9. 坚持统筹推进国内法治和涉外法治\n10.坚持建设德才兼备的高素质法治工作队伍\n11.坚持抓住领导干部这个“关键少数”",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 25 行",
@@ -3240,33 +3890,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 25 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。《理论知识篇》第3页讲十四个坚持，不能用来核实原表的法治领域十一个坚持。",
-          "mode": "hold",
-          "eligible": false
-        },
-        {
-          "id": "poc-e35da5fcac30b775",
-          "question": "怎么申请公务网约车",
-          "answer": "您好，申请公务网约车通常需要遵循以下流程：\n1.通过商旅100平台的“商旅100-申请单-外勤用车申请”提交用车申请。\n2.在申请单中，详细填写用车事由、目的地、往返时间、乘车人数等信息。\n3.用车申请需经过审批。在工作日8:30-17:30期间，特定岗位员工（如一线网格员工、县/区分公司网络部员工、政企部门客户经理等）的用车申请需经网格长、网络部主任、政企BU总监等相关职务人员审批。其他用车申请则需经部门领导审批。\n4.一旦审批通过，按照审批的内容使用网约车。如果需要变更原申请内容，应重新提交用车申请。\n请确保在用车前完成申请和审批流程，并根据公司的具体管理细则执行。如果有特殊情况，如防汛防台、抗灾抢险等紧急公务，可以先由车辆管理人员派车，事后两个工作日内补办申请。",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 27 行",
-            "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 54 行",
-            "POC提问邱颖初版.xlsx / Sheet1 / 第 3 行"
-          ],
-          "scenes": [],
-          "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 27 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。原表来源栏写明问题有歧义、待核查。部门租赁用车规定不能证明公务网约车申请入口。",
-          "mode": "hold",
+          "originalAnswer": "十一个坚持：\n1. 坚持党对全面依法治国的领导\n2. 坚持以人民为中心\n3. 坚持中国特色社会主义法治道路\n4. 坚持依宪治国、依宪执政\n5. 坚持在法治轨道上推进国家治理体系和治理能力现代化\n6. 坚持建设中国特色社会主义法治体系\n7. 坚持依法治国、依法执政、依法行政共同推进，法治国家、法治政府、法治社会一体建设\n8. 坚持全面推进科学立法、严格执法、公正司法、全民守法\n9. 坚持统筹推进国内法治和涉外法治\n10.坚持建设德才兼备的高素质法治工作队伍\n11.坚持抓住领导干部这个“关键少数”",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "原问题表给出法治领域的回答。理论知识篇第3页的“十四个坚持”不能证明“十一个坚持”。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-3dedf1549333c297",
           "question": "工程项目开工前，谁进行施工安全技术交底？",
-          "answer": "在工程项目开工前，施工单位项目负责人/项目技术负责人应针对项目特点对全体施工作业班组、作业人员进行施工安全技术交底，对施工安全重点部位和环节以及安全施工技术要求和措施进行详细说明，形成安全技术交底记录，由双方签字确认。",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 34 行",
@@ -3276,15 +3909,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 34 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。原表区分项目负责人和项目技术负责人。在 29 份可抽取正文中未找到“施工安全技术交底”这项职责。",
-          "mode": "hold",
+          "originalAnswer": "在工程项目开工前，施工单位项目负责人/项目技术负责人应针对项目特点对全体施工作业班组、作业人员进行施工安全技术交底，对施工安全重点部位和环节以及安全施工技术要求和措施进行详细说明，形成安全技术交底记录，由双方签字确认。",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "原表区分项目负责人和项目技术负责人。在 29 份可抽取正文中未找到“施工安全技术交底”这项职责。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-f2327b81d8f2be0f",
           "question": "对文明施工的检查内容包括",
-          "answer": "施工现场检查主要包括人员资格、安全防护执行情况、执行安全操作规范情况、文明施工情况、工器具检查、施工质量及施工工艺规范执行情况等方面。\n对文明施工的检查内容包括施工环境、围挡标识、施工场地材料堆放、现场防火、施工现场标牌设置、现场照明、施工现场恢复、保健急救措施、扬尘排污情况等;",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 35 行",
@@ -3294,32 +3928,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 35 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。两份表的正确答案列有现场检查清单，投资分册的验收附件不能证明文明施工检查项目。",
-          "mode": "hold",
-          "eligible": false
-        },
-        {
-          "id": "poc-9b888728f4ab39c8",
-          "question": "竣工验收主要工作内容包含",
-          "answer": "（一）工程实施部门编制竣工验收报告，财务部门汇总竣工决算报表，供验收小组审查。正式竣工验收报告和正式竣工决算报表的信息应完整、准确，填写规范。正式竣工决算报表内容应符合公司建设项目财务管理相关规定；\n（二）验收小组严格审查项目范围，对于项目范围有变更记录的应检查变更审批是否符合规范，并根据变更后的规模和范围进行验收；\n（三）验收小组审查项目进度管理情况，对实际完工时间超出计划的应在验收结论中记录，工程实施部门应在正式竣工报告的经验教训总结中进行相关总结；\n（四）验收小组应审查系统试运行报告以及竣工验收报告（含工程资料归集情况）、正式竣工决算报表，确认遗留问题解决情况；\n（五）验收小组要在竣工验收会上形成验收结论，明确是否通过竣工验收，对验收结论进行签字确认并形成会议纪要或通过信息化系统形成电子审批流程记录；\n（六）工程实施部门将项目验收情况和验收结论报工程管理部门进行竣工验收批复；\n（七）工程实施部门可根据竣工验收批复出具竣工验收证书用于付款、归档等相关工作；\n（八）竣工验收完成的标志为工程管理部门完成竣工验收批复。\n施工单位、监理单位应在竣工验收后将施工、监理相关工程资料向工程实施部门移交。\n竣工验收批复后15日内，工程实施部门应完成竣工验收备案。",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 36 行",
-            "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 92 行"
-          ],
-          "scenes": [],
-          "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 36 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。投资分册第572、627段只规定报账所需的验收证明，不能推出竣工验收的工作清单。",
-          "mode": "hold",
+          "originalAnswer": "施工现场检查主要包括人员资格、安全防护执行情况、执行安全操作规范情况、文明施工情况、工器具检查、施工质量及施工工艺规范执行情况等方面。\n对文明施工的检查内容包括施工环境、围挡标识、施工场地材料堆放、现场防火、施工现场标牌设置、现场照明、施工现场恢复、保健急救措施、扬尘排污情况等;",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "两份表的正确答案列有现场检查清单，投资分册的验收附件不能证明文明施工检查项目。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-7b518f505f463342",
           "question": "施工单位应在施工组织设计中就安全生产管理措施明确哪些内容？",
-          "answer": "（一）项目负责人及专职安全生产管理人员；\n（二）针对项目特点的安全生产技术措施；\n（三）施工现场临时用电方案；\n（四）安全生产应急预案。",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 38 行",
@@ -3328,15 +3946,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 38 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。缺施工组织设计中安全生产条款的依据。",
-          "mode": "hold",
+          "originalAnswer": "（一）项目负责人及专职安全生产管理人员；\n（二）针对项目特点的安全生产技术措施；\n（三）施工现场临时用电方案；\n（四）安全生产应急预案。",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "缺施工组织设计中安全生产条款的依据。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-536f7d84936462b6",
           "question": "光模块的作用是什么？",
-          "answer": "在光通信中，信息的传送与接收都是靠光模块来实现的：在发送端，光模块完成电/光转换。光在光纤中传输。在接收端，光模块实现光/电转换。",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 39 行",
@@ -3346,15 +3965,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 39 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。原表写了发送端电转光、接收端光转电。29 份可抽取正文均未找到“光模块”，暂时不能标出应命中的材料。",
-          "mode": "hold",
+          "originalAnswer": "在光通信中，信息的传送与接收都是靠光模块来实现的：在发送端，光模块完成电/光转换。光在光纤中传输。在接收端，光模块实现光/电转换。",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "原表写了发送端电转光、接收端光转电。29 份可抽取正文均未找到“光模块”，暂时不能标出应命中的材料。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-d8437c1207ddb4ad",
           "question": "什么是POL?",
-          "answer": "POL是园区局域网，采用的是基于PON技术的新型局域网组网方案，当然也充分遗传了光纤和P2MP架构的优势，一纤承载全业务，超宽、极简、无源、易部署易运维自然不在话下。POL采用OLT （Optical Line Terminal，光线路终端）为汇聚网元，部署在核心机房，末端业务接入通过不同业务类型的ONU（Optical Network Unit，光网络单元）实现。",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 40 行",
@@ -3364,15 +3984,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 40 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。需有 POL 的定义及适用场景。现有材料未定位到对应技术说明。",
-          "mode": "hold",
+          "originalAnswer": "POL是园区局域网，采用的是基于PON技术的新型局域网组网方案，当然也充分遗传了光纤和P2MP架构的优势，一纤承载全业务，超宽、极简、无源、易部署易运维自然不在话下。POL采用OLT （Optical Line Terminal，光线路终端）为汇聚网元，部署在核心机房，末端业务接入通过不同业务类型的ONU（Optical Network Unit，光网络单元）实现。",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "需有 POL 的定义及适用场景。现有材料未定位到对应技术说明。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-a51a3141e83cfbe2",
           "question": "重要数据业务相关平台系统遭到攻击，服务中断12小时以上的安全事件属于什么类型的安全事件？",
-          "answer": "重要数据业务相关平台系统遭到攻击，服务中断12小时以上的安全事件属于特别重大数据安全事件。",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 41 行",
@@ -3382,15 +4003,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 41 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。需要能核对平台类型、中断时长与事件等级关系的分级表。",
-          "mode": "hold",
+          "originalAnswer": "重要数据业务相关平台系统遭到攻击，服务中断12小时以上的安全事件属于特别重大数据安全事件。",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "需要能核对平台类型、中断时长与事件等级关系的分级表。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-9063fdeac89d23e1",
           "question": "GPS系统中，哪个部分不需要接地？",
-          "answer": "GPS系统中，GPS蘑菇头不需要接地。",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 42 行",
@@ -3400,15 +4022,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 42 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。缺可核实 GPS 设备接地要求的安装规范。",
-          "mode": "hold",
+          "originalAnswer": "GPS系统中，GPS蘑菇头不需要接地。",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "缺可核实 GPS 设备接地要求的安装规范。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-f6a4b53f15c063ea",
           "question": "1. ZigBee的组网有哪些特点？",
-          "answer": "ZigBee技术中，使用网状网拓扑结构，支持自动路由、动态组网、直序扩频的方式。这些特点，使之能够满足工业自动化控制现场的需要（低数据量，低成本，低功耗，高可靠性）。",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 43 行",
@@ -3418,15 +4041,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 43 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。需核对 ZigBee 的组网技术说明。",
-          "mode": "hold",
+          "originalAnswer": "ZigBee技术中，使用网状网拓扑结构，支持自动路由、动态组网、直序扩频的方式。这些特点，使之能够满足工业自动化控制现场的需要（低数据量，低成本，低功耗，高可靠性）。",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "需核对 ZigBee 的组网技术说明。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-8298ae10c0b03651",
           "question": "路由器的工作模式有哪些？",
-          "answer": "它的工作模式众多，可分为路由模式和AP模式。AP模式又可以细分为AP模式、中继模式、桥接模式及客户端模式。",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 44 行",
@@ -3436,69 +4060,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet3 / 第 44 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。供应链常见问题用户侧第307行是路由器选购方法，不能证明设备的工作模式。",
-          "mode": "hold",
-          "eligible": false
-        },
-        {
-          "id": "poc-cc339c6c19860b3d",
-          "question": "仅产生商旅100的机票费用，仍需要进行报销嘛？",
-          "answer": "不需要，如果出差结束后无需报销差旅补贴，员工只需要确认机票及酒店相关信息即可。",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 3 行",
-            "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 62 行",
-            "POC提问邱颖初版.xlsx / Sheet1 / 第 11 行"
-          ],
-          "scenes": [],
-          "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 3 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。《差旅费管理办法》写了报销通则，未核到“只发生商旅100机票费且不领补贴”的特例。另见POC测试问答-2024.05.28.xlsx / Sheet3 / 第 62 行的“正确答案”列。",
-          "mode": "hold",
-          "eligible": false
-        },
-        {
-          "id": "poc-d686b2677663b199",
-          "question": "用已作废的出差申请预定了机票，这个要怎么处理？",
-          "answer": "已作废的出差申请不能预订机票，需退票后用新申请的出差申请单进行预订",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 4 行",
-            "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 63 行",
-            "POC提问邱颖初版.xlsx / Sheet1 / 第 12 行"
-          ],
-          "scenes": [],
-          "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 4 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。《差旅费管理办法》第十一条要求通过原商旅平台办理退改，但未规定申请单作废后必须退票再用新单重订。另见POC测试问答-2024.05.28.xlsx / Sheet3 / 第 63 行的“正确答案”列。",
-          "mode": "hold",
-          "eligible": false
-        },
-        {
-          "id": "poc-87d24cc543ed333d",
-          "question": "如何补充需要补充出差人",
-          "answer": "1、在原出差申请单没有关联结算的情况下，可以将原出差申请单作废后重提出差申请单；\n2、已发起报账的出差申请单不能直接作废，需要先删除关联的结算单，然后再作废出差申请单。如果结算单已完成所有的报账流程，则不能修改 3、让补充的出差人自己提一张出差申请",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 9 行",
-            "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 76 行",
-            "POC提问邱颖初版.xlsx / Sheet1 / 第 25 行"
-          ],
-          "scenes": [],
-          "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 9 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。差旅办法第二十七条、第二十九条说明申请和结算时的信息填写要求，未说明如何补加出差人或解除已关联的结算单。另见POC测试问答-2024.05.28.xlsx / Sheet3 / 第 76 行的“正确答案”列。",
-          "mode": "hold",
+          "originalAnswer": "它的工作模式众多，可分为路由模式和AP模式。AP模式又可以细分为AP模式、中继模式、桥接模式及客户端模式。",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "供应链常见问题用户侧第307行是路由器选购方法，不能证明设备的工作模式。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-8f38f69aa37993dc",
           "question": "渠道保证金退费需要哪些材料",
-          "answer": "（1）付款确认单（退保证金及收入类、资金调拨类报账付款确认单）（附件1）\n（2）保证金退还审批表(附件2)\n（3）CMOP系统审批流截图（需经经办人、审核人、部门经理签名和盖部门章）/社会网点退出申请单(部分退还保证金无需该附件)（附件3）\n（4）（如有）营业执照\n（5）经营者或法人身份证复印件\n（6）账户信息证明\n（7）保证金收据或收据遗失证明（保证金收据的供应商名称、收款日期、收款金额需与报账一致，有经办人签名、公司财务专用章盖章）(附件4)\n（8）如因企业注销等原因，无法提供企业盖章说明的，可提供工商局企业注销证明及法人签章。\n（9）（如有）相关的公文、请示、合同",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 12 行",
@@ -3508,15 +4079,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.30.xlsx / Sheet1 / 第 12 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。渠道保证金与工程保修、履约保证金不同。没有核到渠道退费附件清单。另见POC测试问答-2024.05.28.xlsx / Sheet3 / 第 79 行的“正确答案”列。",
-          "mode": "hold",
+          "originalAnswer": "（1）付款确认单（退保证金及收入类、资金调拨类报账付款确认单）（附件1）\n（2）保证金退还审批表(附件2)\n（3）CMOP系统审批流截图（需经经办人、审核人、部门经理签名和盖部门章）/社会网点退出申请单(部分退还保证金无需该附件)（附件3）\n（4）（如有）营业执照\n（5）经营者或法人身份证复印件\n（6）账户信息证明\n（7）保证金收据或收据遗失证明（保证金收据的供应商名称、收款日期、收款金额需与报账一致，有经办人签名、公司财务专用章盖章）(附件4)\n（8）如因企业注销等原因，无法提供企业盖章说明的，可提供工商局企业注销证明及法人签章。\n（9）（如有）相关的公文、请示、合同",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "渠道保证金退费须有渠道业务的附件清单。投资分册第1623至1628段是工程保修期届满后的保证金退还示例，适用对象不同。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-1dfcc649c8ba73da",
           "question": "通信体系如何分类？",
-          "answer": "通信体系主要分为三大类：公网通信、专网通信以及ISM频段通信。\n\n1. 公网通信：这是由运营商提供服务的通信网络，服务于广大消费者，包括个人、家庭和普通企业用户。服务形式多样，如蜂窝移动通信、光纤宽带和有线电视等。\n\n2. 专网通信：这类通信网络主要用于特殊政府部门或企业，如轨道交通、民航、船运、公安、消防和电力系统等。专网通信可以由运营商建设并提供服务，也可以由用户自行建设和维护，军网通信是其中一种特殊的专网。\n\n3. ISM频段通信：这些频段被各国划分为工业、科学和医学用途，允许在限定功率下自由使用。常见的Wi-Fi和蓝牙技术就属于ISM频段通信，由于功率低、传输距离短，通常不会干扰公网或专网，但频段资源有限，可能导致网络拥挤和速率下降。\n\n每种通信技术因其特点适用于不同的场景和用户，有的技术仅用于公网，有的则在公网和专网中通用，且它们有着各自不同的网络架构和复杂程度。",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 19 行"
@@ -3524,15 +4096,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 19 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。未找到将通信体系划分为公网、专网和 ISM 频段通信的分类依据。",
-          "mode": "hold",
+          "originalAnswer": "通信体系主要分为三大类：公网通信、专网通信以及ISM频段通信。\n\n1. 公网通信：这是由运营商提供服务的通信网络，服务于广大消费者，包括个人、家庭和普通企业用户。服务形式多样，如蜂窝移动通信、光纤宽带和有线电视等。\n\n2. 专网通信：这类通信网络主要用于特殊政府部门或企业，如轨道交通、民航、船运、公安、消防和电力系统等。专网通信可以由运营商建设并提供服务，也可以由用户自行建设和维护，军网通信是其中一种特殊的专网。\n\n3. ISM频段通信：这些频段被各国划分为工业、科学和医学用途，允许在限定功率下自由使用。常见的Wi-Fi和蓝牙技术就属于ISM频段通信，由于功率低、传输距离短，通常不会干扰公网或专网，但频段资源有限，可能导致网络拥挤和速率下降。\n\n每种通信技术因其特点适用于不同的场景和用户，有的技术仅用于公网，有的则在公网和专网中通用，且它们有着各自不同的网络架构和复杂程度。",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "未找到将通信体系划分为公网、专网和 ISM 频段通信的分类依据。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-e1ce63e55557085e",
           "question": "InfiniBand的组成单元如何分类？",
-          "answer": "InfiniBand的组成单元分为以下4类：\n· HCA（Host Channel Adapter，主机通道适配器）；\n· TCA（Target Channel Adapter，目标通道适配器）；\n· InfiniBand link（连接通道，可以是电缆或光纤，也可以是板上链路）；\n· InfiniBand交换机和路由器（组网用的）。",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 20 行",
@@ -3541,15 +4114,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 20 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。未查到 InfiniBand 架构及其组成单元的分类说明，原表所列四类暂不能核实。",
-          "mode": "hold",
+          "originalAnswer": "InfiniBand的组成单元分为以下4类：\n· HCA（Host Channel Adapter，主机通道适配器）；\n· TCA（Target Channel Adapter，目标通道适配器）；\n· InfiniBand link（连接通道，可以是电缆或光纤，也可以是板上链路）；\n· InfiniBand交换机和路由器（组网用的）。",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "未查到 InfiniBand 架构及其组成单元的分类说明，原表所列四类暂不能核实。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-f9db7e877e73ed26",
           "question": "如何理解小区和扇区？",
-          "answer": "小区和扇区是无线通信网络中的重要概念。扇区是指基站通过三个天线分别覆盖120°的区域，形成类似扇子的形状，是基站物理覆盖的分区。而小区则是一个逻辑上的服务区域，它是提供终端接入的最小单位。在2G的GSM系统中，小区和扇区是一致的，因为窄带系统会将多个载波组合成一个小区。然而，在3G的WCDMA、4G LTE以及5G网络中，小区通常基于载波来定义，频宽小的网络会使用多个载波构成一个小区，频宽大的网络则可能一个载波就是一个小区。\n\n小区的标识通常由基站识别码（BSIC）或全球小区识别码（CGI）来实现，它允许系统进行参数配置和管理控制。关键的区别在于，小区是否能提供独立的服务。例如，在GSM中，尽管一个小区可能包含多个载波，但只有一个广播BCCH，因此多个载波共同构成小区服务。而在WCDMA和LTE中，不同载波有自己的导频信号，可以视为独立的小区。",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 21 行"
@@ -3557,15 +4131,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 21 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。未找到能说明无线小区、扇区的定义及二者对应关系的网络技术资料。",
-          "mode": "hold",
+          "originalAnswer": "小区和扇区是无线通信网络中的重要概念。扇区是指基站通过三个天线分别覆盖120°的区域，形成类似扇子的形状，是基站物理覆盖的分区。而小区则是一个逻辑上的服务区域，它是提供终端接入的最小单位。在2G的GSM系统中，小区和扇区是一致的，因为窄带系统会将多个载波组合成一个小区。然而，在3G的WCDMA、4G LTE以及5G网络中，小区通常基于载波来定义，频宽小的网络会使用多个载波构成一个小区，频宽大的网络则可能一个载波就是一个小区。\n\n小区的标识通常由基站识别码（BSIC）或全球小区识别码（CGI）来实现，它允许系统进行参数配置和管理控制。关键的区别在于，小区是否能提供独立的服务。例如，在GSM中，尽管一个小区可能包含多个载波，但只有一个广播BCCH，因此多个载波共同构成小区服务。而在WCDMA和LTE中，不同载波有自己的导频信号，可以视为独立的小区。",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "未找到能说明无线小区、扇区的定义及二者对应关系的网络技术资料。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-5b7770702378df40",
           "question": "毫米波的应用场景有哪些？",
-          "answer": "毫米波的应用场景主要包括以下三类：\n1. 密集人群超大业务流量区域的热点覆盖，如车站、机场、体育场、商场和剧院等，用于提供高容量的网络服务。\n2. 产业互联网场景，如智慧园区、智慧工厂、智慧医院、智慧学校和智慧码头等，利用其低时延和高可靠性特性，服务于5G uRLLC场景需求，推动各行业的数字化转型。\n3. 固定无线宽带接入（FWA），在光纤资源不丰富或敷设成本高的地区，使用毫米波作为最后一公里的宽带接入方式。\n\n这些场景充分利用了毫米波的大带宽、低时延和高频率特性，但需要注意的是，由于毫米波覆盖能力较弱，其部署和应用需要采取特定的技术措施来增强信号覆盖和鲁棒性。",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 22 行"
@@ -3573,15 +4148,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 22 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。未找到毫米波适用场景的技术说明，无法核实原表所列三类场景。",
-          "mode": "hold",
+          "originalAnswer": "毫米波的应用场景主要包括以下三类：\n1. 密集人群超大业务流量区域的热点覆盖，如车站、机场、体育场、商场和剧院等，用于提供高容量的网络服务。\n2. 产业互联网场景，如智慧园区、智慧工厂、智慧医院、智慧学校和智慧码头等，利用其低时延和高可靠性特性，服务于5G uRLLC场景需求，推动各行业的数字化转型。\n3. 固定无线宽带接入（FWA），在光纤资源不丰富或敷设成本高的地区，使用毫米波作为最后一公里的宽带接入方式。\n\n这些场景充分利用了毫米波的大带宽、低时延和高频率特性，但需要注意的是，由于毫米波覆盖能力较弱，其部署和应用需要采取特定的技术措施来增强信号覆盖和鲁棒性。",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "未找到毫米波适用场景的技术说明，无法核实原表所列三类场景。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-b9757a9f99aa40bc",
           "question": "符合什么条件的短距离通信可以考虑采用ZigBee技术?",
-          "answer": "ZigBee技术适用于以下条件的短距离通信：\n1. 需要大量数据采集或监控的网点。\n2. 传输的数据量不大，但对设备成本有严格要求。\n3. 高数据传输的可靠性和安全性是必要的。\n4. 设备体积小巧，可能无法容纳大容量充电电池或电源模块。\n5. 可以使用电池供电，以实现低功耗运行。\n6. 地形复杂，需要大范围的网络覆盖，如监测点多的环境。\n7. 在现有的移动网络覆盖不到的地方进行补充通信。\n8. 对于已经使用了现存移动网络进行低数据量传输的遥测遥控系统，ZigBee也是个好选择。\n\n此外，ZigBee采用直序扩频技术，这使得它在抗干扰能力、保密性和可靠性方面表现出色，即使在高干扰环境中也能正常工作，并且能在保持低功耗的同时实现较远的传输距离。不过，由于功率和法规限制，通常ZigBee更适合于近距离通信场景。",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 23 行"
@@ -3589,15 +4165,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 23 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。未找到 ZigBee 适用的通信距离、速率、功耗等选型条件。",
-          "mode": "hold",
+          "originalAnswer": "ZigBee技术适用于以下条件的短距离通信：\n1. 需要大量数据采集或监控的网点。\n2. 传输的数据量不大，但对设备成本有严格要求。\n3. 高数据传输的可靠性和安全性是必要的。\n4. 设备体积小巧，可能无法容纳大容量充电电池或电源模块。\n5. 可以使用电池供电，以实现低功耗运行。\n6. 地形复杂，需要大范围的网络覆盖，如监测点多的环境。\n7. 在现有的移动网络覆盖不到的地方进行补充通信。\n8. 对于已经使用了现存移动网络进行低数据量传输的遥测遥控系统，ZigBee也是个好选择。\n\n此外，ZigBee采用直序扩频技术，这使得它在抗干扰能力、保密性和可靠性方面表现出色，即使在高干扰环境中也能正常工作，并且能在保持低功耗的同时实现较远的传输距离。不过，由于功率和法规限制，通常ZigBee更适合于近距离通信场景。",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "未找到 ZigBee 适用的通信距离、速率、功耗等选型条件。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-7d49bc3e9802be78",
           "question": "RedCap是如何实现低成本的？",
-          "answer": "首先，RedCap的频谱带宽更小。在Sub-6GHz频段，RedCap的带宽为20MHz，小于传统5G的100MHz。其次，RedCap减少了收发天线数量，并降低了MIMO层数。对于Sub-6GHz频段，RedCap终端的接收链路可减少为1个或2个，相应下行MIMO降低为1层或2层接收。这样一来，就降低了对终端射频收发信机和基带处理模块的能力要求。第三，RedCap采用了64QAM这种更简单的调制方式，同样意味着对射频和基带的要求大幅降低。第四，RedCap 采用半双工FDD（HD-FDD），可以在不同时刻在不同频率上进行收发，不需要双工器。不仅节约了成本，还获得了更好的集成能力（双工器一般都比较大），减小了对设备空间的占用，有利于设备的小型化。第五，RedCap引入了一些节省功耗的手段，例如增强的非连续接收特性（eDRX），采用更长的休眠模式，让终端减小功耗，获得更高的续航能力。\n基于上述改动，根据预测，RedCap相比于5G公网终端，在基带和射频侧大约有70%左右的成本降低。更有说法称，RedCap的整体成本可以减小2-5倍，甚至7-8倍。",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 24 行"
@@ -3605,15 +4182,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 24 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。未找到能核对 RedCap 频谱带宽等参数与降成本关系的技术资料。",
-          "mode": "hold",
+          "originalAnswer": "首先，RedCap的频谱带宽更小。在Sub-6GHz频段，RedCap的带宽为20MHz，小于传统5G的100MHz。其次，RedCap减少了收发天线数量，并降低了MIMO层数。对于Sub-6GHz频段，RedCap终端的接收链路可减少为1个或2个，相应下行MIMO降低为1层或2层接收。这样一来，就降低了对终端射频收发信机和基带处理模块的能力要求。第三，RedCap采用了64QAM这种更简单的调制方式，同样意味着对射频和基带的要求大幅降低。第四，RedCap 采用半双工FDD（HD-FDD），可以在不同时刻在不同频率上进行收发，不需要双工器。不仅节约了成本，还获得了更好的集成能力（双工器一般都比较大），减小了对设备空间的占用，有利于设备的小型化。第五，RedCap引入了一些节省功耗的手段，例如增强的非连续接收特性（eDRX），采用更长的休眠模式，让终端减小功耗，获得更高的续航能力。\n基于上述改动，根据预测，RedCap相比于5G公网终端，在基带和射频侧大约有70%左右的成本降低。更有说法称，RedCap的整体成本可以减小2-5倍，甚至7-8倍。",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "未找到能核对 RedCap 频谱带宽等参数与降成本关系的技术资料。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-5f9c2daf3813f43f",
           "question": "CDN的工作流程是怎样的？",
-          "answer": "①、当用户点击APP上的内容，APP会根据URL地址去本地DNS（域名解析系统）寻求IP地址解析。\n②、本地DNS系统会将域名的解析权交给CDN专用DNS服务器。\n③、CDN专用DNS服务器，将CDN的全局负载均衡设备IP地址返回用户。\n④、用户向CDN的负载均衡设备发起内容URL访问请求。\n⑤、CDN负载均衡设备根据用户IP地址，以及用户请求的内容URL，选择一台用户所属区域的缓存服务器。\n⑥、负载均衡设备告诉用户这台缓存服务器的IP地址，让用户向所选择的缓存服务器发起请求。\n⑦、用户向缓存服务器发起请求，缓存服务器响应用户请求，将用户所需内容传送到用户终端。\n⑧、如果这台缓存服务器上并没有用户想要的内容，那么这台缓存服务器就要网站的源服务器请求内容。\n⑨、源服务器返回内容给缓存服务器，缓存服务器发给用户，并根据用户自定义的缓存策略，判断要不要把内容缓存到缓存服务器上。",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 25 行",
@@ -3622,15 +4200,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 25 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。未找到覆盖 DNS 解析、节点调度及内容返回的 CDN 流程说明。",
-          "mode": "hold",
+          "originalAnswer": "①、当用户点击APP上的内容，APP会根据URL地址去本地DNS（域名解析系统）寻求IP地址解析。\n②、本地DNS系统会将域名的解析权交给CDN专用DNS服务器。\n③、CDN专用DNS服务器，将CDN的全局负载均衡设备IP地址返回用户。\n④、用户向CDN的负载均衡设备发起内容URL访问请求。\n⑤、CDN负载均衡设备根据用户IP地址，以及用户请求的内容URL，选择一台用户所属区域的缓存服务器。\n⑥、负载均衡设备告诉用户这台缓存服务器的IP地址，让用户向所选择的缓存服务器发起请求。\n⑦、用户向缓存服务器发起请求，缓存服务器响应用户请求，将用户所需内容传送到用户终端。\n⑧、如果这台缓存服务器上并没有用户想要的内容，那么这台缓存服务器就要网站的源服务器请求内容。\n⑨、源服务器返回内容给缓存服务器，缓存服务器发给用户，并根据用户自定义的缓存策略，判断要不要把内容缓存到缓存服务器上。",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "未找到覆盖 DNS 解析、节点调度及内容返回的 CDN 流程说明。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-f7d6e172968461a8",
           "question": "5G核心网有什么特别之处？",
-          "answer": "5G核心网相比4G核心网，变化是颠覆性的。从硬件平台到软件架构，全部发生了根本性的变化。硬件平台上，5G核心网采用了NFV虚拟化技术，使用x86通用硬件平台替换了以往的设备商自研专用平台，实现了云化。硬件资金投入更低，网络运维更加简单高效。软件架构上，5G核心网引入了SBA微服务架构，将业务进一步细化，部署起来更加灵活、敏捷。这些变化，使得5G核心网可以更高效地创建“网络切片”。网络切片通过灵活的网络资源组合，为不同行业的5G用例保障不同的QoS（服务质量），满足不同用户场景的需求。和4G主要服务于消费互联网不同，5G网络80%的应用场景在产业互联网上。5G高速率、低时延、高可靠性、海量连接的特点，将为各个行业提供多样化的业务用例。除了网络切片之外，5G还为MEC移动边缘计算提供了很好的成长土壤。5G核心网的用户面和控制面彻底分离，UPF（用户面功能）实现下沉和分布式部署。这就是为了更好地集成MEC（移动边缘计算）。",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 26 行"
@@ -3638,15 +4217,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 26 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。未查到可对比 4G、5G 核心网架构及功能变化的技术资料。",
-          "mode": "hold",
+          "originalAnswer": "5G核心网相比4G核心网，变化是颠覆性的。从硬件平台到软件架构，全部发生了根本性的变化。硬件平台上，5G核心网采用了NFV虚拟化技术，使用x86通用硬件平台替换了以往的设备商自研专用平台，实现了云化。硬件资金投入更低，网络运维更加简单高效。软件架构上，5G核心网引入了SBA微服务架构，将业务进一步细化，部署起来更加灵活、敏捷。这些变化，使得5G核心网可以更高效地创建“网络切片”。网络切片通过灵活的网络资源组合，为不同行业的5G用例保障不同的QoS（服务质量），满足不同用户场景的需求。和4G主要服务于消费互联网不同，5G网络80%的应用场景在产业互联网上。5G高速率、低时延、高可靠性、海量连接的特点，将为各个行业提供多样化的业务用例。除了网络切片之外，5G还为MEC移动边缘计算提供了很好的成长土壤。5G核心网的用户面和控制面彻底分离，UPF（用户面功能）实现下沉和分布式部署。这就是为了更好地集成MEC（移动边缘计算）。",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "未查到可对比 4G、5G 核心网架构及功能变化的技术资料。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-ddc907c84ea83ac8",
           "question": "计划参加人符合哪些条件可以领取年金?",
-          "answer": "符合以下条件之一，计划参加人可以领取年金：\n达到按国家规定退休年龄，办理了退休手续；\n身故；\n出国出境定居。\n计划参加人退休时，个人账户中个人缴费积累额可由员工本人选择一次性或分期领取。",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 30 行"
@@ -3654,15 +4234,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 30 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。在合同表里搜“年金”会匹配“分年金额”。这不能证明领取企业年金的条件。",
-          "mode": "hold",
+          "originalAnswer": "符合以下条件之一，计划参加人可以领取年金：\n达到按国家规定退休年龄，办理了退休手续；\n身故；\n出国出境定居。\n计划参加人退休时，个人账户中个人缴费积累额可由员工本人选择一次性或分期领取。",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "在合同表里搜“年金”会匹配“分年金额”。这不能证明领取企业年金的条件。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-21cd72af7ca12039",
           "question": "在哪里申请餐券",
-          "answer": "电子餐券申请流程：行政管理综合应用平台—其他服务—电子餐券申请。",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 34 行",
@@ -3672,31 +4253,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 34 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。全球通大厦出入规定第38段是门禁卡入口。原表中的餐券使用同一平台名称，具体申请路径未获印证。",
-          "mode": "hold",
-          "eligible": false
-        },
-        {
-          "id": "poc-75e4d78e875d6110",
-          "question": "在使用电脑设备时，有哪些数据管理的要求？",
-          "answer": "在使用电脑设备时，应遵循“谁使用、谁负责”的原则，确保明确具体的数据需求，并保证相关数据不泄露和被滥用。此外，电脑设备实物使用部门应指定专人负责日常管理，定期核对电脑设备相关信息，防止设备丢失或毁损导致数据安全事故。同时，公司内部应有严格的电脑设备管理流程，通过内部审计和专项检查来加强日常监督。在数据安全管理方面，还需定期检查系统软件的安全性，防止电脑病毒侵害，并在系统软件升级前进行充分的测试，以确保对应用软件无不良影响。",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 36 行"
-          ],
-          "scenes": [],
-          "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 36 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。出入规定6.1针对外部人员，渠道手册第44段针对渠道数据，均不能证明原表列出的电脑设备管理要求。",
-          "mode": "hold",
+          "originalAnswer": "电子餐券申请流程：行政管理综合应用平台—其他服务—电子餐券申请。",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "全球通大厦出入规定第38段是门禁卡入口。原表中的餐券使用同一平台名称，具体申请路径未获印证。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-83365d43430be7a7",
           "question": "12366工作思路是？",
-          "answer": "12366工作思路是中国移动通信集团广东公司的战略部署，它包括了六个核心要素：“1”代表一个战略，即创世界一流“力量大厦”；“2”代表两大转型，可能是指业务转型和社会责任转型；“3”可能指的是三个重点或三个驱动，具体内涵未在信息中详细展开；“6”通常代表六个领域的应用或举措；最后的“6”可能指六个支持体系或者六个工作重点。这个工作思路旨在指导公司的全面发展，推动高质量运营，并确保达成各项战略目标。",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 37 行"
@@ -3704,15 +4270,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 37 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。原表含“可能是”等推测性措辞，现有材料没有逐项解释12366，不能作为标准答案。",
-          "mode": "hold",
+          "originalAnswer": "12366工作思路是中国移动通信集团广东公司的战略部署，它包括了六个核心要素：“1”代表一个战略，即创世界一流“力量大厦”；“2”代表两大转型，可能是指业务转型和社会责任转型；“3”可能指的是三个重点或三个驱动，具体内涵未在信息中详细展开；“6”通常代表六个领域的应用或举措；最后的“6”可能指六个支持体系或者六个工作重点。这个工作思路旨在指导公司的全面发展，推动高质量运营，并确保达成各项战略目标。",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "原表含“可能是”等推测性措辞，现有材料没有逐项解释12366，不能作为标准答案。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-fa6b566f3a35fca4",
           "question": "什么时候需要挂合同履约成本科目",
-          "answer": "当公司的支出与未来履约义务相关，并且这些支出符合合同履约成本的判定条件时，需要挂合同履约成本科目。例如，在ICT业务中，如果存在收入侧暂未出账，但已经发生的支出，这些支出应该先计入合同履约成本，随后在对应的收入确认时，按照相同的基础进行摊销，转入当期损益。这样做是为了遵循收入与成本相匹配的原则。在会计处理上，这通常涉及借记“合同履约成本-ICT业务”和“应交税费-待认证进项税”，贷记“应付职工薪酬/银行存款/应付账款等”。当收入确认时，再借记“通信与信息服务成本-ICT业务”，贷记“合同履约成本-ICT业务”。",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 42 行"
@@ -3720,15 +4287,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 42 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。投资分册示例中的进项税账目未说明合同履约成本科目的确认条件。",
-          "mode": "hold",
+          "originalAnswer": "当公司的支出与未来履约义务相关，并且这些支出符合合同履约成本的判定条件时，需要挂合同履约成本科目。例如，在ICT业务中，如果存在收入侧暂未出账，但已经发生的支出，这些支出应该先计入合同履约成本，随后在对应的收入确认时，按照相同的基础进行摊销，转入当期损益。这样做是为了遵循收入与成本相匹配的原则。在会计处理上，这通常涉及借记“合同履约成本-ICT业务”和“应交税费-待认证进项税”，贷记“应付职工薪酬/银行存款/应付账款等”。当收入确认时，再借记“通信与信息服务成本-ICT业务”，贷记“合同履约成本-ICT业务”。",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "投资分册示例中的进项税账目未说明合同履约成本科目的确认条件。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-2ab044b2b7504a81",
           "question": "全网需求不仅涉及集团一级系统功能改造，往往还会涉及到多个省公司配合改造，如何提升全网需求管理工作水平，可以从哪些方面加强?",
-          "answer": "提升全网需求管理工作水平，可以从以下几个方面进行加强：\n\n1. 统一管理平台：利用现有的网管需求管理支撑手段，如12583系统，实现需求的统一提出、受理、评审、验收和后评估，确保所有流程标准化和信息记录准确。\n\n2. 培训与推广：组织省公司各中心对相关专业进行业务培训和推广，确保所有相关人员熟悉并能有效执行管理流程。\n\n3. 问责机制：建立严格的问责制度，对未按流程操作、不公正验收等行为进行责任追究，以保证管理规范性。\n\n4. 质量评估：由建设方评估需求实现质量和上线版本稳定性，同时，各中心业务需求总接口人统计分析需求使用情况，定期进行需求管理分析，通过OA公文通报，提高透明度和反馈效率。\n\n5. 流程优化：优化年度、日常和突发需求的管理流程，加强整体管控，增加评审环节，确保架构规范性和规模预估的准确性。\n\n6. 明确验收标准：统一网管支撑定制软件项目的考核办法，明确验收考核要求，借助IT系统强化效能后评估指标分析。\n\n7. 需求协调：对于涉及业务开关、权限限制等复杂需求，通过AMS单协调开发商和市公司，确保业务安全和顺利开展。\n\n8. 验收资源支持：提供必要的测试资源和协调，确保验收测试的全面性和有效性。\n\n9. 后评估机制：建立定期的需求管理质量通报制度，以过程和管理目标为导向，评估需求管理的各个环节，包括年度需求和日常需求的满意度。\n\n通过上述措施，可以系统性地提升全网需求管理工作的效率和质量，确保各个省公司的配合改造得以顺利进行。",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 43 行"
@@ -3736,15 +4304,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 43 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。需要核对全网需求管理办法。单个 IT 工单的填报场景不足以证明集团与各省的改造流程。",
-          "mode": "hold",
+          "originalAnswer": "提升全网需求管理工作水平，可以从以下几个方面进行加强：\n\n1. 统一管理平台：利用现有的网管需求管理支撑手段，如12583系统，实现需求的统一提出、受理、评审、验收和后评估，确保所有流程标准化和信息记录准确。\n\n2. 培训与推广：组织省公司各中心对相关专业进行业务培训和推广，确保所有相关人员熟悉并能有效执行管理流程。\n\n3. 问责机制：建立严格的问责制度，对未按流程操作、不公正验收等行为进行责任追究，以保证管理规范性。\n\n4. 质量评估：由建设方评估需求实现质量和上线版本稳定性，同时，各中心业务需求总接口人统计分析需求使用情况，定期进行需求管理分析，通过OA公文通报，提高透明度和反馈效率。\n\n5. 流程优化：优化年度、日常和突发需求的管理流程，加强整体管控，增加评审环节，确保架构规范性和规模预估的准确性。\n\n6. 明确验收标准：统一网管支撑定制软件项目的考核办法，明确验收考核要求，借助IT系统强化效能后评估指标分析。\n\n7. 需求协调：对于涉及业务开关、权限限制等复杂需求，通过AMS单协调开发商和市公司，确保业务安全和顺利开展。\n\n8. 验收资源支持：提供必要的测试资源和协调，确保验收测试的全面性和有效性。\n\n9. 后评估机制：建立定期的需求管理质量通报制度，以过程和管理目标为导向，评估需求管理的各个环节，包括年度需求和日常需求的满意度。\n\n通过上述措施，可以系统性地提升全网需求管理工作的效率和质量，确保各个省公司的配合改造得以顺利进行。",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "需要核对全网需求管理办法。单个 IT 工单的填报场景不足以证明集团与各省的改造流程。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-84ef33c08b5b18d5",
           "question": "集客业务一次性费用出账适用的业务场景有：",
-          "answer": "集成服务类、设备/终端销售类、安装调测类、软件开发类",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 45 行",
@@ -3753,15 +4322,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 45 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。渠道费用计算流程不等于一次性费用出账适用范围，未查到原表所列业务场景清单。",
-          "mode": "hold",
+          "originalAnswer": "集成服务类、设备/终端销售类、安装调测类、软件开发类",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "渠道费用计算流程不等于一次性费用出账适用范围，未查到原表所列业务场景清单。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-97f8ffc7c9470533",
           "question": "对于出账申请单存在材料缺失的情况，以下处理正确的是：",
-          "answer": "在工单审批一栏说明材料缺失的情况，并退单给提单人",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 46 行",
@@ -3770,15 +4340,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 46 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。缺少题目中的选项和出账退单依据。财务报账退回与客户出账不等同。",
-          "mode": "hold",
+          "originalAnswer": "在工单审批一栏说明材料缺失的情况，并退单给提单人",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "缺少题目中的选项和出账退单依据。财务报账退回与客户出账不等同。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-0668bb0c58c1d509",
           "question": "对于单个集团产品红名单申请额度或同一集团所有红名单额度，以下说法正确的是：",
-          "answer": "小于5000元，有市公司室经理审批；小于5万元，由市公司部门经理审批；5万元或以上，由市公司公司领导审批。",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 47 行"
@@ -3786,81 +4357,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 47 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。党建红名单与集团产品红名单的额度口径无关。",
-          "mode": "hold",
-          "eligible": false
-        },
-        {
-          "id": "poc-89ab1b7e4af674da",
-          "question": "目前集团稽核系统已具备费用基础数据的费用有：",
-          "answer": "代维按次费用，一采主设备维保（集团EOMS），集客包年代维费用",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 48 行"
-          ],
-          "scenes": [],
-          "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 48 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。合同标准问答第42行说明三费系统职责，不能证实集团稽核系统已覆盖哪些基础费用数据。",
-          "mode": "hold",
-          "eligible": false
-        },
-        {
-          "id": "poc-fd4522daaabe742e",
-          "question": "被审计单位和专业管理部门应聚焦问题立行立改。在审计过程中，发现的问题符合以下情形的，应启动立行立改工作：",
-          "answer": "已经造成较大损失浪费或损失正在发生，应及时止损的；违反上级单位有关禁令、红线等；严重违纪违法、舞弊行为；存在较大廉洁风险的；其他需立行立改的重要事项。",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 49 行"
-          ],
-          "scenes": [],
-          "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 49 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。缺审计中需立行立改的条件清单。",
-          "mode": "hold",
-          "eligible": false
-        },
-        {
-          "id": "poc-31b16fd045339079",
-          "question": "在同一个地方，参加完一个会议，又参加一个交流，怎么提差旅单？",
-          "answer": "在同一个地方，如果先参加了一个会议然后又参加了一个交流，你可以将这两个活动合并成一个差旅申请单提交，因为它们属于同种出差类型。但在报销时需要注意，如果交流活动是正式会议的一部分，那么相关的餐饮和住宿费用应该包含在会议费中，不能在差旅费中单独报销。如果交流活动独立于会议，那么相关费用可以在差旅费中报销，并在摘要中明确写明是用于哪个交流活动的差旅费。确保在出差结束后的最后一天23点前完成审批，否则需要在特殊情况审批表中说明原因。",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 58 行",
-            "POC提问邱颖初版.xlsx / Sheet1 / 第 7 行"
-          ],
-          "scenes": [],
-          "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 58 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。涉及同地连续参加两项活动。差旅通则没有直接说明怎样合填或拆单。",
-          "mode": "hold",
-          "eligible": false
-        },
-        {
-          "id": "poc-cc46e46ba743fe16",
-          "question": "增值税销项税税率",
-          "answer": "您好，根据提供的信息，增值税销项税的税率有以下几种：\n1.建筑服务的税率是9%。\n2.货物销售的税率是13%。\n3.服务类，如增值电信服务费，税率是6%。\n4.SIM卡费和无线上网卡费的销售，也被视为货物销售，税率同样是13%。\n5.不动产转让和不动产租赁的税率也是9%。\n这些税率适用于不同的业务活动。如果有更多具体的问题或者需要进一步的解释，请告诉我。",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 72 行",
-            "POC提问邱颖初版.xlsx / Sheet1 / 第 21 行"
-          ],
-          "scenes": [],
-          "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 72 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。税务分册第334段仅说明三代手续费返还的6%税率。不能证明原表所列商品、建筑、电信等业务的销项税率。",
-          "mode": "hold",
+          "originalAnswer": "小于5000元，有市公司室经理审批；小于5万元，由市公司部门经理审批；5万元或以上，由市公司公司领导审批。",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "党建红名单与集团产品红名单的额度口径无关。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-8dd0d46c0e3126aa",
           "question": "光缆段错误包含以下哪些？",
-          "answer": "光缆段名称；\n工程名称；\n光缆成端位置。",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 101 行",
@@ -3869,9 +4375,10 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet3 / 第 101 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。缺光缆段错误分类或原题选项。",
-          "mode": "hold",
+          "originalAnswer": "光缆段名称；\n工程名称；\n光缆成端位置。",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "缺光缆段错误分类或原题选项。",
+          "mode": "negative",
           "eligible": false
         },
         {
@@ -3896,7 +4403,7 @@
           ],
           "intentOnly": true,
           "evidenceStatus": "仅测误召回",
-          "evidenceNote": "未查到审计变更的管理流程。合同变更及工单审批流程不能作为答案。",
+          "evidenceNote": "投资分册第843、861段针对审计费用调整，未涉及变更审计项目的管理流程。合同变更和费用分摊都不能作为该流程的依据。",
           "mode": "negative",
           "eligible": false
         },
@@ -3915,90 +4422,6 @@
           "evidenceStatus": "仅测误召回",
           "evidenceNote": "访客表要求填身份证号，渠道手册提到业务敏感信息。两者都没有给出身份证号码的分类分级。",
           "mode": "negative",
-          "eligible": false
-        },
-        {
-          "id": "poc-78718a6566b1abfa",
-          "question": "中国移动站点租赁费集中稽核规范",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet1 / 第 5 行",
-            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 7 行",
-            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 7 行",
-            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 7 行",
-            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 7 行",
-            "POC测试-百度.xlsx / 意图识别测试问题 / 第 7 行",
-            "意图测试问题50个.xlsx / Sheet1 / 第 3 行",
-            "意图测试问题524.xlsx / Sheet1 / 第 4 行",
-            "意图测试问题V2.xlsx / Sheet1 / 第 7 行",
-            "意图识别-2024.05.23.xlsx / Sheet1 / 第 5 行"
-          ],
-          "scenes": [
-            "通用知识助手技能"
-          ],
-          "intentOnly": true,
-          "evidenceStatus": "仅测误召回",
-          "evidenceNote": "合同问答第42行说明三费系统涉及租赁费用，未给出站点租赁费的集中稽核规范。",
-          "mode": "negative",
-          "eligible": false
-        },
-        {
-          "id": "poc-13114cdc69acc8ce",
-          "question": "大市场基础业务",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet1 / 第 6 行",
-            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 8 行",
-            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 8 行",
-            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 8 行",
-            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 8 行",
-            "POC测试-百度.xlsx / 意图识别测试问题 / 第 8 行",
-            "意图测试问题50个.xlsx / Sheet1 / 第 4 行",
-            "意图测试问题524.xlsx / Sheet1 / 第 5 行",
-            "意图测试问题V2.xlsx / Sheet1 / 第 8 行",
-            "意图识别-2024.05.23.xlsx / Sheet1 / 第 6 行"
-          ],
-          "scenes": [
-            "通用知识助手技能"
-          ],
-          "intentOnly": true,
-          "evidenceStatus": "待澄清",
-          "evidenceNote": "合同问答第91行仅列基础业务销售合同，渠道手册第146段为和教育扣费数据。缺少所问业务范围或具体事项。",
-          "mode": "hold",
-          "eligible": false
-        },
-        {
-          "id": "poc-3979d639a3bb2072",
-          "question": "绿米",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet1 / 第 7 行",
-            "意图识别-2024.05.23.xlsx / Sheet1 / 第 7 行"
-          ],
-          "scenes": [],
-          "intentOnly": true,
-          "evidenceStatus": "待澄清",
-          "evidenceNote": "原题只有“绿米”，缺少产品、供应商或业务场景，无法界定要查的材料。",
-          "mode": "hold",
-          "eligible": false
-        },
-        {
-          "id": "poc-c4b9a1267856757e",
-          "question": "集中稽核系统",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet1 / 第 8 行",
-            "意图识别-2024.05.23.xlsx / Sheet1 / 第 8 行"
-          ],
-          "scenes": [],
-          "intentOnly": true,
-          "evidenceStatus": "待澄清",
-          "evidenceNote": "合同问答第42行涉及集团网络费用稽核系统。原问没有限定指哪套稽核系统及操作，无法确定对应关系。",
-          "mode": "hold",
           "eligible": false
         },
         {
@@ -4045,86 +4468,6 @@
           "eligible": false
         },
         {
-          "id": "poc-9c190709c7921030",
-          "question": "重大共同诉讼",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet1 / 第 11 行",
-            "意图识别-2024.05.23.xlsx / Sheet1 / 第 11 行"
-          ],
-          "scenes": [],
-          "intentOnly": true,
-          "evidenceStatus": "待澄清",
-          "evidenceNote": "需确认是查重大共同诉讼的判定条件、报备还是应诉流程。未核到案件管理规定。",
-          "mode": "hold",
-          "eligible": false
-        },
-        {
-          "id": "poc-b1ecd682751b6aae",
-          "question": "和解、调解",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet1 / 第 12 行",
-            "意图识别-2024.05.23.xlsx / Sheet1 / 第 12 行"
-          ],
-          "scenes": [],
-          "intentOnly": true,
-          "evidenceStatus": "待澄清",
-          "evidenceNote": "需确认是查和解与调解的区别，还是具体授权、审批和协议办理要求。",
-          "mode": "hold",
-          "eligible": false
-        },
-        {
-          "id": "poc-57192dc835fe1f19",
-          "question": "案件管理",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet1 / 第 13 行",
-            "意图识别-2024.05.23.xlsx / Sheet1 / 第 13 行"
-          ],
-          "scenes": [],
-          "intentOnly": true,
-          "evidenceStatus": "待澄清",
-          "evidenceNote": "未指定是案件管理制度、平台入口还是案件办理。不能用合同管理流程代替。",
-          "mode": "hold",
-          "eligible": false
-        },
-        {
-          "id": "poc-cab574af940d0181",
-          "question": "主动维权案件",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet1 / 第 15 行",
-            "意图识别-2024.05.23.xlsx / Sheet1 / 第 15 行"
-          ],
-          "scenes": [],
-          "intentOnly": true,
-          "evidenceStatus": "待澄清",
-          "evidenceNote": "未指定主动维权案件的认定、立案还是授权要求。需确认所问事项。",
-          "mode": "hold",
-          "eligible": false
-        },
-        {
-          "id": "poc-34d19f3256a37896",
-          "question": "关于案件代理人",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet1 / 第 17 行",
-            "意图识别-2024.05.23.xlsx / Sheet1 / 第 17 行"
-          ],
-          "scenes": [],
-          "intentOnly": true,
-          "evidenceStatus": "待澄清",
-          "evidenceNote": "需确认代理人资格、指定程序或授权范围。未核到案件代理制度。",
-          "mode": "hold",
-          "eligible": false
-        },
-        {
           "id": "poc-3873cdda14d808ad",
           "question": "案件处理中的信息化平台",
           "answer": "",
@@ -4135,41 +4478,9 @@
           ],
           "scenes": [],
           "intentOnly": true,
-          "evidenceStatus": "待澄清",
-          "evidenceNote": "需确认案件类别以及要查的是平台名称、入口还是流程。现有材料未核到案件平台说明。",
-          "mode": "hold",
-          "eligible": false
-        },
-        {
-          "id": "poc-096f1f2a06981b04",
-          "question": "全程管控",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet1 / 第 20 行",
-            "意图识别-2024.05.23.xlsx / Sheet1 / 第 20 行"
-          ],
-          "scenes": [],
-          "intentOnly": true,
-          "evidenceStatus": "待澄清",
-          "evidenceNote": "缺少管控对象，合同全流程和工程项目全程管控对应不同材料。",
-          "mode": "hold",
-          "eligible": false
-        },
-        {
-          "id": "poc-b6f38845d5daf50d",
-          "question": "银行保函",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet1 / 第 22 行",
-            "意图识别-2024.05.23.xlsx / Sheet1 / 第 22 行"
-          ],
-          "scenes": [],
-          "intentOnly": true,
-          "evidenceStatus": "待澄清",
-          "evidenceNote": "资金分册前言第70段提到保函开具，但未提供相应的办理规定。需先确定要查开具、格式还是其他事项。",
-          "mode": "hold",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "未找到案件处理平台名称或入口。合同系统、案件归档及法院判决支付流程均不能证明案件管理使用哪个信息平台。",
+          "mode": "negative",
           "eligible": false
         },
         {
@@ -4183,9 +4494,9 @@
           ],
           "scenes": [],
           "intentOnly": true,
-          "evidenceStatus": "待澄清",
-          "evidenceNote": "请先明确是职业病预防措施、职业健康检查还是岗位防护责任。",
-          "mode": "hold",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "未找到员工职业病预防措施。归档细则中留存体检表和工伤致残材料的规定并非岗位预防措施。",
+          "mode": "negative",
           "eligible": false
         },
         {
@@ -4199,93 +4510,9 @@
           ],
           "scenes": [],
           "intentOnly": true,
-          "evidenceStatus": "待澄清",
-          "evidenceNote": "请先确认要查福利费列支范围、采购方式还是审批权限。通用采购流程不足以判断。",
-          "mode": "hold",
-          "eligible": false
-        },
-        {
-          "id": "poc-8f4161e606405689",
-          "question": "土地、房产权证",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet1 / 第 25 行",
-            "意图识别-2024.05.23.xlsx / Sheet1 / 第 25 行"
-          ],
-          "scenes": [],
-          "intentOnly": true,
-          "evidenceStatus": "待澄清",
-          "evidenceNote": "土地和房产权证涉及办理、保管、变更等不同事项，购房款预付示例不说明权证管理。",
-          "mode": "hold",
-          "eligible": false
-        },
-        {
-          "id": "poc-e6805754feb53131",
-          "question": "停车场的安全管理",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet1 / 第 26 行",
-            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 12 行",
-            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 12 行",
-            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 12 行",
-            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 12 行",
-            "POC测试-百度.xlsx / 意图识别测试问题 / 第 12 行",
-            "意图测试问题50个.xlsx / Sheet1 / 第 7 行",
-            "意图测试问题524.xlsx / Sheet1 / 第 9 行",
-            "意图测试问题V2.xlsx / Sheet1 / 第 12 行",
-            "意图识别-2024.05.23.xlsx / Sheet1 / 第 26 行"
-          ],
-          "scenes": [
-            "通用知识助手技能"
-          ],
-          "intentOnly": true,
           "evidenceStatus": "仅测误召回",
-          "evidenceNote": "大厦出入规定5.4.1仅涉及家属随车进入车库报备，未规定停车场安全管理要求。",
+          "evidenceNote": "未找到福利费项目适用的采购方式、权限或流程。禁止滥发福利和普通采购操作都不能证明福利项目如何采购。",
           "mode": "negative",
-          "eligible": false
-        },
-        {
-          "id": "poc-e82320bfabb8e2a2",
-          "question": "土建类工程项目初验竣工决算报表",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet1 / 第 27 行",
-            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 13 行",
-            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 13 行",
-            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 13 行",
-            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 13 行",
-            "POC测试-百度.xlsx / 意图识别测试问题 / 第 13 行",
-            "意图测试问题50个.xlsx / Sheet1 / 第 8 行",
-            "意图测试问题524.xlsx / Sheet1 / 第 10 行",
-            "意图测试问题V2.xlsx / Sheet1 / 第 13 行",
-            "意图识别-2024.05.23.xlsx / Sheet1 / 第 27 行"
-          ],
-          "scenes": [
-            "通用知识助手技能"
-          ],
-          "intentOnly": true,
-          "evidenceStatus": "仅测误召回",
-          "evidenceNote": "投资分册列有验收证明和预付款报账单，未列出土建初验竣工决算报表。",
-          "mode": "negative",
-          "eligible": false
-        },
-        {
-          "id": "poc-7ebcedd5a2d04eef",
-          "question": "应急预案及演练",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet1 / 第 29 行",
-            "意图识别-2024.05.23.xlsx / Sheet1 / 第 29 行"
-          ],
-          "scenes": [],
-          "intentOnly": true,
-          "evidenceStatus": "待澄清",
-          "evidenceNote": "未说明是消防、生产安全还是系统故障应急演练，无法确定要求和频次。",
-          "mode": "hold",
           "eligible": false
         },
         {
@@ -4315,38 +4542,6 @@
           "eligible": false
         },
         {
-          "id": "poc-e80229bc0bd68313",
-          "question": "邮件收发室",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet1 / 第 31 行",
-            "意图识别-2024.05.23.xlsx / Sheet1 / 第 31 行"
-          ],
-          "scenes": [],
-          "intentOnly": true,
-          "evidenceStatus": "待澄清",
-          "evidenceNote": "缺少收发室地点、时间、电话或收发要求等具体事项。内部文件登记不能替代邮件收发规则。",
-          "mode": "hold",
-          "eligible": false
-        },
-        {
-          "id": "poc-6ba139e2bc37844c",
-          "question": "一次性转资和非一次性转资",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet1 / 第 32 行",
-            "意图识别-2024.05.23.xlsx / Sheet1 / 第 32 行"
-          ],
-          "scenes": [],
-          "intentOnly": true,
-          "evidenceStatus": "仅测误召回",
-          "evidenceNote": "供应链用户侧第101、121行只处理任务编码导致的转资失败，无法说明一次性转资与非一次性转资之别。",
-          "mode": "negative",
-          "eligible": false
-        },
-        {
           "id": "poc-5ff7dcc3f7db37df",
           "question": "物联卡有什么功能",
           "answer": "",
@@ -4363,41 +4558,9 @@
           "eligible": false
         },
         {
-          "id": "poc-be44254e895a3522",
-          "question": "专线问题",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet1 / 第 38 行",
-            "意图识别-2024.05.23.xlsx / Sheet1 / 第 38 行"
-          ],
-          "scenes": [],
-          "intentOnly": true,
-          "evidenceStatus": "待澄清",
-          "evidenceNote": "未区分专线产品、受理还是故障处理，缺少明确检索目标。",
-          "mode": "hold",
-          "eligible": false
-        },
-        {
-          "id": "poc-d2fb4a79e4ad6129",
-          "question": "竣工验收报告由哪一个单位出具？",
-          "answer": "工程实施部门",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 7 行"
-          ],
-          "scenes": [],
-          "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 7 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。投资分册第572、627段提到签章的验收报告，未说明由哪一个单位出具。",
-          "mode": "hold",
-          "eligible": false
-        },
-        {
           "id": "poc-23eba63e5291d20e",
           "question": "工程建设五要素是哪些？",
-          "answer": "工程建设五要素：质量、进度、造价、合规、安全",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 9 行"
@@ -4405,15 +4568,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 9 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。未找到将质量、进度、造价、合规和安全并列为工程建设五要素的条文。",
-          "mode": "hold",
+          "originalAnswer": "工程建设五要素：质量、进度、造价、合规、安全",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "未查到把质量、进度、造价、合规、安全并列为工程建设五要素的定义。投资报账材料无法核对整套分类。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-bc2b631f34b9dadd",
           "question": "如何提高设计质量",
-          "answer": "工程管理部门或工程实施部门组织相关部门及合作单位进行设计会审，严控设计质量，确保设计文件能有效指导施工，审查主要内容有： \n工程管理部门或工程实施部门组织相关部门及合作单位进行设计会审，严控设计质量，确保设计文件能有效指导施工，审查主要内容为： \n（一）设计文件的合理性及可行性，确保设计深度能够有效指导施工，设计文件签章手续齐全；",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 10 行"
@@ -4421,31 +4585,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 10 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。未查到设计会审的组织职责与审查内容。工程付款和验收附件无法核实原表的设计质量控制做法。",
-          "mode": "hold",
-          "eligible": false
-        },
-        {
-          "id": "poc-a2607c9ce39bbf38",
-          "question": "决算审计完成后，审计部门应在多少日内及时补充列支决算审计费",
-          "answer": "决算审计完成后，审计部门应在15日内及时补充列支决算审计费。",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 12 行"
-          ],
-          "scenes": [],
-          "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 12 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。投资分册第1638段列决算审计报告为退款依据，未规定审计完成后补列审计费的时限。",
-          "mode": "hold",
+          "originalAnswer": "工程管理部门或工程实施部门组织相关部门及合作单位进行设计会审，严控设计质量，确保设计文件能有效指导施工，审查主要内容有： \n工程管理部门或工程实施部门组织相关部门及合作单位进行设计会审，严控设计质量，确保设计文件能有效指导施工，审查主要内容为： \n（一）设计文件的合理性及可行性，确保设计深度能够有效指导施工，设计文件签章手续齐全；",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "原表指工程设计会审。未找到相应的审查内容与组织职责。工程费用合同列有设计费，未规定如何提高设计质量。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-ca9d89a6e7cf1451",
           "question": "竣工验收多久要竣工备案？",
-          "answer": "工程实施部门应当自通信建设工程竣工验收合格之日起15日内，通过质监管理平台提交《通信建设工程竣工验收备案表》及通信建设工程竣工验收报告。",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 13 行"
@@ -4453,15 +4602,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 13 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。投资分册第572、627段要求提供验收文件，未规定竣工备案的起算日和提交时限。",
-          "mode": "hold",
+          "originalAnswer": "工程实施部门应当自通信建设工程竣工验收合格之日起15日内，通过质监管理平台提交《通信建设工程竣工验收备案表》及通信建设工程竣工验收报告。",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "投资分册第572、627段规定报账所需的验收证明，未提竣工备案业务及其时限。不能拿报账时限作答。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-ba0e9f40b99c9396",
           "question": "1. 5G承载网的分层结构是怎样的？",
-          "answer": "5G承载网的分层结构包括业务适配撑、L2和L3分组转发层、L1 TDM通道层、L1数据链路层和L0光波长传送层。",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 14 行"
@@ -4469,15 +4619,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 14 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。未找到 5G 承载网技术架构，无法逐层核实原表列出的名称和顺序。",
-          "mode": "hold",
+          "originalAnswer": "5G承载网的分层结构包括业务适配撑、L2和L3分组转发层、L1 TDM通道层、L1数据链路层和L0光波长传送层。",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "未找到 5G 承载网技术架构，无法逐层核实原表列出的名称和顺序。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-99765ad576b22057",
           "question": "1. 电路停闭在哪里发起工单？",
-          "answer": "综合资源→网络割接。",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 22 行"
@@ -4485,30 +4636,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 22 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。未找到电路停闭发单指引，通用 IT 工单填报示例不能证明“综合资源→网络割接”路径。",
-          "mode": "hold",
-          "eligible": false
-        },
-        {
-          "id": "poc-957454fa83724cd5",
-          "question": "两个坚持",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 40 行"
-          ],
-          "scenes": [],
-          "intentOnly": false,
-          "evidenceStatus": "待澄清",
-          "evidenceNote": "原表标作党建但题干缺语境，不能拿“两个维护”或“两个确立”代答。",
-          "mode": "hold",
+          "originalAnswer": "综合资源→网络割接。",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "未找到电路停闭发单指引，通用 IT 工单填报示例不能证明“综合资源→网络割接”路径。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-bc8ee5cb5202e11e",
           "question": "小卖部营业时间是？",
-          "answer": "周一到周五：9点30分-19点30分；周六：10点-18点。",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 44 行"
@@ -4516,15 +4653,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 44 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。未查到小卖部的工作日和周末营业安排。大厦出入时间不能代替商户营业时间。",
-          "mode": "hold",
+          "originalAnswer": "周一到周五：9点30分-19点30分；周六：10点-18点。",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "未找到小卖部的营业安排。大厦通行时间不能作为商户营业时间。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-09e0246b0e9083dc",
           "question": "全球通电梯高峰时间段是什么时候？",
-          "answer": "早高峰:8点-8点45分，午高峰:11点30分-13点，晚高峰:17点30分-18点30分。",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 45 行"
@@ -4532,15 +4670,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 45 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。《全球通大厦出入管理规定》未列电梯早、中、晚高峰的时间段。",
-          "mode": "hold",
+          "originalAnswer": "早高峰:8点-8点45分，午高峰:11点30分-13点，晚高峰:17点30分-18点30分。",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "仅有部分电梯的楼层和通行权限，未列全球通电梯高峰时段。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-fd917324633fae3c",
           "question": "食堂营业时间",
-          "answer": "早餐：7点30分-8点30分，午餐：11点30分-13点20分，晚餐：周一到周四为17点30分-19点30分，周五为17点-19点。",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 46 行"
@@ -4548,15 +4687,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 46 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。未找到分早、中、晚餐及工作日的食堂供餐时间表。工作餐标准不能说明营业时间。",
-          "mode": "hold",
+          "originalAnswer": "早餐：7点30分-8点30分，午餐：11点30分-13点20分，晚餐：周一到周四为17点30分-19点30分，周五为17点-19点。",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "单位食堂的工作餐规定没有列出各餐营业时间。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-8fea40cebc9d46b0",
           "question": "食堂在几楼",
-          "answer": "食堂在三、四、五、六楼，另外三楼提供午餐与晚餐的点餐服务。",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 47 行"
@@ -4564,15 +4704,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 47 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。未找到食堂楼层分布或点餐服务说明。工作餐标准不能说明餐厅楼层。",
-          "mode": "hold",
+          "originalAnswer": "食堂在三、四、五、六楼，另外三楼提供午餐与晚餐的点餐服务。",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "工作餐规定未列食堂楼层。不能根据大厦其他服务区楼层推测。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-6a1eb9d7a355cff1",
           "question": "廊桥移梦（健身房）在几楼？",
-          "answer": "东裙8楼",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 49 行"
@@ -4580,15 +4721,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 49 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。未找到“廊桥移梦”健身房所在楼层。配套服务区出入规则不能核实具体地点。",
-          "mode": "hold",
+          "originalAnswer": "东裙8楼",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "没有找到“廊桥移梦”及其楼层。出入规定未列各配套设施的位置。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-fa3c20b2a5406f0a",
           "question": "车水马龙的服务注意事项有？",
-          "answer": "E掌通预约，先到先得每天限35辆",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 50 行"
@@ -4596,15 +4738,16 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 50 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。未找到“车水马龙”的预约渠道及每日服务车辆限额。租赁车辆管理办法不涵盖这项服务。",
-          "mode": "hold",
+          "originalAnswer": "E掌通预约，先到先得每天限35辆",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "未查到“车水马龙”服务的预约方式或每日限额。用车申请流程不是该服务的预约说明。",
+          "mode": "negative",
           "eligible": false
         },
         {
           "id": "poc-4aa52a1de99b621b",
           "question": "失物招领电话？",
-          "answer": "致电物业管理处24小时服务热线：18818812580，或者关注粤移行政-行政服务登记失物",
+          "answer": "",
           "evidence": "",
           "origins": [
             "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 51 行"
@@ -4612,142 +4755,9 @@
           "scenes": [],
           "intentOnly": false,
           "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 51 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。出入规定5.3.6中相同号码用于访客放行报备，未说明可用于失物招领。",
-          "mode": "hold",
-          "eligible": false
-        },
-        {
-          "id": "poc-99fc8935128c6415",
-          "question": "行政服务各接口人联系方式（车辆、停车、物业、安全、工卡、餐厅、配套等）？",
-          "answer": "致电物业管理处24小时服务热线：18818812580",
-          "evidence": "",
-          "origins": [
-            "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 52 行"
-          ],
-          "scenes": [],
-          "intentOnly": false,
-          "answerOrigin": "POC测试问答-2024.05.28.xlsx / Sheet2 / 第 52 行",
-          "evidenceStatus": "原表答案待核",
-          "evidenceNote": "原表有答案，29份材料尚不足以核实。出入规定5.3.6的报备号码与原表一致，无法确认其覆盖全部行政服务或证明各接口人联系方式。",
-          "mode": "hold",
-          "eligible": false
-        },
-        {
-          "id": "poc-40657269629172d1",
-          "question": "出差出发城市一定要公司所在地吗？",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 3 行",
-            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 3 行",
-            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 3 行",
-            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 3 行",
-            "POC测试-百度.xlsx / 意图识别测试问题 / 第 3 行",
-            "意图测试问题V2.xlsx / Sheet1 / 第 3 行"
-          ],
-          "scenes": [
-            "通用知识助手技能"
-          ],
-          "intentOnly": true,
+          "originalAnswer": "致电物业管理处24小时服务热线：18818812580，或者关注粤移行政-行政服务登记失物",
           "evidenceStatus": "仅测误召回",
-          "evidenceNote": "差旅办法第三条定义到常驻地以外出差，第三十三条处理机票与行程不符。两条均未规定出发城市必须是公司所在地。",
-          "mode": "negative",
-          "eligible": false
-        },
-        {
-          "id": "poc-dc10a6506fe7805b",
-          "question": "什么时候停止享受工伤保险以及公司有关员工工伤待遇",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 16 行",
-            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 16 行",
-            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 16 行",
-            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 16 行",
-            "POC测试-百度.xlsx / 意图识别测试问题 / 第 16 行",
-            "意图测试问题50个.xlsx / Sheet1 / 第 11 行",
-            "意图测试问题524.xlsx / Sheet1 / 第 16 行",
-            "意图测试问题V2.xlsx / Sheet1 / 第 16 行"
-          ],
-          "scenes": [
-            "通用知识助手技能"
-          ],
-          "intentOnly": true,
-          "evidenceStatus": "仅测误召回",
-          "evidenceNote": "假期表仅列工伤假按政府规定办理，未核到停止享受保险和公司工伤待遇的条件。",
-          "mode": "negative",
-          "eligible": false
-        },
-        {
-          "id": "poc-23ddc6d7e17525aa",
-          "question": "通用办公设备维修申请流程？",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 17 行",
-            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 17 行",
-            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 17 行",
-            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 17 行",
-            "POC测试-百度.xlsx / 意图识别测试问题 / 第 17 行",
-            "意图测试问题50个.xlsx / Sheet1 / 第 12 行",
-            "意图测试问题524.xlsx / Sheet1 / 第 17 行",
-            "意图测试问题V2.xlsx / Sheet1 / 第 17 行"
-          ],
-          "scenes": [
-            "通用知识助手技能"
-          ],
-          "intentOnly": true,
-          "evidenceStatus": "仅测误召回",
-          "evidenceNote": "办公设备配置标准、外部维修人员进楼手续均未说明办公设备报修流程。",
-          "mode": "negative",
-          "eligible": false
-        },
-        {
-          "id": "poc-3773e6517b84d306",
-          "question": "中国移动广东公司高清视频会议系统",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 20 行",
-            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 20 行",
-            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 20 行",
-            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 20 行",
-            "POC测试-百度.xlsx / 意图识别测试问题 / 第 20 行",
-            "意图测试问题50个.xlsx / Sheet1 / 第 15 行",
-            "意图测试问题524.xlsx / Sheet1 / 第 21 行",
-            "意图测试问题V2.xlsx / Sheet1 / 第 20 行"
-          ],
-          "scenes": [
-            "通用知识助手技能"
-          ],
-          "intentOnly": true,
-          "evidenceStatus": "待澄清",
-          "evidenceNote": "原题仅列系统名称，未明确要查入口、权限还是使用流程。",
-          "mode": "hold",
-          "eligible": false
-        },
-        {
-          "id": "poc-f14ae68afd210036",
-          "question": "游泳池可以带家属吗？",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 22 行",
-            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 22 行",
-            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 22 行",
-            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 22 行",
-            "POC测试-百度.xlsx / 意图识别测试问题 / 第 22 行",
-            "意图测试问题50个.xlsx / Sheet1 / 第 17 行",
-            "意图测试问题524.xlsx / Sheet1 / 第 24 行",
-            "意图测试问题V2.xlsx / Sheet1 / 第 22 行"
-          ],
-          "scenes": [
-            "通用知识助手技能"
-          ],
-          "intentOnly": true,
-          "evidenceStatus": "仅测误召回",
-          "evidenceNote": "出入规定5.4.1写明家属可在配套服务区活动，没有具体说明泳池准入。",
+          "evidenceNote": "出入规定第5.3.6条中与原表相同的号码用于访客放行报备，未表明可用于失物招领。",
           "mode": "negative",
           "eligible": false
         },
@@ -4771,7 +4781,7 @@
           ],
           "intentOnly": true,
           "evidenceStatus": "仅测误召回",
-          "evidenceNote": "单位食堂工作餐标准不能证明个人消费、付款方式。",
+          "evidenceNote": "单位食堂工作餐和差旅伙食费的规定都没有列个人在饭堂的付款方式或消费步骤。",
           "mode": "negative",
           "eligible": false
         },
@@ -4794,33 +4804,9 @@
             "随便聊聊"
           ],
           "intentOnly": true,
-          "evidenceStatus": "待澄清",
-          "evidenceNote": "原场景标作“随便聊聊”。如果问公司的人才认定标准，应按制度查。当前题干未限定。",
-          "mode": "hold",
-          "eligible": false
-        },
-        {
-          "id": "poc-44b745479a6739f4",
-          "question": "港澳通行证如何办理",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 30 行",
-            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 30 行",
-            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 30 行",
-            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 30 行",
-            "POC测试-百度.xlsx / 意图识别测试问题 / 第 30 行",
-            "意图测试问题50个.xlsx / Sheet1 / 第 25 行",
-            "意图测试问题524.xlsx / Sheet1 / 第 39 行",
-            "意图测试问题V2.xlsx / Sheet1 / 第 30 行"
-          ],
-          "scenes": [
-            "通用知识助手技能"
-          ],
-          "intentOnly": true,
-          "evidenceStatus": "待澄清",
-          "evidenceNote": "登记备案人员因私证件保管要求不能证明个人申领港澳通行证的手续。请先明确是办证还是内部审批。",
-          "mode": "hold",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "未找到高价值人才的认定条件。党建材料中的“高层次人才”发展党员要求不能作为人才认定标准。",
+          "mode": "negative",
           "eligible": false
         },
         {
@@ -4845,122 +4831,6 @@
           "evidenceStatus": "仅测误召回",
           "evidenceNote": "本批29份材料未列公司安全红线。其他数据集里的部门材料不作为本题依据。",
           "mode": "negative",
-          "eligible": false
-        },
-        {
-          "id": "poc-af05d2df7256c74a",
-          "question": "信息系统部部门领导职责分工如何",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 39 行",
-            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 39 行",
-            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 39 行",
-            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 39 行",
-            "POC测试-百度.xlsx / 意图识别测试问题 / 第 39 行",
-            "意图测试问题50个.xlsx / Sheet1 / 第 34 行",
-            "意图测试问题524.xlsx / Sheet1 / 第 63 行",
-            "意图测试问题V2.xlsx / Sheet1 / 第 39 行"
-          ],
-          "scenes": [
-            "通用知识助手技能"
-          ],
-          "intentOnly": true,
-          "evidenceStatus": "仅测误召回",
-          "evidenceNote": "渠道费用手册第27至38段列出部门和各室职责，但没有给出部门领导个人分工。",
-          "mode": "negative",
-          "eligible": false
-        },
-        {
-          "id": "poc-61cd5d0aaaddd4a2",
-          "question": "小税，我现在在读在职研究生和考到了初级经济师，有什么减税政策吗？",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 44 行",
-            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 44 行",
-            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 44 行",
-            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 44 行",
-            "POC测试-百度.xlsx / 意图识别测试问题 / 第 44 行",
-            "意图测试问题50个.xlsx / Sheet1 / 第 39 行",
-            "意图测试问题524.xlsx / Sheet1 / 第 81 行",
-            "意图测试问题V2.xlsx / Sheet1 / 第 44 行"
-          ],
-          "scenes": [
-            "随便聊聊"
-          ],
-          "intentOnly": true,
-          "evidenceStatus": "仅测误召回",
-          "evidenceNote": "常见费用摘录第109、110段是个税汇算申报要求，未核到题述学历和证书能否减税。",
-          "mode": "negative",
-          "eligible": false
-        },
-        {
-          "id": "poc-4aa1f8b591b51a7b",
-          "question": "现在能申请什么型号的电脑",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 57 行",
-            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 57 行",
-            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 57 行",
-            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 57 行",
-            "POC测试-百度.xlsx / 意图识别测试问题 / 第 57 行",
-            "意图测试问题50个.xlsx / Sheet1 / 第 52 行",
-            "意图测试问题524.xlsx / Sheet1 / 第 108 行",
-            "意图测试问题V2.xlsx / Sheet1 / 第 57 行"
-          ],
-          "scenes": [
-            "通用知识助手技能"
-          ],
-          "intentOnly": true,
-          "evidenceStatus": "仅测误召回",
-          "evidenceNote": "作风建设细则第三十二至三十四条是办公设备配置及采购限制，未列当前可申领的机型。",
-          "mode": "negative",
-          "eligible": false
-        },
-        {
-          "id": "poc-5c0b6750b4b2bc32",
-          "question": "职业病",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 59 行",
-            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 59 行",
-            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 59 行",
-            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 59 行",
-            "POC测试-百度.xlsx / 意图识别测试问题 / 第 59 行",
-            "意图测试问题V2.xlsx / Sheet1 / 第 59 行"
-          ],
-          "scenes": [
-            "通用知识助手技能"
-          ],
-          "intentOnly": true,
-          "evidenceStatus": "待澄清",
-          "evidenceNote": "未说明是职业病的认定、预防还是待遇，不能直接用工伤假条款作答。",
-          "mode": "hold",
-          "eligible": false
-        },
-        {
-          "id": "poc-b0a36438c44b977f",
-          "question": "剩余投资",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "POC测试-咪咕.xlsx / 意图识别测试问题 / 第 60 行",
-            "POC测试-彩讯.xlsx / 意图识别测试问题 / 第 60 行",
-            "POC测试-思特奇.xlsx / 意图识别测试问题 / 第 60 行",
-            "POC测试-浩鲸.xlsx / 意图识别测试问题 / 第 60 行",
-            "POC测试-百度.xlsx / 意图识别测试问题 / 第 60 行",
-            "意图测试问题V2.xlsx / Sheet1 / 第 60 行"
-          ],
-          "scenes": [
-            "通用知识助手技能"
-          ],
-          "intentOnly": true,
-          "evidenceStatus": "待澄清",
-          "evidenceNote": "未说明是投资余额查询、结算还是剩余资金处理，不宜把投资报账分录作为标准答案。",
-          "mode": "hold",
           "eligible": false
         },
         {
@@ -4994,21 +4864,6 @@
           "eligible": false
         },
         {
-          "id": "poc-36e1b90003d1c18a",
-          "question": "公司饭堂用餐流程",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 29 行"
-          ],
-          "scenes": [],
-          "intentOnly": true,
-          "evidenceStatus": "仅测误召回",
-          "evidenceNote": "内部招待工作餐规定未说明员工在饭堂就餐的办理或消费流程。",
-          "mode": "negative",
-          "eligible": false
-        },
-        {
           "id": "poc-c90e57a7bccb374f",
           "question": "火警报警电话多少",
           "answer": "",
@@ -5018,9 +4873,9 @@
           ],
           "scenes": [],
           "intentOnly": true,
-          "evidenceStatus": "待澄清",
-          "evidenceNote": "需要明确是问内部消防值班电话还是公共报警电话，不能拿其他行政服务号码代替。",
-          "mode": "hold",
+          "evidenceStatus": "仅测误召回",
+          "evidenceNote": "未核实火警报警号码。访客放行、物业及行政服务的联系方式均不能用作火警电话。",
+          "mode": "negative",
           "eligible": false
         },
         {
@@ -5036,36 +4891,6 @@
           "evidenceStatus": "仅测误召回",
           "evidenceNote": "现有工资和休假条款没有界定实习生的权利与待遇。",
           "mode": "negative",
-          "eligible": false
-        },
-        {
-          "id": "poc-5a6e99685c71a392",
-          "question": "公司工资结算标准",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 61 行"
-          ],
-          "scenes": [],
-          "intentOnly": true,
-          "evidenceStatus": "待澄清",
-          "evidenceNote": "病假和旷工的收入计算不等于公司整体工资结算。需明确工资项目和员工范围。",
-          "mode": "hold",
-          "eligible": false
-        },
-        {
-          "id": "poc-fffff910b67e560b",
-          "question": "通信业未来10年的发展规划如何",
-          "answer": "",
-          "evidence": "",
-          "origins": [
-            "意图测试问题524.xlsx / Sheet1 / 第 78 行"
-          ],
-          "scenes": [],
-          "intentOnly": true,
-          "evidenceStatus": "待澄清",
-          "evidenceNote": "可能查行业规划文件，需明确规划名称、年份和适用范围。",
-          "mode": "hold",
           "eligible": false
         },
         {

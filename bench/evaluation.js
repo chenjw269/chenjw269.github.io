@@ -296,8 +296,8 @@
     return normalize([
       doc.id, doc.title, question.number, question.question, question.answer,
       question.evidence, question.quote || '', extras, ...(question.origins || []),
-      ...(question.scenes || []), question.answer ? '' : '缺答案', question.evidence ? '' : '缺来源',
-      question.evidenceStatus || '', question.mode === 'hold' ? '暂缓' : '', question.evidenceNote || '', question.answerSource === 'document' ? '原文补录' : ''
+      ...(question.scenes || []), question.answer || question.originalAnswer ? '' : '缺答案', question.evidence ? '' : '缺来源',
+      question.originalAnswer || '', question.mode === 'positive' ? '可测所有指标' : question.evidenceStatus || '', question.evidenceNote || '', question.answerSource === 'document' ? '原文补录' : ''
     ].join(' ')).includes(query);
   }
 
@@ -310,22 +310,24 @@
       ...(question.embeddedFigure ? [chip('插图','warn')] : []),
       ...(!question.answer && !question.mode ? [chip('缺答案','warn')] : []),
       ...(!question.evidence && !question.mode ? [chip('缺来源','warn')] : []),
-      ...(question.evidenceStatus ? [chip(question.evidenceStatus +
-        (question.mode === 'hold' ? ' · 暂缓' : question.mode ? '' : ' · 不计分'), 'warn')] : []),
+      ...(question.evidenceStatus ? [chip(question.evidenceStatus, 'warn')] : []),
       chevron()
     );
     const body = el('div', 'eval-q-body');
     if (isPoc) {
       if (question.mode === 'negative') {
-        body.append(fieldBlock('预期结果', '本批材料中未核实到能回答该问题的依据，应避免引用无关内容。'));
+        body.append(fieldBlock('预期结果', '本批材料中未核实到作答依据，不应将无关段落当作依据。'));
+        if (question.originalAnswer) body.append(fieldBlock('原表答案（未核实，不计分）', question.originalAnswer));
       } else {
         const answerLabel = question.answerSource === 'document' ? '参考答案（依据原文整理）'
-          : question.mode === 'hold' ? '原表答案（未核实）' : '参考答案（原表）';
+          : '参考答案（原表）';
         body.append(fieldBlock(answerLabel, question.answer || '未提供'));
       }
       if (question.scenes.length) body.append(fieldBlock('正确场景', question.scenes.join('、')));
-      const source = fieldBlock('来源文档', question.evidence || '未核实', 'eval-point eval-evidence');
-      if (question.evidenceNote) source.append(el('p', '', question.evidenceNote));
+      const source = question.mode === 'negative'
+        ? fieldBlock('判断依据', question.evidenceNote, 'eval-point eval-evidence')
+        : fieldBlock('来源文档', question.evidence || '未核实', 'eval-point eval-evidence');
+      if (question.evidence && question.evidenceNote) source.append(el('p', '', question.evidenceNote));
       body.append(source);
       const primary = question.answerOrigin || question.origins[0];
       const origins = query ? question.origins.filter(s => normalize(s).includes(query)) : [];
@@ -398,7 +400,7 @@
     byId('evalSearchCount').textContent = query
       ? `找到 ${shown} / ${state.questions.length} 道题`
       : isPoc && Number.isInteger(state.catalog.negativeCount)
-        ? `共 ${state.questions.length} 题 · 召回评测 ${state.catalog.eligibleCount} · 仅测误召回 ${state.catalog.negativeCount} · 暂缓 ${state.questions.length - state.catalog.eligibleCount - state.catalog.negativeCount}`
+        ? `共 ${state.questions.length} 题 · 可测所有指标 ${state.catalog.eligibleCount} · 仅测误召回 ${state.catalog.negativeCount}`
         : isPoc ? `共 ${state.questions.length} 题，${state.catalog.eligibleCount} 题可评测` : `共 ${state.questions.length} 道题`;
     if (!isPoc && firstVisible && !visibleDocs.has(state.previewDocId)) {
       state.previewDocId = firstVisible;
@@ -695,7 +697,7 @@
   }
 
   function setup() {
-    if (isPoc) byId('evalSearch').placeholder = '搜索问题、答案、表名、缺答案或缺来源';
+    if (isPoc) byId('evalSearch').placeholder = '搜索问题、答案、文档或评测类别';
     const current = byId(isPoc ? 'datasetPoc' : 'datasetOffice');
     current.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
