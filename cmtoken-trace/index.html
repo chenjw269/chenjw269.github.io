@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fxHy7ajWZ0zZMCtNubLqJiIC0kZc3lFgfaDwO+bthCM=' 'sha256-+H6DDDAgY9DcL2JEEViTGPmyjPSHR48FSO83BRkaWFw=' 'sha256-mBsNPb5J0LIivswItMJ1ljmjRmsCsMuYrLUYyU2VeDY='; style-src 'unsafe-inline'; frame-src 'self'; connect-src https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/cmtoken-trace-route/route.json https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/refs/heads/cmtoken-trace-route/route.json https://api.github.com/repos/chenjw269/chenjw269.github.io/contents/route.json https://*.lhr.life/view https://*.lhr.rocks/view https://chenjw269.github.io/cmtoken-trace/data/ https://chenjw269.github.io/cmtoken-trace/latest.bin; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OXQriSd3K+nhdSbi3vgO1hJApfFQX+Ser7KGb2blQg8=' 'sha256-+H6DDDAgY9DcL2JEEViTGPmyjPSHR48FSO83BRkaWFw=' 'sha256-mBsNPb5J0LIivswItMJ1ljmjRmsCsMuYrLUYyU2VeDY='; style-src 'unsafe-inline'; frame-src 'self'; connect-src https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/cmtoken-trace-route/route.json https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/refs/heads/cmtoken-trace-route/route.json https://api.github.com/repos/chenjw269/chenjw269.github.io/contents/route.json https://*.lhr.life/view https://*.lhr.rocks/view https://chenjw269.github.io/cmtoken-trace/data/ https://chenjw269.github.io/cmtoken-trace/latest.bin; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>CMToken 分析台</title>
 <link rel="canonical" href="https://chenjw269.github.io/cmtoken-trace/">
 <style id="detail-css">
@@ -726,10 +726,7 @@ a.trace-row:focus-visible { outline: 2px solid #4074cd; outline-offset: -3px; }
 .pf-grid section { padding:17px 22px; background:white; line-height:1.75; }
 .pf-grid h3,.pf-history h3 { color:#1a3558; font-size:16px; margin-bottom:7px; display:inline-block; }
 .pf-grid .pf-sub { margin-top:4px; }
-.pf-attributes strong { display:block; font-weight:500; }
-.pf-grid section:last-child { grid-column:1/-1; }
 .pf-infer { background:#fff3de; color:#805209; margin-left:9px; vertical-align:2px; padding:0 6px; }
-.pf-purposes { grid-row:span 2; }
 .pf-purpose { display:grid; align-items:baseline; grid-template-columns:1fr 98px 83px; padding:4px 0; gap:8px; }
 .pf-purpose .pf-sub { margin:0; }
 .pf-trace { color:#185498; font-weight:600; }
@@ -1896,12 +1893,6 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
       link.onclick = ()=>{detailY=window.scrollY};
       return link;
     }
-    const attr = section('用户属性','pf-attributes');
-    const labels = visibleAttributes(u);
-    if (labels.length) add(attr,'strong','',labels.join(' · '));
-    if (!u.internalEmployee) add(attr,'p','pf-sub',
-      labels.length ? '依据对话行为归纳，职业和账号归属待核实。' : '职业和账号归属待核实。');
-    else if (!labels.length) add(attr,'strong','','内部员工');
     const tasks = section('主要用途','pf-purposes');
     if (u.purposes.length) {
       for (const p of u.purposes) {
@@ -1915,17 +1906,6 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
         : '按输入关键词归纳。';
       add(tasks,'p','pf-sub',basis+'同一轮每类只计一次，单次提及仅作线索。');
     } else add(tasks,'p','','可辨识的任务线索不足，主要用途待确认。');
-    const habits = section('使用习惯');
-    add(habits,'p','','共在 '+u.days+' 天发起对话。排除仅含“你好”“hi”“测试”的输入和固定模板后，仍有 '+
-        u.usefulDays+' 天、'+u.usefulTurns+' 轮。');
-    const interaction = section('交互特点');
-    add(interaction,'p','',u.sessions+' 个会话中，'+u.multi+' 个有多轮输入，'+u.cross+
-        ' 个跨日继续。最长一次会话有 '+u.longest+' 轮。');
-    const effects = section('使用效果');
-    if (u.observed) {
-      add(effects,'p','','可核对的 '+u.observed+' 轮中，'+u.replies+' 轮记录了非空助手回复。');
-      add(effects,'p','pf-sub','仅统计可查看轨迹的轮次，任务是否完成及用户满意度待核实。');
-    } else add(effects,'p','','仅保留了历史输入统计，缺少回复记录，无法判断使用效果。');
     const source = section('粘性来源');
     add(source,'span','pf-infer','推测');
     const repeat = u.purposes.find(p=>p.days>=2);
