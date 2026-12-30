@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>企数宝-检索评测 · Workbench</title>
-<link rel="stylesheet" href="./evaluation.css?v=96cb3b115920">
+<link rel="stylesheet" href="./evaluation.css?v=d4ceba738ce5">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -18,6 +18,8 @@
  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
  <symbol id="forward" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="eval-sliders" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></symbol>
+ <symbol id="eval-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
 </defs>
 </svg>
 <header><div class="wrap">
@@ -83,6 +85,36 @@
   </div>
  </section>
 </main>
-<script src="./evaluation.js?v=76aa2973069b"></script>
+<dialog class="eval-options" id="evalOptions" aria-labelledby="evalOptionsTitle">
+ <form id="evalOptionsForm">
+  <div class="eval-options-head">
+   <h2 id="evalOptionsTitle">评测选项</h2>
+   <button type="button" aria-label="关闭" id="evalOptionsClose"><svg class="i" aria-hidden="true"><use href="#eval-close"/></svg></button>
+  </div>
+  <div class="eval-options-fields">
+   <label>向量模型<span class="review-scope">
+    <select name="model" aria-label="向量模型"></select>
+    <svg class="i eval-chevron" aria-hidden="true"><use href="#down"/></svg>
+   </span></label>
+   <label>重排模型<span class="review-scope">
+    <select name="order" aria-label="重排模型"></select>
+    <svg class="i eval-chevron" aria-hidden="true"><use href="#down"/></svg>
+   </span></label>
+   <fieldset><legend>Top K</legend>
+    <div class="eval-k">
+     <label><input type="radio" name="k" value="1"><span>Top 1</span></label>
+     <label><input type="radio" name="k" value="5"><span>Top 5</span></label>
+     <label><input type="radio" name="k" value="20"><span>Top 20</span></label>
+    </div>
+   </fieldset>
+   <p class="eval-options-error" id="evalOptionsError" role="alert" hidden></p>
+  </div>
+  <div class="eval-options-actions">
+   <button type="button" class="btn" id="evalOptionsCancel">取消</button>
+   <button type="submit" class="btn" id="evalOptionsApply">应用</button>
+  </div>
+ </form>
+</dialog>
+<script src="./evaluation.js?v=de3ba4309003"></script>
 </body>
 </html>

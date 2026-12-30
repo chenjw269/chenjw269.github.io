@@ -228,19 +228,7 @@
     let previewError = '';
     if (isPoc) {
       try {
-        const data = await requestJson('./evaluation/poc-results.json?v=ba64c8a7948b');
-        if (data.scoring !== 'poc-retrieval-v1' || !Array.isArray(data.texts) ||
-            Object.keys(data.results).length !== state.questions.length ||
-            state.questions.some(q => !Array.isArray(data.results[q.id]?.hits))) {
-          throw new Error('题库与评测结果版本不一致，请刷新后重试。');
-        }
-        for (const row of Object.values(data.results)) {
-          row.hits.forEach((hit, i) => {
-            hit.before = i + 1;
-            hit.excerpt = hit.text == null ? '〔涉及凭据或内部地址，已省略正文〕' : data.texts[hit.text];
-          });
-        }
-        state.data = data;
+        state.data = await loadPocResults(review.model);
         state.recordsError = '';
       } catch (error) {
         state.data = null;
@@ -446,7 +434,32 @@
     }
   }
 
-  const review = {k:5, order:'after', group:'', status:'', query:'', current:''};
+  const pocModels = {
+    small: {name:'BGE-small-zh-v1.5', url:'./evaluation/poc-results.json?v=ba64c8a7948b'},
+    base: {name:'BGE-base-zh-v1.5', url:'./evaluation/poc-results-base.json?v=bdeb196c3613'}
+  };
+  const resultCache = new Map();
+  async function loadPocResults(key) {
+    if (resultCache.has(key)) return resultCache.get(key);
+    const model = pocModels[key];
+    const data = await requestJson(model.url);
+    if (data.scoring !== 'poc-retrieval-v1' || !Array.isArray(data.texts) ||
+        (key !== 'small' && data.model !== model.name) ||
+        Object.keys(data.results).length !== state.questions.length ||
+        state.questions.some(q => !Array.isArray(data.results[q.id]?.hits))) {
+      throw new Error('题库与评测结果版本不一致，请刷新后重试。');
+    }
+    for (const row of Object.values(data.results)) {
+      row.hits.forEach((hit, i) => {
+        hit.before = i + 1;
+        hit.excerpt = hit.text == null ? '〔涉及凭据或内部地址，已省略正文〕' : data.texts[hit.text];
+      });
+    }
+    resultCache.set(key,data);
+    return data;
+  }
+
+  const review = {k:5, model:'small', order:isPoc?'after':'before', group:'', status:'', query:'', current:''};
   const docBy = id => state.catalog.documents.find(d => d.id === id);
   const pct = value => (100 * value).toFixed(2) + '%';
   const chip = (text, cls) => el('span', 'eval-chip '+cls, text);
@@ -649,6 +662,66 @@
     return card;
   }
 
+  function setupReviewOptions() {
+    const dialog=byId('evalOptions');
+    const form=byId('evalOptionsForm');
+    const {model,order,k}=form.elements;
+    const apply=byId('evalOptionsApply');
+    const error=byId('evalOptionsError');
+    const models=isPoc ? Object.entries(pocModels) : [['small',{name:state.data.model}]];
+    for(const [id,m] of models) model.add(new Option(m.name,id));
+    order.add(new Option('无重排','before'));
+    if(isPoc) order.add(new Option('BGE-reranker-base','after'));
+    model.disabled=model.length===1;
+    order.disabled=order.length===1;
+    let ticket=0;
+    function busy(value) {
+      for (const el of [model,order]) el.disabled=value || el.length===1;
+      for (const radio of k) radio.disabled=value;
+      apply.disabled=value;
+      apply.textContent=value?'加载中…':'应用';
+    }
+    const cancel=()=>{++ticket;dialog.close();};
+    byId('evalOptionsCancel').onclick=cancel;
+    byId('evalOptionsClose').onclick=cancel;
+    dialog.oncancel=()=>{++ticket;};
+    dialog.onclick=event=>{if(event.target===dialog)cancel();};
+    form.onsubmit=async event=>{
+      event.preventDefault();
+      if (apply.disabled) return;
+      const request=++ticket;
+      const choice={model:model.value,order:order.value,k:Number(k.value)};
+      if (Object.keys(choice).every(key=>choice[key]===review[key])) return cancel();
+      busy(true);
+      error.hidden=true;
+      try {
+        const data=isPoc ? await loadPocResults(choice.model) : state.data;
+        if (request!==ticket || !dialog.open) return;
+        state.data=data;
+        Object.assign(review,choice);
+        dialog.close();
+        renderRuns();
+        byId('evalOptionsButton').focus({preventScroll:true});
+      } catch (err) {
+        if (request!==ticket || !dialog.open) return;
+        error.textContent='未能加载所选评测结果，请重试。';
+        error.hidden=false;
+      } finally {
+        if(request===ticket) busy(false);
+      }
+    };
+    return ()=>{
+      busy(false);
+      model.value=review.model;
+      order.value=review.order;
+      k.value=String(review.k);
+      error.hidden=true;
+      dialog.showModal();
+      form.querySelector('select:enabled, input:checked')?.focus();
+    };
+  }
+
+  let openReviewOptions;
   function renderRuns() {
     const root=byId('evalRuns');
     root.replaceChildren();
@@ -664,22 +737,15 @@
     const scope=el('div','review-scope');
     scope.append(options('评测范围',groups,review.group,v=>{review.group=v;review.current='';if(isPoc){review.status='';review.query='';history.replaceState(null,'','#results')}renderRuns()}),chevron());
     bar.append(scope);
-    if (isPoc) {
-      const order=el('div','review-levels');
-      for (const [key,label] of [['before','原始检索'],['after','重排后']]) {
-        const button=control(label,()=>{review.order=key;renderRuns()},'level');
-        button.setAttribute('aria-pressed',String(review.order===key));
-        order.append(button);
-      }
-      bar.append(order);
-    }
-    const levels=el('div','review-levels');
-    for(const k of [1,5,20]){
-      const b=control('Top '+k,()=>{review.k=k;renderRuns()},'level');
-      b.setAttribute('aria-pressed',String(review.k===k));
-      levels.append(b);
-    }
-    bar.append(levels);
+    openReviewOptions ??= setupReviewOptions();
+    const button=control('评测选项',openReviewOptions,'btn eval-options-button');
+    button.id='evalOptionsButton';
+    button.setAttribute('aria-haspopup','dialog');
+    button.setAttribute('aria-controls','evalOptions');
+    const modelName=isPoc?pocModels[review.model].name:state.data.model;
+    button.title=[modelName,review.order==='after'?'BGE-reranker-base':'无重排','Top '+review.k].join(' · ');
+    button.prepend(icon('eval-sliders'));
+    bar.append(button);
     const rows=state.questions.filter(q=>{
       if (!review.group) return true;
       if (isPoc) return review.group==='unlinked' ? q.mode==='negative'
