@@ -7,8 +7,6 @@
   const byId = id => document.getElementById(id);
   const isPoc = new URLSearchParams(location.search).get('dataset') === 'poc';
   byId(isPoc ? 'datasetPoc' : 'datasetOffice').setAttribute('aria-current', 'page');
-  byId('evalPreview').hidden = isPoc;
-
 
   function setupTheme() {
     const button = byId('theme');
@@ -47,6 +45,7 @@
     previewManifest: null,
     previewError: '',
     previewDocId: '',
+    previewTargets: [],
     previewPage: 0,
     data: null,
     recordsError: '',
@@ -240,12 +239,11 @@
         state.data = null;
         state.recordsError = errorMessage(error);
       }
-
-      try {
-        previewManifest = validatePreviews(await requestJson('./evaluation/previews/manifest.json'));
-      } catch (error) {
-        previewError = errorMessage(error);
-      }
+    }
+    try {
+      previewManifest = validatePreviews(await requestJson('./evaluation/previews/manifest.json?v=807c3d78a370'));
+    } catch (error) {
+      previewError = errorMessage(error);
     }
     if (ticket !== loadTicket) return;
 
@@ -313,6 +311,7 @@
       ...(question.evidenceStatus ? [chip(question.evidenceStatus, 'warn')] : []),
       chevron()
     );
+    head.addEventListener('click', () => previewQuestion(docId, question));
     const body = el('div', 'eval-q-body');
     if (isPoc) {
       if (question.mode === 'negative') {
@@ -336,7 +335,6 @@
       item.append(head, body);
       return item;
     }
-    head.addEventListener('click', () => showDoc(docId,question.pages[0]));
     const evidence = fieldBlock('原文依据', question.evidence, 'eval-point eval-evidence');
     if (question.quote) {
       evidence.append(el('blockquote', 'eval-quote', question.quote));
@@ -366,7 +364,7 @@
       visibleDocs.add(doc.id);
       if (!firstVisible) {
         firstVisible=doc.id;
-        if(query) showDoc(doc.id,questions[0].pages[0]);
+        if (query || isPoc) previewQuestion(doc.id, questions[0]);
       }
 
       const wrapper = el('section', 'eval-doc');
@@ -378,7 +376,7 @@
         else state.openDocs.delete(doc.id);
       });
       const head = el('summary', 'eval-doc-head');
-      head.addEventListener('click', () => showDoc(doc.id,questions[0].pages[0]));
+      head.addEventListener('click', () => previewQuestion(doc.id, questions[0]));
       const count = questions.length === doc.questions.length
         ? `${doc.questions.length} 题`
         : `${questions.length} / ${doc.questions.length} 题`;
@@ -402,6 +400,7 @@
       : isPoc && Number.isInteger(state.catalog.negativeCount)
         ? `共 ${state.questions.length} 题 · 可测所有指标 ${state.catalog.eligibleCount} · 仅测误召回 ${state.catalog.negativeCount}`
         : isPoc ? `共 ${state.questions.length} 题，${state.catalog.eligibleCount} 题可评测` : `共 ${state.questions.length} 道题`;
+    if (isPoc && !firstVisible) previewQuestion('');
     if (!isPoc && firstVisible && !visibleDocs.has(state.previewDocId)) {
       state.previewDocId = firstVisible;
       state.previewPage = 0;
@@ -418,6 +417,27 @@
     b.type='button';
     b.onclick=action;
     return b;
+  }
+
+  function previewQuestion(docId, question) {
+    if (!isPoc) return showDoc(docId, question.pages[0]);
+    const sources = state.previewManifest?.pocTargets?.[question?.id] || {};
+    state.previewTargets = Object.entries(sources).flatMap(([id, pages]) => {
+      const doc = state.previewManifest.documents[id];
+      if (!doc || !Array.isArray(pages)) return [];
+      const title = docBy(id)?.title || doc.title || id;
+      return pages.filter(page => Number.isInteger(page) && doc.pages[page - 1])
+        .map(page => ({id, title, page}));
+    });
+    state.previewMessage = !question ? '没有匹配的题目'
+      : question.mode === 'negative' ? '本题未核实到来源文档' : '这份文档暂无预览';
+    showTarget(state.previewTargets[0]);
+  }
+
+  function showTarget(target) {
+    state.previewDocId = target?.id || '';
+    state.previewPage = (target?.page || 1) - 1;
+    renderPreview();
   }
 
   function showDoc(id, page, scroll=false) {
@@ -606,8 +626,9 @@
   }
 
   function renderPreview() {
-    const doc = state.catalog?.documents.find(item => item.id === state.previewDocId);
-    const preview = doc ? previewDocument() : null;
+    // A secondary source can be absent from the catalog's question groups.
+    const doc = docBy(state.previewDocId) || previewDocument();
+    const preview = previewDocument();
     const title = byId('evalPreviewTitle');
     const image = byId('evalPreviewImage');
     const empty = byId('evalPreviewEmpty');
@@ -618,6 +639,7 @@
     const open = byId('evalPreviewOpen');
     const stage = byId('evalPreviewStage');
     title.textContent = doc ? doc.title : '文档预览';
+    pageInput.closest('.eval-preview-bar').hidden = isPoc && !preview;
 
     if (!preview || !preview.pages.length) {
       title.removeAttribute('title');
@@ -625,14 +647,13 @@
       image.removeAttribute('src');
       image.dataset.url = '';
       image.alt = '';
-      delete image.onload;
-      delete image.onerror;
+      image.onload = image.onerror = null;
       image.removeAttribute('title');
       stage.classList.remove('landscape');
       empty.hidden = false;
       empty.textContent = state.previewError
         ? '文档预览暂不可用：' + state.previewError
-        : '这份文档暂无预览';
+        : state.previewMessage || '这份文档暂无预览';
       previous.disabled = true;
       next.disabled = true;
       pageInput.disabled = true;
@@ -650,6 +671,19 @@
     const number = state.previewPage + 1;
     const url = './evaluation/previews/' + page.file;
     title.title = doc.title;
+    if (isPoc && state.previewTargets.length > 1) {
+      const select = el('select', 'eval-preview-select');
+      select.setAttribute('aria-label', '切换来源文档和依据页');
+      for (const target of state.previewTargets) {
+        select.add(new Option(target.title + ' · 第 ' + target.page + ' 页', target.id + ':' + target.page));
+      }
+      select.value = state.previewDocId + ':' + number;
+      select.onchange = () => {
+        showTarget(state.previewTargets[select.selectedIndex]);
+        title.querySelector('select')?.focus({preventScroll:true});
+      };
+      title.append(chevron(), select);
+    }
     previous.disabled = state.previewPage === 0;
     next.disabled = state.previewPage === count - 1;
     pageInput.disabled = count <= 1;
