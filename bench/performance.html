@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>企数宝-性能报告 · Workbench</title>
+<link rel="stylesheet" href="./evaluation.css?v=ed5788e50a9f">
+<style>
+.report{overflow:hidden;font-variant-numeric:tabular-nums;--teal:#0d907e;--orange:#bf640c}
+.dark .report{--teal:#53ccb5;--orange:#ffb675}
+.report-nav{display:flex;gap:clamp(22px,3vw,46px);padding:0 30px;border-bottom:1px solid var(--line)}
+.report-nav a{position:relative;padding:18px 2px;color:var(--muted);font-size:15px;font-weight:600}
+.report-nav a:hover,.report-nav a[aria-current]{color:var(--blue)}
+.report-nav a[aria-current]::after{content:'';position:absolute;inset:auto 0 -1px;height:3px;border-radius:4px;background:var(--blue)}
+.report-nav a:focus-visible{outline-offset:-2px}
+.report .lead{display:grid;grid-template-columns:2fr 3fr;gap:6%;padding:28px 32px;align-items:center;background:linear-gradient(105deg,var(--hover),var(--surface) 66%);border-bottom:1px solid var(--line)}
+.lead h2{font-size:clamp(18px,1.45vw,23px);font-weight:650;line-height:1.52;text-wrap:balance}
+.lead h2 strong{font-weight:700;color:var(--blue);white-space:nowrap}
+.report .lead p{margin:10px 0 0;line-height:1.8;max-width:38em;color:var(--muted)}
+.report .chart{display:grid;grid-template-columns:auto minmax(32px,1fr) auto;align-items:center;gap:11px 16px;font-size:13px;margin:0}
+.report figcaption{grid-column:1/-1;color:var(--muted);font-size:12px;font-weight:600}
+.chart .track{height:12px;border-radius:3px;background:var(--bg);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--line) 45%,transparent)}
+.chart .track i{display:block;height:100%;background:var(--blue);border-radius:inherit}
+.chart .track .contrast{background:var(--orange)}
+.chart .track .alt{background:var(--teal)}
+.chart b{text-align:right;font-size:14px;font-weight:650}
+.report .block{padding:23px 32px 25px;border-bottom:1px solid var(--line)}
+.report .block:last-child{border-bottom:0}
+.report .block h3{font-size:16px;font-weight:650;display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+.report .block time{color:var(--muted);font-weight:400;font-size:12px}
+.report .block p,.report footer{font-size:13px;line-height:1.8;color:var(--muted);margin-top:7px}
+.report footer{background:var(--bg);padding:14px 32px;margin:0;font-size:12px}
+.report .sheet{margin:13px 0 9px;overflow-x:auto;border:1px solid var(--line);border-radius:11px}
+.report table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px;line-height:1.6;text-align:right}
+.report thead{background:var(--bg);color:var(--muted);font-size:13px}
+.report th,.report td{padding:11px 16px;font-weight:400}
+.report tbody th,.report thead th:first-child{text-align:left}
+.report tbody th{font-weight:600}
+.report tr+tr,.report tbody{border-top:1px solid var(--line)}
+.report tbody tr:hover{background:var(--hover)}
+.report .reading{color:var(--blue);font-weight:650}
+.report .issue{color:var(--bad);font-weight:600}
+.report dl{margin:8px 0 0}
+.report dl>div{display:grid;grid-template-columns:minmax(146px,20%) minmax(0,1fr);gap:14px;padding:13px 0;line-height:1.75}
+.report dl>div+div{border-top:1px solid var(--line)}
+.report dl>div:last-child{padding-bottom:0}
+.report dt{font-weight:600}
+.report dd{margin:0;color:var(--muted)}
+.report .pending{display:inline-block;color:var(--warn);font-weight:600;margin-right:10px}
+.report p a{color:var(--blue);font-weight:600}
+.report p a:hover{text-decoration:underline}
+@media(max-width:1000px){
+ .report .lead,.report .block,.report footer{padding-left:21px;padding-right:21px}
+ .report-nav{padding:0 20px}
+ .report .lead{gap:4%;grid-template-columns:4fr 5fr}
+ .report th,.report td{padding:10px}
+}
+@media(max-width:740px){
+ .report-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:0 6px}
+ .report-nav a{text-align:center;font-size:clamp(12px,3.25vw,14px);padding:15px 0;white-space:nowrap}
+ .report-nav a[aria-current]::after{left:8%;right:8%}
+ .report .lead{display:block;padding:18px 15px}
+ .report .lead p{font-size:13px;margin-top:6px}
+ .report .chart{margin-top:16px;gap:9px 10px;font-size:12px}
+ .report .chart b{font-size:13px}
+ .report .block,.report footer{padding:17px 14px}
+ .report .block h3{font-size:15px}
+ .report .sheet{border-radius:8px}
+ .report table,.report thead{font-size:12px}
+ .report th,.report td{padding:9px 10px}
+ .report th:first-child{position:sticky;left:0;background:var(--surface);box-shadow:1px 0 var(--line)}
+ .report thead th:first-child{background:var(--bg)}
+ .report dl>div{display:block;font-size:13px}
+ .report dd{padding-top:4px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14A9.1 9.1 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></symbol>
+ <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+ <symbol id="back" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+ <symbol id="checklist" viewBox="0 0 24 24"><path d="M9 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3"/><rect x="8" y="2.5" width="8" height="4" rx="1.2"/><path d="m8 13 1.8 1.8 3.7-4M15 12h2m-2 5h2"/></symbol>
+ <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="forward" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="eval-sliders" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></symbol>
+ <symbol id="eval-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</defs>
+</svg>
+<header><div class="wrap">
+ <a class="brand" href="./" aria-label="返回 Workbench 工作台"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><path fill="#365fed" d="M2 10 18 1l16 9-16 9zM2 15l16 9 16-9v6l-16 9L2 21z"/><path fill="#84acff" d="m2 25 16 9 16-9-5-2.8L18 28 7 22.2z"/><path fill="#2149d9" d="M18 24v6l16-9v-6z"/></svg>Workbench</a>
+ <button id="theme" class="square" type="button" aria-label="切换主题"><svg class="i" aria-hidden="true"><use href="#moon"/></svg></button>
+</div></header>
+<main class="wrap">
+ <a class="backlink" href="./"><svg class="i" aria-hidden="true"><use href="#back"/></svg>返回工作台</a>
+ <section id="evaluation" aria-labelledby="evalTitle">
+  <div class="section-head"><h1 id="evalTitle"><svg class="i" aria-hidden="true"><use href="#checklist"/></svg>企数宝评测</h1>
+   <nav class="eval-datasets" aria-label="评测导航">
+    <a href="./evaluation.html?dataset=poc#catalog">检索实验</a>
+    <a aria-current="page" href="./performance.html">性能报告</a>
+   </nav>
+   <span class="eval-updated" id="evalUpdated"></span></div>
+  <div class="panel eval-panel report">
+  <nav class="report-nav" aria-label="性能报告模块">
+   <a href="#contention">模块协同</a>
+   <a href="#upload">上传解析</a>
+   <a href="#search">检索负载</a>
+   <a href="#recovery">故障恢复</a>
+   <a href="#quality">算法性能</a>
+  </nav>
+  <article id="results" aria-live="polite"></article>
+ </div>
+ </section>
+</main>
+<script type="application/json" id="snapshot">{"dates":{"burst":"2026-12-29","rounds":"2026-12-29","rounds16":"2026-12-29","smallBatch":"2026-12-29","flow":"2026-12-29","timeout":"2026-12-29","upload":"2026-12-29","control":"2026-12-30","paced":"2026-12-30","scale":"2026-12-30","office":"2026-12-29","index":"2026-12-30","small":"2026-12-30","base":"2026-12-30"},"updated":"2026-12-30","burst":[{"sent":134,"ok":134,"qps":20.54,"p50":48.67,"p95":56.5,"p99":62.73,"seconds":6.524,"level":1,"unauthorized":0,"server":0},{"sent":804,"ok":804,"qps":93.27,"p50":160.52,"p95":225.82,"p99":499.33,"seconds":8.62,"level":16,"unauthorized":0,"server":0},{"sent":1005,"ok":1005,"qps":93.43,"p50":338.07,"p95":456.04,"p99":519.51,"seconds":10.757,"level":32,"unauthorized":0,"server":0},{"sent":1005,"ok":1005,"qps":89.9,"p50":539.24,"p95":791.87,"p99":865.79,"seconds":11.179,"level":50,"unauthorized":0,"server":0},{"sent":1340,"ok":1340,"qps":84.64,"p50":1146.23,"p95":1700.7,"p99":1920.35,"seconds":15.832,"level":100,"unauthorized":0,"server":0},{"sent":204,"ok":179,"qps":78.87,"p50":2004.31,"p95":2227.53,"p99":2251.39,"seconds":2.27,"level":200,"unauthorized":24,"server":1},{"sent":134,"ok":134,"qps":59.56,"p50":64.94,"p95":81.93,"p99":87.26,"seconds":2.25,"level":4,"unauthorized":0,"server":0}],"rounds":[{"level":1,"sent":201,"ok":201,"qps":20.74,"p50":48.21,"p95":54.48,"p99":58.05,"seconds":9.692},{"level":4,"sent":201,"ok":201,"qps":70.29,"p50":55.11,"p95":66.66,"p99":73.42,"seconds":2.859},{"level":8,"sent":201,"ok":201,"qps":98.71,"p50":77.82,"p95":96.76,"p99":106.82,"seconds":2.036},{"level":16,"sent":335,"ok":335,"qps":114.31,"p50":138.31,"p95":185.66,"p99":209.77,"seconds":2.931}],"flow":[{"sent":750,"ok":750,"qps":49.89,"p50":53.05,"p95":65.47,"p99":75.52,"seconds":15.032,"rate":50,"planned":750,"dropped":0,"window":15,"arrival":66.13},{"sent":1500,"ok":1500,"qps":99.63,"p50":68.59,"p95":81.32,"p99":91.95,"seconds":15.056,"rate":100,"planned":1500,"dropped":0,"window":15,"arrival":81.82}],"timeout":{"trials":5,"timeouts":5,"ok":10,"sent":10,"first":73.19},"controls":[{"phases":[{"n":1139,"p95":414.75,"hits":65,"cpu":88.473},{"n":1139,"p95":717.74,"hits":65,"cpu":96.201},{"n":1139,"p95":455.55,"hits":65,"cpu":91.858},{"n":1139,"p95":425.44,"hits":65,"cpu":86.673}],"batchSeconds":27.876},{"phases":[{"n":1139,"p95":417.88,"hits":65,"cpu":89.444},{"n":1139,"p95":490.94,"hits":65,"cpu":90.711},{"n":1139,"p95":436.65,"hits":65,"cpu":90.435},{"n":1139,"p95":445.2,"hits":65,"cpu":90.591}],"batchSeconds":100.328},{"phases":[{"n":268,"p95":60.02,"hits":65,"cpu":20.001},{"n":268,"p95":112.91,"hits":65,"cpu":75.264},{"n":268,"p95":60.57,"hits":65,"cpu":20.802},{"n":268,"p95":58.29,"hits":65,"cpu":20.5}],"batchSeconds":24.162},{"phases":[{"n":268,"p95":60.2,"hits":65,"cpu":20.924},{"n":268,"p95":92.18,"hits":65,"cpu":64.11},{"n":268,"p95":60.17,"hits":65,"cpu":21.081},{"n":268,"p95":58.38,"hits":65,"cpu":17.955}],"batchSeconds":23.332}],"batches":[{"c":1,"n":16,"accepted":16,"complete":16,"found":16,"ack":0.279,"total":4.583},{"c":4,"n":16,"accepted":16,"complete":16,"found":16,"ack":0.127,"total":4.129},{"c":8,"n":16,"accepted":16,"complete":16,"found":16,"ack":0.09,"total":4.343},{"c":8,"n":100,"accepted":100,"complete":100,"found":100,"ack":0.281,"total":23.605},{"c":32,"n":100,"accepted":100,"complete":100,"found":100,"ack":0.383,"total":23.496,"wait":9.75651453,"work":3.43238239,"p95":19.493626},{"c":32,"n":200,"accepted":200,"complete":200,"found":200,"ack":0.543,"total":44.06,"wait":20.162587365,"work":3.525581485,"p95":39.080422,"stages":[{"ms":17.0,"peak":8},{"ms":7.0,"peak":7},{"ms":3029.5,"peak":14},{"ms":7.0,"peak":2}]}],"scale":[{"n":10,"chunks":588,"hits":65},{"n":20,"chunks":658,"hits":65},{"n":35,"chunks":763,"hits":65},{"n":60,"chunks":938,"hits":65}],"office":[{"n":67,"hits":65,"full":62,"points":0.9402985074626866},{"n":12,"hits":10,"full":9,"points":0.75}],"models":[{"n":172,"negatives":58,"negativeHit":58,"macroRecall":0.812015503875969,"macroPrecision":0.5677325581395348,"macroPoints":0.7334163898117386,"full":111},{"n":172,"negatives":58,"negativeHit":58,"macroRecall":0.8478682170542635,"macroPrecision":0.6098837209302326,"macroPoints":0.7614756367663345,"full":118},{"n":172,"negatives":58,"negativeHit":58,"macroRecall":0.8260658914728682,"macroPrecision":0.5875968992248062,"macroPoints":0.7508167220376523,"full":114},{"n":172,"negatives":58,"negativeHit":58,"macroRecall":0.8478682170542635,"macroPrecision":0.5946705426356589,"macroPoints":0.7790143964562569,"full":123}],"types":{"docx":20,"xlsx":2,"doc":5,"pdf":2},"kinds":{"text":1943,"image_caption":2,"image_ocr":5}}</script>
+<script>
+(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const data = JSON.parse(byId('snapshot').textContent);
+  byId('evalUpdated').textContent = '实验数据截至 ' + data.updated;
+  const dates = data.dates;
+  const fmt = (v, n=2) => v.toLocaleString('zh-CN',{minimumFractionDigits:n, maximumFractionDigits:n});
+  const pct = v => fmt(100*v)+'%';
+  const ratio = (a,b) => fmt(a,0)+' / '+fmt(b,0);
+  const mark = v => '<strong class="reading">'+v+'</strong>';
+  const error = v => '<span class="issue">'+v+'</span>';
+  const pending = '<span class="pending">待验证</span>';
+
+  function lead(title, text, caption, bars, max=Math.max(...bars.map(b=>b[1])), suffix='') {
+    return '<div class="lead"><div><h2>'+title+'</h2><p>'+text+'</p></div><figure class="chart"><figcaption>'+
+      caption+'</figcaption>'+bars.map(([label, value, tone]) => '<span>'+label+
+      '</span><span class="track" aria-hidden="true"><i class="'+(tone||'')+'" style="width:'+
+      (max?100*value/max:0)+'%"></i></span><b>'+fmt(value)+suffix+'</b>').join('')+'</figure></div>';
+  }
+  const span=(a,b)=>a===b?a:[a,b].sort().join(' 至 ');
+  function block(title,date,content) {
+    return '<section class="block"><h3>'+title+'<time>'+date+'</time></h3>'+content+'</section>';
+  }
+  function text(s) {return '<p>'+s+'</p>'}
+  function items(pairs) {
+    return '<dl>'+pairs.map(([name,detail])=>'<div><dt>'+name+'</dt><dd>'+detail+'</dd></div>').join('')+'</dl>';
+  }
+  function table(cols,rows) {
+    const heads=cols.map(s=>'<th scope="col">'+s+'</th>').join('');
+    const body=rows.map(([label,...values])=>'<tr><th scope="row">'+label+'</th>'+
+      values.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+    return '<div class="sheet"><table><thead><tr>'+heads+'</tr></thead><tbody>'+body+'</tbody></table></div>';
+  }
+  const env = '<footer>WeKnora v0.9.1 · 单机 8 核 16 线程 · WSL Ubuntu 24.04 · PostgreSQL 17 · BGE-small-zh-v1.5。检索压测使用移动办公 10 份材料、67 道题，纯向量 Top 20，含鉴权和向量化，关闭重排和回答生成。P95 表示约 95% 的成功请求在该时间内返回。</footer>';
+  const phases=['写入前','写入中','写完保留','清理后'];
+  function contention() {
+    const groups=data.controls, p=groups[0].phases;
+    const labels=['32 并发 · 集中上传','32 并发 · 每秒 1 份','14 次/秒 · 第一轮','14 次/秒 · 第二轮'];
+    const diff=p[1].p95/p[0].p95-1;
+    return lead('集中入库时，查询 P95 '+(diff>=0?'上升 ':'下降 ')+mark(pct(Math.abs(diff))),
+      '32 并发查询，集中上传 100 份 Word 文档。写完后保留全部文件，查询 P95 为 '+fmt(p[2].p95)+' 毫秒。',
+      '查询 P95 · 毫秒', p.map((v,i)=>[phases[i],v.p95,['','contrast','alt',''][i]]))+
+      block('读写竞争 · 四阶段查询延迟',span(dates.control,dates.paced),
+        text('每组分别测 10 份原件、边查边写、写完保留 110 份、清理回 10 份。各阶段请求数相同，表中延迟单位为毫秒。')+
+        table(['查询与上传方式','每阶段请求',...phases,'写入中整机 CPU'],groups.map((g,i)=>[
+          labels[i],fmt(g.phases[0].n,0),...g.phases.map((a,j)=>j===1?mark(fmt(a.p95)):fmt(a.p95)),fmt(g.phases[1].cpu,1)+'%'
+        ]))+
+        text('写入组均提交 100 份约 37 KB 的纯文字 DOCX。集中组用 8 路上传，收到全部响应后开始计时。每秒 1 份组边提交边计时。CPU 为完整采样区间按时间加权的均值。'))+
+      block('上传节奏与整批入库时间',dates.paced,
+        table(['32 并发查询','写入中 P95','整批完成解析'],groups.slice(0,2).map((g,i)=>[
+          i?'每秒 1 份':'集中上传',fmt(g.phases[1].p95)+' ms',fmt(g.batchSeconds)+' 秒'
+        ]))+text('从首次提交计至观察到全部解析完成。分散提交时，查询窗口只覆盖了部分上传过程。'))+env;
+  }
+  function upload() {
+    const rows=data.batches, b=rows.at(-1);
+    const names=['读取文档','文本分块','向量化','后处理'];
+    const slow=b.stages.reduce((j,a,i)=>a.ms>b.stages[j].ms?i:j,0);
+    return lead(b.n+' 份文档中，'+mark(b.found+' 份')+' 最终可查',
+      b.c+' 路上传，整批收到响应用了 '+fmt(b.ack,3)+' 秒，逐份验证完成用了 '+fmt(b.total)+' 秒。单份平均耗时中，任务开始前的等待占 '+pct(b.wait/(b.wait+b.work))+'。',
+      '单份平均耗时 · 秒',[['任务开始前等待',b.wait,'contrast'],['后台处理',b.work]])+
+      block('并发上传与批量入库',span(dates.smallBatch,dates.upload),
+        table(['上传并发','提交','接收','解析完成','定向检索命中','收齐响应','验证结束'],rows.map(r=>[
+          r.c,r.n,r.accepted,r.complete,mark(r.found),fmt(r.ack,3)+' 秒',fmt(r.total)+' 秒'
+        ]))+text('每份为约 37 KB 的纯文字 DOCX，关闭多模态、摘要和图谱。两个时间都从首次提交起算。状态轮询后按文件 ID 检索唯一标识，可查不代表能在全库排到前列。'))+
+      block('排队与处理重叠',dates.upload,
+        table(['批量 · 32 路','平均等待','等待 P95','平均处理','平均总耗时'],rows.filter(r=>r.c===32).map(r=>[
+          r.n+' 份',fmt(r.wait)+' 秒',fmt(r.p95)+' 秒',fmt(r.work)+' 秒',fmt(r.wait+r.work)+' 秒'
+        ]))+text('等待从服务端建档算到任务启动，含投递与调度。处理从任务启动算到完成。')+
+        table([b.n+' 份 · 处理阶段','单份耗时中位数','同时处于该阶段的峰值'],b.stages.map((s,i)=>[
+          names[i],(i===slow?mark(fmt(s.ms,1)):fmt(s.ms,1))+' ms',s.peak+' 份'
+        ]))+text('已计时的阶段中，'+names[slow]+'耗时最长。阶段内包含等待，重叠数量不能直接推算模型并行计算数。'))+
+      block('更大批量与复杂文档',dates.upload,text(pending+'当前最大单批 '+b.n+' 份。尚未验证更大批量、扫描件和图文混合文档的完成率与积压。'))+env;
+  }
+  function search() {
+    const levels=data.burst.slice(0,-1), peak=levels.at(-1), flow=data.flow;
+    const best=levels.filter(r=>r.ok===r.sent).sort((a,b)=>b.qps-a.qps)[0];
+    return lead(best.level+' 并发时，每秒成功检索 '+mark(fmt(best.qps)+' 次'),
+      '本轮阶梯压测中，该档请求全部成功，P95 为 '+fmt(best.p95)+' 毫秒。'+peak.level+' 并发下有 '+(peak.sent-peak.ok)+' 次失败，脚本提前停发。',
+      '固定并发 · 每秒成功请求数',levels.map(r=>[r.level+' 并发',r.qps,r.ok<r.sent?'contrast':r===best?'alt':'']))+
+      block('并发检索 · 连续发起',dates.burst,
+        table(['并发','成功 / 发出','成功率','时长（秒）','成功 QPS','P50（ms）','P95（ms）','P99（ms）'],levels.map(r=>[
+          r.level,ratio(r.ok,r.sent),r.ok===r.sent?pct(1):error(pct(r.ok/r.sent)),fmt(r.seconds,3),mark(fmt(r.qps)),fmt(r.p50),fmt(r.p95),fmt(r.p99)
+        ]))+text('同一账号下，每个客户端等当前请求完成后再发下一条。成功 QPS 为成功数除以该档实际用时。遇到失败或单次超过 5 秒，脚本停止发新请求，等待在途请求结束。'))+
+      block('并发检索 · 分轮对照',span(dates.rounds,dates.rounds16),
+        table(['并发','成功 / 发出','时长（秒）','成功 QPS','P95（ms）','P99（ms）'],data.rounds.map(r=>[
+          r.level,ratio(r.ok,r.sent),fmt(r.seconds,3),fmt(r.qps),fmt(r.p95),fmt(r.p99)
+        ]))+text('每轮 67 题全部结束后再发下一轮。各档只测了几秒，发压节奏和样本量与连续发起不同。'))+
+      block('持续流量 · 固定到达速率',dates.flow,
+        table(['目标 QPS','发压时长','成功 / 计划','未发出','成功 QPS','请求 P95','从计划到达算起 P95'],flow.map(r=>[
+          r.rate,r.window+' 秒',ratio(r.ok,r.planned),r.dropped,mark(fmt(r.qps)),fmt(r.p95)+' ms',fmt(r.arrival)+' ms'
+        ]))+text('按时间间隔发请求，上一条可以尚未完成，最多 16 条在途。漏发不补，成功 QPS 计入停止发压后的收尾时间。严格逐条等待见上表 1 并发。')+
+        text(pending+'最大持续 QPS 尚无延迟和成功率达标线，也缺少长时间积压观测。短测无法确定持续容量。')+
+        text('边上传边检索见 <a href="#contention">模块协同</a>。'))+env;
+  }
+  function recovery() {
+    const [high,low]=data.burst.slice(-2), t=data.timeout;
+    return lead('降至 '+low.level+' 并发后，'+mark(ratio(low.ok,low.sent))+' 次成功',
+      high.level+' 并发下出现 '+(high.sent-high.ok)+' 次失败。停发 2 秒后降低负载复测，P95 为 '+fmt(low.p95)+' 毫秒。未测出恢复所需的最短时间。',
+      '请求成功率',[[high.level+' 并发',100*high.ok/high.sent,'contrast'],['降至 '+low.level+' 并发',100*low.ok/low.sent,'alt']],100,'%')+
+      block('过载与降载恢复',dates.burst,
+        table(['阶段','成功 / 发出','HTTP 401','HTTP 500','其他失败','成功请求 P95'],[high,low].map((r,i)=>[
+          (i?'降载后 · ':'高负载 · ')+r.level+' 并发',ratio(r.ok,r.sent),r.unauthorized,r.server,
+          r.sent-r.ok-r.unauthorized-r.server,fmt(r.p95)+' ms'
+        ]))+text('高负载时由压测客户端触发停测。同期出现数据库连接耗尽，尚不能逐条归因。'))+
+      block('客户端超时',dates.timeout,
+        text('读取时限设为 1 毫秒时，'+ratio(t.timeouts,t.trials)+' 次超时。恢复正常时限后 '+ratio(t.ok,t.sent)+' 次成功，首条用时 '+fmt(t.first)+' 毫秒。服务端是否取消超时任务仍待核实。'))+
+      block('故障保护与持续稳定性',dates.burst,items([
+        ['检索熔断',pending+'尚未验证依赖连续失败后，服务能否暂停调用、试探恢复并重新放量。'],
+        ['检索降级','代码用例覆盖了文本向量化失败时回退至可用的关键词索引。本次纯向量压测关闭了关键词检索，运行中的服务尚未做故障注入。'],
+        ['长时间稳定性',pending+'缺少长时间连续负载下的队列积压、内存、CPU、错误率与延迟变化记录。']
+      ]))+env;
+  }
+  function quality() {
+    const models=data.models, cases=models[0], groups=data.controls[0].phases;
+    const names=['Small · 无重排','Small · 重排','Base · 无重排','Base · 重排'];
+    const best=models.reduce((j,m,i)=>m.full>models[j].full?i:j,0);
+    const count=Object.values(data.types).reduce((a,b)=>a+b,0);
+    const kinds=data.kinds;
+    return lead('POC · '+mark(ratio(models[best].full,cases.n))+' 题找全要点',
+      names[best]+' 在四组实验中找全要点的题数最多，按 Top 5 计。本次只评检索结果，未评生成答案。',
+      'POC · Top 5 要点召回率',models.map((m,i)=>[names[i],100*m.macroPoints,i%2?'alt':'']),100,'%')+
+      block('检索能力 · POC 文档',span(dates.small,dates.base),
+        table(['向量模型与重排','文档召回率','文档查准率','要点召回率','要点齐全','负例有返回'],models.map((m,i)=>[
+          names[i],pct(m.macroRecall),pct(m.macroPrecision),mark(pct(m.macroPoints)),ratio(m.full,m.n),ratio(m.negativeHit,m.negatives)
+        ]))+text('BGE-small-zh-v1.5 用企数宝接口实测，BGE-base-zh-v1.5 用同一批分块离线复现检索。重排使用 BGE-reranker-base，均取前 5 条。')+
+        text(cases.n+' 道有依据的题逐题去重后取平均。文档召回率看目标文档找回多少，查准率看返回的文档里多少相关。要点召回率按每题覆盖要点的比例取平均。另 '+cases.negatives+' 道负例只统计是否有返回。'))+
+      block('检索能力 · 移动办公文档',dates.office,
+        table(['Top 5 · 无重排','目标文档命中','文档召回率','要点召回率','要点齐全'],data.office.map((r,i)=>[
+          i?'其中的插图题':'全部题目',ratio(r.hits,r.n),pct(r.hits/r.n),pct(r.points),ratio(r.full,r.n)
+        ]))+text('10 份来源材料，每题一个目标文件。插图题检查是否定位到所需图页，不判断图像内容理解是否正确。'))+
+      block('解析能力 · POC 入库覆盖', dates.index,
+        text(Object.entries(data.types).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k.toUpperCase()+' '+v+' 份').join('、')+
+          '。'+count+' 份均完成解析，生成 '+fmt(kinds.text,0)+' 个文本块、'+(kinds.image_ocr||0)+' 个 OCR 块和 '+(kinds.image_caption||0)+' 个图像描述块。')+
+        text(pending+'入库成功只表明生成了有效索引。表格、版面和插图内容的提取准确率还缺逐项标注。'))+
+      block('知识库规模 · 文档增长对照',span(dates.control,dates.scale),
+        table(['原生接口 · 32 并发','Top 5 命中','文档召回率','查询 P95'],[groups[0],groups[2]].map((p,i)=>[
+          i?'110 份 · 写完保留':'10 份 · 写入前',ratio(p.hits,67),pct(p.hits/67),fmt(p.p95)+' ms'
+        ]))+text('固定 67 题，按题去重。只比较无写入的两个阶段。')+
+        table(['离线全量排序','启用向量','Top 10 命中','文档召回率'],data.scale.map(d=>[
+          d.n+' 份',d.chunks,ratio(d.hits,67),pct(d.hits/67)
+        ]))+text('离线实验按余弦相似度直接排序，不含接口耗时。新增文件为无关合成文档，大规模同主题扩库下的召回率和延迟仍待验证。'))+
+      block('多模态检索',dates.index,items([
+        ['OCR','已验证文字识别结果入库。单独使用 OCR 的插图题召回率待测。'],
+        ['图像描述','已验证图像描述入库。缺少与纯 OCR 相同题目、相同图片的独立对照。'],
+        ['原生图像向量',pending+'暂无同一组插图的图像向量检索实验，暂不能比较三种方案。']
+      ]));
+  }
+  const pages={contention,upload,search,recovery,quality};
+  const nav=document.querySelector('.report-nav');
+  function show() {
+    const key=Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'contention';
+    for (const link of nav.children) {
+      if(link.hash==='#'+key) link.setAttribute('aria-current','page');
+      else link.removeAttribute('aria-current');
+    }
+    byId('results').innerHTML=pages[key]();
+    if(nav.getBoundingClientRect().top<0) nav.scrollIntoView({block:'start'});
+  }
+  addEventListener('hashchange',show);
+  show();
+  function setupTheme() {
+    const button = byId('theme');
+    if (!button) return;
+    const key = 'workbench.hub.v1';
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(key)) || {}; } catch {}
+    let dark = typeof saved.dark === 'boolean' ? saved.dark : matchMedia('(prefers-color-scheme:dark)').matches;
+    const apply = () => {
+      document.documentElement.classList.toggle('dark', dark);
+      const use = button.querySelector('use');
+      if (use) use.setAttribute('href', dark ? '#sun' : '#moon');
+      button.title = button.ariaLabel = dark ? '切换至浅色模式' : '切换至深色模式';
+    };
+    apply();
+    button.onclick = () => {
+      dark = !dark;
+      apply();
+      try {
+        const latest = JSON.parse(localStorage.getItem(key)) || {};
+        latest.dark = dark;
+        localStorage.setItem(key, JSON.stringify(latest));
+      } catch {}
+    };
+  }
+
+  setupTheme();
+})();
+</script>
+</body>
+</html>

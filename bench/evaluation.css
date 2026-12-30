@@ -276,3 +276,12 @@ body:has(.eval-options[open]){overflow:hidden}
 .eval-options button[type=submit]:hover{filter:brightness(.95)}
 .eval-options button:disabled{opacity:.7;cursor:wait}
 .eval-options-error{font-size:13px;color:var(--bad)}
+
+.eval-sources{display:flex;align-items:center;gap:clamp(16px,2.5vw,32px)}
+.eval-sources a{padding:8px 0;line-height:1.5;position:relative;font-size:16px;font-weight:600;color:var(--muted)}
+.eval-sources a:hover,.eval-sources a[aria-current=page]{color:var(--blue)}
+.eval-sources a[aria-current=page]::after{content:"";position:absolute;left:0;right:0;height:3px;border-radius:3px;bottom:0;background:var(--blue)}
+@media(max-width:740px){
+ .eval-sources{justify-content:space-around}
+ .eval-sources a{font-size:15px;padding-top:0}
+}

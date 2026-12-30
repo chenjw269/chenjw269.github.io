@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>企数宝-检索评测 · Workbench</title>
-<link rel="stylesheet" href="./evaluation.css?v=d4ceba738ce5">
+<link rel="stylesheet" href="./evaluation.css?v=ed5788e50a9f">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -29,10 +29,10 @@
 <main class="wrap">
  <a class="backlink" href="./"><svg class="i" aria-hidden="true"><use href="#back"/></svg>返回工作台</a>
  <section id="evaluation" aria-labelledby="evalTitle">
-  <div class="section-head"><h1 id="evalTitle"><svg class="i" aria-hidden="true"><use href="#checklist"/></svg>企数宝-检索评测</h1>
-   <nav class="eval-datasets" aria-label="切换数据集">
-    <a id="datasetPoc" href="./evaluation.html?dataset=poc#catalog">POC 文档</a>
-    <a id="datasetOffice" href="./evaluation.html#catalog">移动办公文档</a>
+  <div class="section-head"><h1 id="evalTitle"><svg class="i" aria-hidden="true"><use href="#checklist"/></svg>企数宝评测</h1>
+   <nav class="eval-datasets" aria-label="评测导航">
+    <a aria-current="page" href="./evaluation.html?dataset=poc#catalog">检索实验</a>
+    <a href="./performance.html">性能报告</a>
    </nav>
    <span class="eval-updated" id="evalUpdated"></span></div>
   <div class="panel eval-panel" id="evalPanel" aria-busy="true">
@@ -40,10 +40,11 @@
    <div class="eval-failure" id="evalFailure" role="alert" hidden><strong>题目目录读取失败</strong><p id="evalFailureText"></p><button class="btn" id="evalRetry" type="button">重新读取</button></div>
    <div id="evalContent" hidden>
     <div class="eval-hero">
-     <div>
-      <span class="eval-kicker">企数宝 · 知识库评测</span>
-      <h2 class="eval-name" id="evalCatalogTitle"></h2>
-     </div>
+   <nav class="eval-sources" aria-label="切换数据集">
+    <a id="datasetPoc" href="./evaluation.html?dataset=poc#catalog">POC 文档</a>
+    <a id="datasetOffice" href="./evaluation.html#catalog">移动办公文档</a>
+   </nav>
+     <h2 id="evalCatalogTitle" hidden></h2>
      <div class="eval-stats" id="evalStats" aria-label="评测概况"></div>
     </div>
     <div class="eval-workspace">
