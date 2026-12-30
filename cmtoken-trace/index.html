@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-F7Rui05m7dkDqszkm0rK8zNvz1cLF0IrgMPL0Ztf4og=' 'sha256-+H6DDDAgY9DcL2JEEViTGPmyjPSHR48FSO83BRkaWFw=' 'sha256-mBsNPb5J0LIivswItMJ1ljmjRmsCsMuYrLUYyU2VeDY='; style-src 'unsafe-inline'; frame-src 'self'; connect-src https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/cmtoken-trace-route/route.json https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/refs/heads/cmtoken-trace-route/route.json https://api.github.com/repos/chenjw269/chenjw269.github.io/contents/route.json https://*.lhr.life/view https://*.lhr.rocks/view https://chenjw269.github.io/cmtoken-trace/data/ https://chenjw269.github.io/cmtoken-trace/latest.bin; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fxHy7ajWZ0zZMCtNubLqJiIC0kZc3lFgfaDwO+bthCM=' 'sha256-+H6DDDAgY9DcL2JEEViTGPmyjPSHR48FSO83BRkaWFw=' 'sha256-mBsNPb5J0LIivswItMJ1ljmjRmsCsMuYrLUYyU2VeDY='; style-src 'unsafe-inline'; frame-src 'self'; connect-src https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/cmtoken-trace-route/route.json https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/refs/heads/cmtoken-trace-route/route.json https://api.github.com/repos/chenjw269/chenjw269.github.io/contents/route.json https://*.lhr.life/view https://*.lhr.rocks/view https://chenjw269.github.io/cmtoken-trace/data/ https://chenjw269.github.io/cmtoken-trace/latest.bin; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>CMToken 分析台</title>
 <link rel="canonical" href="https://chenjw269.github.io/cmtoken-trace/">
 <style id="detail-css">
@@ -755,6 +755,7 @@ a.trace-row:focus-visible { outline: 2px solid #4074cd; outline-offset: -3px; }
   .pf-table tbody tr { display:flex; align-items:center; flex-wrap:wrap; gap:8px 15px; padding:14px; }
   .pf-table tr+tr { border-top:1px solid var(--line); }
   .pf-table table tbody tr td:nth-child(n) { padding:0; border:0; width:auto; text-align:left; }
+  .pf-table td:nth-child(2):empty { display:none; }
   .pf-table table tbody tr td:nth-child(3) { width:100%; }
   .pf-table td:nth-child(2),.pf-table td:nth-child(n+4) { font-size:12px; }
   .pf-table td:nth-child(n+4)::before { content:attr(data-label) " "; color:var(--dim); font-weight:400; }
@@ -1785,6 +1786,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
   const levels = ['回访用户','持续活跃','多次回访','初步回访'];
   const ranges = ['至少 3 天','8 天及以上','4 至 7 天','3 天'];
   const level = u => u.days >= 8 ? 1 : u.days >= 4 ? 2 : 3;
+  const visibleAttributes = u => u.attributes.filter(label=>label!=='多次跨日续聊');
   function opening(text) {
     const chars = Array.from(text.trim().replace(/\s+/g,' '));
     return chars.length > 24 ? chars.slice(0,24).join('')+'…' : chars.join('');
@@ -1848,7 +1850,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
         const link = add(who,'a','pf-id',u.id);
         link.href = '#production/users/'+u.id;
         badge(who,u);
-        cell(1).textContent = u.attributes.slice(0,2).join('、');
+        cell(1).textContent = visibleAttributes(u).slice(0,2).join('、');
         const tasks = cell(2);
         const recurring = u.purposes.filter(p=>p.turns>=2);
         if (!recurring.length) tasks.textContent = '用途待确认';
@@ -1895,8 +1897,11 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
       return link;
     }
     const attr = section('用户属性','pf-attributes');
-    add(attr,'strong','',u.attributes.join(' · '));
-    if (!u.internalEmployee) add(attr,'p','pf-sub','依据对话行为归纳，职业和账号归属待核实。');
+    const labels = visibleAttributes(u);
+    if (labels.length) add(attr,'strong','',labels.join(' · '));
+    if (!u.internalEmployee) add(attr,'p','pf-sub',
+      labels.length ? '依据对话行为归纳，职业和账号归属待核实。' : '职业和账号归属待核实。');
+    else if (!labels.length) add(attr,'strong','','内部员工');
     const tasks = section('主要用途','pf-purposes');
     if (u.purposes.length) {
       for (const p of u.purposes) {
