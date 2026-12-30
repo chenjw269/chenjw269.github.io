@@ -297,7 +297,7 @@
       doc.id, doc.title, question.number, question.question, question.answer,
       question.evidence, question.quote || '', extras, ...(question.origins || []),
       ...(question.scenes || []), question.answer ? '' : '缺答案', question.evidence ? '' : '缺来源',
-      question.evidenceStatus || '', question.evidenceNote || '', question.answerSource === 'document' ? '原文补录' : ''
+      question.evidenceStatus || '', question.mode === 'hold' ? '暂缓' : '', question.evidenceNote || '', question.answerSource === 'document' ? '原文补录' : ''
     ].join(' ')).includes(query);
   }
 
@@ -308,15 +308,21 @@
     head.append(
       el('span', 'eval-question-text', question.number+'　'+question.question),
       ...(question.embeddedFigure ? [chip('插图','warn')] : []),
-      ...(!question.answer ? [chip('缺答案','warn')] : []),
-      ...(!question.evidence ? [chip('缺来源','warn')] : []),
-      ...(question.evidenceStatus ? [chip(question.evidenceStatus + ' · 不计分', 'warn')] : []),
+      ...(!question.answer && !question.mode ? [chip('缺答案','warn')] : []),
+      ...(!question.evidence && !question.mode ? [chip('缺来源','warn')] : []),
+      ...(question.evidenceStatus ? [chip(question.evidenceStatus +
+        (question.mode === 'hold' ? ' · 暂缓' : question.mode ? '' : ' · 不计分'), 'warn')] : []),
       chevron()
     );
     const body = el('div', 'eval-q-body');
     if (isPoc) {
-      const answerLabel = question.answerSource === 'document' ? '参考答案（原文补录）' : '参考答案（原表）';
-      body.append(fieldBlock(answerLabel, question.answer || '未提供'));
+      if (question.mode === 'negative') {
+        body.append(fieldBlock('预期结果', '本批材料中未核实到能回答该问题的依据，应避免引用无关内容。'));
+      } else {
+        const answerLabel = question.answerSource === 'document' ? '参考答案（依据原文整理）'
+          : question.mode === 'hold' ? '原表答案（未核实）' : '参考答案（原表）';
+        body.append(fieldBlock(answerLabel, question.answer || '未提供'));
+      }
       if (question.scenes.length) body.append(fieldBlock('正确场景', question.scenes.join('、')));
       const source = fieldBlock('来源文档', question.evidence || '未核实', 'eval-point eval-evidence');
       if (question.evidenceNote) source.append(el('p', '', question.evidenceNote));
@@ -391,7 +397,9 @@
     byId('evalNoResults').hidden = shown !== 0;
     byId('evalSearchCount').textContent = query
       ? `找到 ${shown} / ${state.questions.length} 道题`
-      : isPoc ? `共 ${state.questions.length} 题，${state.catalog.eligibleCount} 题可评测` : `共 ${state.questions.length} 道题`;
+      : isPoc && Number.isInteger(state.catalog.negativeCount)
+        ? `共 ${state.questions.length} 题 · 召回评测 ${state.catalog.eligibleCount} · 仅测误召回 ${state.catalog.negativeCount} · 暂缓 ${state.questions.length - state.catalog.eligibleCount - state.catalog.negativeCount}`
+        : isPoc ? `共 ${state.questions.length} 题，${state.catalog.eligibleCount} 题可评测` : `共 ${state.questions.length} 道题`;
     if (!isPoc && firstVisible && !visibleDocs.has(state.previewDocId)) {
       state.previewDocId = firstVisible;
       state.previewPage = 0;
