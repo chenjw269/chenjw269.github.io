@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0H+W/TIXI/McfKwgSg7YFhadBdMu97kVovY40ZUfkQo=' 'sha256-+H6DDDAgY9DcL2JEEViTGPmyjPSHR48FSO83BRkaWFw=' 'sha256-mBsNPb5J0LIivswItMJ1ljmjRmsCsMuYrLUYyU2VeDY='; style-src 'unsafe-inline'; frame-src 'self'; connect-src https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/cmtoken-trace-route/route.json https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/refs/heads/cmtoken-trace-route/route.json https://api.github.com/repos/chenjw269/chenjw269.github.io/contents/route.json https://*.lhr.life/view https://*.lhr.rocks/view https://chenjw269.github.io/cmtoken-trace/data/ https://chenjw269.github.io/cmtoken-trace/latest.bin; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>CMToken轨迹分析</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QeZ/EQSYwOS/jRSgQiEiMewo5vazl/kT2Zz6DjCHSpg=' 'sha256-+H6DDDAgY9DcL2JEEViTGPmyjPSHR48FSO83BRkaWFw=' 'sha256-mBsNPb5J0LIivswItMJ1ljmjRmsCsMuYrLUYyU2VeDY='; style-src 'unsafe-inline'; frame-src 'self'; connect-src https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/cmtoken-trace-route/route.json https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/refs/heads/cmtoken-trace-route/route.json https://api.github.com/repos/chenjw269/chenjw269.github.io/contents/route.json https://*.lhr.life/view https://*.lhr.rocks/view https://chenjw269.github.io/cmtoken-trace/data/ https://chenjw269.github.io/cmtoken-trace/latest.bin; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>CMToken 分析台</title>
 <link rel="canonical" href="https://chenjw269.github.io/cmtoken-trace/">
 <style id="detail-css">
 :root {
@@ -669,6 +669,104 @@ a.trace-row:focus-visible { outline: 2px solid #4074cd; outline-offset: -3px; }
   #log-sync:not([hidden]) { padding: 10px 12px 0; gap: 6px 10px; font-size: 12px; }
   #log-update { min-width: 90px; padding: 7px 9px; }
 }
+#analysis-tabs { display:flex; align-items:center; gap:26px; font-size:16px; font-weight:600; }
+#analysis-tabs a { color:#50627a; border-bottom:3px solid transparent; padding:5px 1px 7px; }
+#analysis-tabs a:hover { color:#1d4e89; text-decoration:none; }
+#analysis-tabs [aria-current=page] { color:#164e96; border-color:#2566b0; }
+#analysis-tabs:not([hidden]) + .sync-last { justify-content:flex-end; }
+.pf { --border:#dae3ee; --dim:#576980; font-size:14px; font-variant-numeric:tabular-nums; }
+.pf :is(h2,h3,p) { margin:0; }
+.pf :is(button,input) { font:inherit; }
+.pf :is(a,button,input):focus-visible { outline:2px solid #4074cd; outline-offset:2px; }
+.pf-bar,.pf-groups,.pf-head h2,.pf-stats { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+.pf-bar { justify-content:space-between; margin:3px 0 12px; }
+.pf-period,.pf-sub { color:var(--dim); font-size:13px; }
+.pf-search { width:min(100%,325px); padding:9px 14px; background:white; border:1px solid #c9d5e5; border-radius:8px; color:inherit; }
+.pf-search::placeholder { color:#66788f; }
+.pf-groups { margin-bottom:15px; gap:8px; }
+.pf-groups button {
+  display:inline-flex; align-items:center; gap:8px; color:#364b68; background:white;
+  cursor:pointer; border:1px solid var(--border); border-radius:8px; padding:7px 13px; font-weight:600;
+}
+.pf-groups small { font-weight:400; font-size:12px; }
+.pf-groups b { font-size:13px; padding:0 6px; background:#edf2f9; border-radius:5px; }
+.pf-groups button:hover { border-color:#86a8d4; }
+.pf-groups [aria-pressed=true] { background:#1d4e89; color:white; border-color:#1d4e89; }
+.pf-groups [aria-pressed=true] b { color:white; background:#ffffff25; }
+.pf-table,.pf-head,.pf-grid,.pf-history {
+  background:white; border:1px solid var(--border); border-radius:12px; overflow:hidden;
+}
+.pf-table table { width:100%; border-spacing:0; }
+.pf-table :is(td,th) { text-align:left; padding:13px 12px; }
+.pf-table th { font-weight:600; font-size:13px; color:#415670; background:#f8fafd; }
+.pf-table th[aria-sort]::after { content:" ↓"; color:#1d4e89; }
+.pf-table td { border-top:1px solid #e7edf5; }
+.pf-table tbody tr { cursor:pointer; }
+.pf-table tbody tr:hover,.pf-history .pf-trace:hover { background:#f3f8ff; }
+.pf-table :is(td,th):first-child { padding-left:18px; width:196px; white-space:nowrap; }
+.pf-table :is(td,th):nth-child(2) { width:18%; }
+.pf-table :is(td,th):nth-child(n+4) { text-align:right; white-space:nowrap; }
+.pf-table td:nth-child(4) { font-weight:600; color:#173e71; }
+.pf-table :is(td,th):last-child { padding-right:18px; }
+.pf-id { font-family:Consolas,monospace; font-weight:600; }
+.pf-table .pf-id { display:inline-block; min-width:79px; margin-right:5px; }
+.pf-level,.pf-topic,.pf-infer { display:inline-block; border-radius:5px; padding:2px 7px; font-size:12px; font-weight:500; }
+.pf-level.l1 { color:#09684b; background:#e0f5ed; }
+.pf-level.l2 { color:#1d5390; background:#e8f1ff; }
+.pf-level.l3 { color:#665297; background:#f1edfb; }
+.pf-topic { color:#374e69; background:#f0f4f9; margin:2px 5px 2px 0; font-size:13px; }
+.pf-none { text-align:center; padding:24px; color:var(--dim); }
+.pf-back { display:inline-block; margin-bottom:12px; font-weight:600; }
+.pf-head,.pf-history { padding:18px 22px; }
+.pf-head h2 { font-size:19px; }
+.pf-stats { gap:6px 24px; margin-top:8px; color:#415670; }
+.pf-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border); margin:14px 0; }
+.pf-grid section { padding:17px 22px; background:white; line-height:1.75; }
+.pf-grid h3,.pf-history h3 { color:#1a3558; font-size:16px; margin-bottom:7px; display:inline-block; }
+.pf-grid .pf-sub { margin-top:4px; }
+.pf-attributes strong { display:block; font-weight:500; }
+.pf-grid section:last-child { grid-column:1/-1; }
+.pf-infer { background:#fff3de; color:#805209; margin-left:9px; vertical-align:2px; padding:0 6px; }
+.pf-purposes { grid-row:span 2; }
+.pf-purpose { display:grid; align-items:baseline; grid-template-columns:1fr 98px 83px; padding:4px 0; gap:8px; }
+.pf-purpose .pf-sub { margin:0; }
+.pf-trace { color:#185498; font-weight:600; }
+.pf-history .pf-trace {
+  margin:0 -22px; padding:12px 22px; display:grid; align-items:center; grid-template-columns:82px 160px 1fr auto 20px;
+  gap:10px; border-top:1px solid var(--line); text-decoration:none; font-weight:400;
+}
+.pf-history p { margin:0 0 12px; }
+.pf-history .pf-trace:last-child { margin-bottom:-18px; }
+@media(max-width:940px) {
+  .pf-table :is(td,th) { padding:11px 7px; }
+  .pf-table :is(td,th):first-child { padding-left:10px; width:175px; }
+  .pf-groups button { padding:6px 9px; gap:5px; }
+}
+@media(max-width:780px) {
+  .pf-bar { align-items:stretch; flex-direction:column; }
+  .pf-search { width:100%; }
+  .pf-groups { display:grid; grid-template-columns:1fr 1fr; }
+  .pf-groups button { justify-content:center; font-size:13px; padding:8px 3px; }
+  .pf-table :is(table,tbody) { display:block; }
+  .pf-table thead { position:absolute; clip-path:inset(100%); width:1px; height:1px; overflow:hidden; }
+  .pf-table tbody tr { display:flex; align-items:center; flex-wrap:wrap; gap:8px 15px; padding:14px; }
+  .pf-table tr+tr { border-top:1px solid var(--line); }
+  .pf-table table tbody tr td:nth-child(n) { padding:0; border:0; width:auto; text-align:left; }
+  .pf-table table tbody tr td:nth-child(3) { width:100%; }
+  .pf-table td:nth-child(2),.pf-table td:nth-child(n+4) { font-size:12px; }
+  .pf-table td:nth-child(n+4)::before { content:attr(data-label) " "; color:var(--dim); font-weight:400; }
+  .pf-grid { grid-template-columns:1fr; }
+  .pf-head,.pf-grid section { padding:14px; }
+  .pf-stats { font-size:13px; gap:5px 14px; }
+  .pf-purpose { grid-template-columns:1fr 80px 72px; font-size:13px; gap:4px; }
+  .pf-history .pf-trace { grid-template-columns:65px 1fr auto 14px; gap:6px; }
+  .pf-history .pf-trace span:nth-child(3) { grid-column:1/-1; grid-row:2; }
+}
+@media(max-width:630px) {
+  #analysis-tabs { flex-basis:100%; }
+  #analysis-tabs:not([hidden]) + .sync-last { justify-content:flex-start; }
+  header.top .nav { gap:10px; flex-wrap:wrap; }
+}
 
 #logout { color:#365578; background:transparent; padding:4px 0; font:inherit;
   cursor:pointer; border:none; white-space:nowrap; }
@@ -790,7 +888,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
           <rect x="15" y="16" width="16" height="5" rx="2.5" fill="#a7c8f2"/>
           <rect x="17" y="25" width="10" height="5" rx="2.5" fill="#fff"/>
         </svg>
-        CMToken轨迹分析
+        CMToken 分析台
       </h1>
     </header>
     <form id="login" method="post" aria-label="登录">
@@ -825,7 +923,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
 <div id="app" hidden>
   <header class="top">
     <div class="viewer-title">
-      <h1>CMToken轨迹分析</h1>
+      <h1>CMToken 分析台</h1>
       <select class="version-select" id="version" aria-label="切换版本" autocomplete="off">
         <option value="production">正式版本</option><option value="test">测试版本</option>
       </select>
@@ -1662,6 +1760,220 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
   };
 })();
 
+// 与轨迹共用登录后的列表及会话编号。筛选、滚动位置只在本次登录中保留。
+(() => {
+  'use strict';
+  function add(parent, tag, cls, text) {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text != null) el.textContent = text;
+    parent.append(el);
+    return el;
+  }
+  const nav = document.createElement('nav');
+  nav.id = 'analysis-tabs';
+  nav.hidden = true;
+  nav.setAttribute('aria-label','分析视图');
+  const traces = add(nav,'a','','轨迹分析');
+  const users = add(nav,'a','','用户画像');
+  traces.href = '#production';
+  users.href = '#production/users';
+  document.getElementById('log-sync').prepend(nav);
+  const levels = ['全部用户','持续活跃','多次回访','初步回访'];
+  const ranges = ['至少 3 天','8 天及以上','4 至 7 天','3 天'];
+  const level = u => u.days >= 8 ? 1 : u.days >= 4 ? 2 : 3;
+  const purpose = name => ({
+    '演示文稿制作':'演示文稿（PPT）',
+    '技能与工具配置':'技能与工具使用',
+    '代码与开发':'代码与网页'
+  })[name] || name;
+  let group = 0, query = '', listY = 0, detailY = 0, lastUser = '';
+
+  function badge(root,u) {
+    const i = level(u);
+    add(root,'span','pf-level l'+i,levels[i]).title = ranges[i];
+  }
+  function listing(root,data) {
+    const bar = add(root,'div','pf-bar');
+    add(bar,'p','pf-period','统计周期 '+data.start+' 至 '+data.end+' · 北京时间 · 活跃至少 3 天');
+    const search = add(bar,'input','pf-search');
+    search.type = 'search';
+    search.placeholder = '搜索用户 ID 或主要用途';
+    search.setAttribute('aria-label',search.placeholder);
+    search.autocomplete = 'off';
+    search.value = query;
+    const tabs = add(root,'div','pf-groups');
+    const table = add(add(root,'div','pf-table'),'table');
+    table.setAttribute('aria-label','活跃用户画像');
+    const header = add(add(table,'thead'),'tr');
+    const labels = ['用户 ID','用户属性','主要用途','活跃天数','对话轮次','最近使用'];
+    labels.forEach((label,i)=>{
+      const th = add(header,'th','',label);
+      th.scope = 'col';
+      if (i===3) th.setAttribute('aria-sort','descending');
+    });
+    const body = add(table,'tbody');
+    const empty = add(root,'p','pf-none');
+    empty.setAttribute('role','status');
+    const buttons = levels.map((label,i)=>{
+      const count = data.users.filter(u=>!i || level(u)===i).length;
+      const b = add(tabs,'button','',label);
+      b.type = 'button';
+      add(b,'b','',count);
+      if (i) add(b,'small','',ranges[i]);
+      b.onclick = ()=>{group=i; filter()};
+      return b;
+    });
+    function filter() {
+      buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===group)));
+      const q = query.trim().toLowerCase();
+      body.replaceChildren();
+      for (const u of data.users) {
+        if (group && level(u)!==group) continue;
+        const names = u.purposes.map(p=>purpose(p.name));
+        const idMatch = /^[a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12}$/.test(q) &&
+          q.slice(0,8)===u.id;
+        if (q && !idMatch && ![u.id, ...names, ...u.purposes.map(p=>p.name)].join(' ').toLowerCase().includes(q)) continue;
+        const tr = add(body,'tr');
+        const cell = i => {
+          const td = add(tr,'td');
+          td.dataset.label = labels[i];
+          return td;
+        };
+        const who = cell(0);
+        const link = add(who,'a','pf-id',u.id);
+        link.href = '#production/users/'+u.id;
+        badge(who,u);
+        cell(1).textContent = u.attributes.slice(0,2).join('、');
+        const tasks = cell(2);
+        const recurring = u.purposes.filter(p=>p.turns>=2);
+        if (!recurring.length) tasks.textContent = '用途待确认';
+        for (const p of recurring.slice(0,3)) {
+          add(tasks,'span','pf-topic',purpose(p.name)).title = p.days+' 天 · '+p.turns+' 轮';
+        }
+        cell(3).textContent = u.days+' 天';
+        cell(4).textContent = u.turns+' 轮';
+        cell(5).textContent = u.last.slice(5);
+        tr.onclick = event=>{
+          listY = window.scrollY;
+          if (!event.target.closest('a')) location.hash = link.hash;
+        };
+      }
+      empty.hidden = body.childElementCount>0;
+      empty.textContent = q ? '没有匹配的用户，请调整关键词或分组。' : '该分组暂无用户。';
+    }
+    search.oninput = ()=>{query=search.value;filter()};
+    filter();
+    return search;
+  }
+
+  function details(root,u) {
+    const back = add(root,'a','pf-back','← 返回画像列表');
+    back.href = '#production/users';
+    const head = add(root,'div','pf-head');
+    const h = add(head,'h2','','用户画像');
+    add(h,'span','pf-id',u.id);
+    badge(h,u);
+    const stats = add(head,'div','pf-stats');
+    for (const text of ['周期内首次使用 '+u.first,'最近使用 '+u.last,'活跃 '+u.days+' 天',
+                        u.sessions+' 个会话',u.turns+' 轮对话']) add(stats,'span','',text);
+
+    const grid = add(root,'div','pf-grid');
+    function section(title,cls) {
+      const node = add(grid,'section',cls);
+      add(node,'h3','',title);
+      return node;
+    }
+    function trace(node,id,label) {
+      const link = add(node,'a','pf-trace',label);
+      link.href = '#production/'+id+'/users/'+u.id;
+      link.onclick = ()=>{detailY=window.scrollY};
+      return link;
+    }
+    const attr = section('用户属性','pf-attributes');
+    add(attr,'strong','',u.attributes.join(' · '));
+    add(attr,'p','pf-sub','依据对话行为归纳，职业和账号归属待核实。');
+    const tasks = section('主要用途','pf-purposes');
+    if (u.purposes.length) {
+      for (const p of u.purposes) {
+        const line = add(tasks,'div','pf-purpose');
+        add(line,'span','',purpose(p.name));
+        add(line,'span','pf-sub',p.days+' 天 · '+p.turns+' 轮');
+        if (p.link) trace(line,p.link,p.link+' →');
+      }
+      add(tasks,'p','pf-sub','按输入关键词归纳，同一轮可涉及多种用途。单次提及仅作线索。');
+    } else add(tasks,'p','','可辨识的任务线索不足，主要用途待确认。');
+    const habits = section('使用习惯');
+    add(habits,'p','','共在 '+u.days+' 天发起对话。排除仅含“你好”“hi”“测试”的输入和固定模板后，仍有 '+
+        u.usefulDays+' 天、'+u.usefulTurns+' 轮。');
+    const interaction = section('交互特点');
+    add(interaction,'p','',u.sessions+' 个会话中，'+u.multi+' 个有多轮输入，'+u.cross+
+        ' 个跨日继续。最长一次会话有 '+u.longest+' 轮。');
+    const effects = section('使用效果');
+    if (u.observed) {
+      add(effects,'p','','可核对的 '+u.observed+' 轮中，'+u.replies+' 轮记录了非空助手回复。');
+      add(effects,'p','pf-sub','仅统计可查看轨迹的轮次，任务是否完成及用户满意度待核实。');
+    } else add(effects,'p','','仅保留了历史输入统计，缺少回复记录，无法判断使用效果。');
+    const source = section('粘性来源');
+    add(source,'span','pf-infer','推测');
+    const repeat = u.purposes.find(p=>p.days>=2);
+    let reason = '尚未发现跨天重复的明确任务，回访原因待确认。';
+    if (u.usefulDays<3) reason = '去除问候、测试短句和固定模板后不足 3 天，持续使用的证据有限。';
+    else if (u.cross && u.cross>(repeat?.days||0)) reason = '有 '+u.cross+' 个会话跨日继续，回访可能与延续之前的对话有关。';
+    else if (repeat) reason = '有 '+repeat.days+' 天涉及「'+purpose(repeat.name)+'」，这类重复需求可能促成回访。';
+    add(source,'p','',reason);
+    const history = add(root,'section','pf-history');
+    add(history,'h3','','历史会话');
+    if (!u.history.length) {
+      add(history,'p','pf-sub','这些会话只有历史统计，暂无可打开的轨迹。');
+      return;
+    }
+    if (u.history.length<u.sessions)
+      add(history,'p','pf-sub','共 '+u.sessions+' 个会话，其中 '+u.history.length+' 个可查看轨迹，其余仅有历史统计。');
+    for (const s of u.history) {
+      const link = trace(history,s.id,'');
+      add(link,'span','pf-id',s.id);
+      add(link,'span','pf-sub',s.at);
+      add(link,'span','',s.topics.map(purpose).join('、') || '用途待确认');
+      add(link,'span','',s.turns+' 轮');
+      add(link,'span','','→');
+    }
+  }
+
+  window.profileView = {
+    navigation(enabled, active) {
+      nav.hidden = !enabled;
+      traces.setAttribute('aria-current', active?'false':'page');
+      users.setAttribute('aria-current', active?'page':'false');
+    },
+    render(root,data,person,same) {
+      const focus = same && document.activeElement?.classList.contains('pf-search');
+      const cursor = focus && document.activeElement.selectionStart;
+      const y = window.scrollY;
+      root.replaceChildren();
+      const page = add(root,'div','pf');
+      if (person) {
+        if (lastUser!==person.id) detailY=0;
+        lastUser=person.id;
+        details(page,person);
+      } else {
+        lastUser='';
+        const search = listing(page,data);
+        if (focus) {
+          search.focus({preventScroll:true});
+          search.setSelectionRange(cursor,cursor);
+        }
+      }
+      window.scrollTo(0,same ? y : person ? detailY : listY);
+    },
+    reset() {
+      nav.hidden=true;
+      group=listY=detailY=0;
+      query=lastUser='';
+    }
+  };
+})();
+
 // 详情限于当前沙箱。父页与子页之间只交换尺寸、滚动和展开状态。
 (() => {
   'use strict';
@@ -1889,8 +2201,9 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
   if(location.search) history.replaceState(null,'',location.pathname+location.hash);
 
   function route() {
-    const [env,raw]=location.hash.slice(1).split('/');
+    const [env,raw,profile,origin]=location.hash.slice(1).split('/');
     return {env:!env||['production','version=production'].includes(env)?'production':'test',
+      profiles:raw==='users', user:raw==='users'?profile:profile==='users'?origin:'',
       id:/^[PT]\d{5,}$/.test(raw||'')?raw:''};
   }
   function syncInfo(env){
@@ -1909,22 +2222,31 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
   }
   function display(refresh=false) {
     if(!payload) return;
-    const {env,id}=route();
+    const {env,id,profiles,user}=route();
     version.value=env;
     version.className='version-select '+env;
     const sessions=payload.sources[env];
     const index=sessions.findIndex(s=>s.id===id);
     const record=sessions[index], show=!!record;
-    const key=env+'/'+(record?.id||'');
+    const data=env==='production' && window.profileView && payload.profiles;
+    const person=data ? data.users.find(u=>u.id===user) : null;
+    const profilePage=!!data && profiles;
+    const key=profilePage?'users/'+(person?.id||''):env+'/'+(record?.id||'');
     const same=refresh&&current===key;
     const lastY=scrollY;
     current=key;
     $('links').replaceChildren();
     syncInfo(env);
+    window.profileView?.navigation(!!data,profilePage);
     detail.hidden=!show;
     list.hidden=show;
     if(!show) $('expand-tools').hidden=true;
-    if(show){
+    if(profilePage){
+      window.hideDetail?.();
+      detail.replaceChildren();
+      window.profileView.render(list,data,person,same);
+    }else if(show){
+      if(person?.history.some(h=>h.id===id))navLink('返回用户画像','production/users/'+person.id);
       navLink('全部会话',env);
       if(sessions[index+1]) navLink('上一条',env+'/'+sessions[index+1].id);
       if(sessions[index-1]) navLink('下一条',env+'/'+sessions[index-1].id);
@@ -1939,6 +2261,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
   }
   function reset(){
     payload=null;state=null;current='';
+    window.profileView?.reset();
     detail.replaceChildren(); list.replaceChildren(); $('links').replaceChildren();
     app.hidden=true;frame.hidden=false;
     document.body.classList.add('signin');
