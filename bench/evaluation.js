@@ -288,6 +288,32 @@
     return block;
   }
 
+  function pageRanges(pages) {
+    const sorted = [...new Set(pages)].sort((a, b) => a - b);
+    const ranges = [];
+    for (let i = 0; i < sorted.length; i++) {
+      const first = sorted[i];
+      while (sorted[i + 1] === sorted[i] + 1) i++;
+      ranges.push(first === sorted[i] ? first : first + '–' + sorted[i]);
+    }
+    return '第 ' + ranges.join('、') + ' 页';
+  }
+
+  function pocSources(question) {
+    const targets = state.previewManifest?.pocTargets?.[question.id];
+    if (!targets) return question.evidence || '未核实';
+    const lines = question.evidence.split('\n');
+    return Object.entries(targets).map(([id, pages]) => {
+      const doc = state.previewManifest.documents[id];
+      const file = (doc.title || docBy(id).title) + '.' + doc.sourceFormat;
+      // Use the same page numbers as the preview. Keep spreadsheet rows and figure captions.
+      const details = lines.filter(line => line.startsWith(file + ' · '))
+        .map(line => line.slice(file.length + 3).trim())
+        .filter(text => !/^第[\d、]+(?:段（含表格）|页)$/.test(text));
+      return [file, pageRanges(pages), ...details].join(' · ');
+    }).join('\n');
+  }
+
   function questionMatches(doc, question, query) {
     if (query === normalize(question.id)) return true;
     const extras = (question.extras || []).map(extra => `${extra.label} ${extra.text}`).join(' ');
@@ -318,20 +344,14 @@
         body.append(fieldBlock('预期结果', '本批材料中未核实到作答依据，不应将无关段落当作依据。'));
         if (question.originalAnswer) body.append(fieldBlock('原表答案（未核实，不计分）', question.originalAnswer));
       } else {
-        const answerLabel = question.answerSource === 'document' ? '参考答案（依据原文整理）'
-          : '参考答案（原表）';
-        body.append(fieldBlock(answerLabel, question.answer || '未提供'));
+        body.append(fieldBlock('参考答案', question.answer || '未提供'));
       }
       if (question.scenes.length) body.append(fieldBlock('正确场景', question.scenes.join('、')));
       const source = question.mode === 'negative'
         ? fieldBlock('判断依据', question.evidenceNote, 'eval-point eval-evidence')
-        : fieldBlock('来源文档', question.evidence || '未核实', 'eval-point eval-evidence');
+        : fieldBlock('来源文档', pocSources(question), 'eval-point eval-evidence');
       if (question.evidence && question.evidenceNote) source.append(el('p', '', question.evidenceNote));
       body.append(source);
-      const primary = question.answerOrigin || question.origins[0];
-      const origins = query ? question.origins.filter(s => normalize(s).includes(query)) : [];
-      const lines = [primary, ...origins.filter(s => s !== primary)];
-      body.append(fieldBlock('题目出处', lines.join('\n'), 'eval-point eval-evidence'));
       item.append(head, body);
       return item;
     }
