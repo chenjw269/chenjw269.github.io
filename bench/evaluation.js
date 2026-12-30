@@ -437,9 +437,7 @@
     byId('evalNoResults').hidden = shown !== 0;
     byId('evalSearchCount').textContent = query
       ? `找到 ${shown} / ${state.questions.length} 道题`
-      : isPoc && Number.isInteger(state.catalog.negativeCount)
-        ? `共 ${state.questions.length} 题 · 可测所有指标 ${state.catalog.eligibleCount} · 仅测误召回 ${state.catalog.negativeCount}`
-        : isPoc ? `共 ${state.questions.length} 题，${state.catalog.eligibleCount} 题可评测` : `共 ${state.questions.length} 道题`;
+      : isPoc ? `共 ${state.questions.length} 题` : `共 ${state.questions.length} 道题`;
     if (isPoc && !firstVisible) previewQuestion('');
     if (!isPoc && firstVisible && !visibleDocs.has(state.previewDocId)) {
       state.previewDocId = firstVisible;
