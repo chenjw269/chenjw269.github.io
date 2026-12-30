@@ -248,3 +248,7 @@ main{display:flex;flex-direction:column;gap:14px;padding:24px 0 48px}
  .eval-q-head{flex-wrap:wrap}
  .eval-q-head .eval-question-text{flex-basis:50%}
 }
+
+.review-hit .poc-text{white-space:pre-wrap;line-height:1.7}
+.review-bar:has(.review-levels + .review-levels) .review-scope{flex:1 1 200px;max-width:min(320px,100%)}
+.review-bar:has(.review-levels + .review-levels) .review-select{width:100%;text-overflow:ellipsis}

@@ -226,7 +226,27 @@
 
     let previewManifest = null;
     let previewError = '';
-    if (!isPoc) {
+    if (isPoc) {
+      try {
+        const data = await requestJson('./evaluation/poc-results.json?v=ba64c8a7948b');
+        if (data.scoring !== 'poc-retrieval-v1' || !Array.isArray(data.texts) ||
+            Object.keys(data.results).length !== state.questions.length ||
+            state.questions.some(q => !Array.isArray(data.results[q.id]?.hits))) {
+          throw new Error('题库与评测结果版本不一致，请刷新后重试。');
+        }
+        for (const row of Object.values(data.results)) {
+          row.hits.forEach((hit, i) => {
+            hit.before = i + 1;
+            hit.excerpt = hit.text == null ? '〔涉及凭据或内部地址，已省略正文〕' : data.texts[hit.text];
+          });
+        }
+        state.data = data;
+        state.recordsError = '';
+      } catch (error) {
+        state.data = null;
+        state.recordsError = errorMessage(error);
+      }
+    } else {
       try {
         const data = (await requestJson('./evaluation/records.json?v=5')).retrieval;
         if (!data || data.scoring !== 'evidence-points-v5' || data.source !== catalog.sourceSha256 ||
@@ -428,7 +448,7 @@
     }
   }
 
-  const review = {k:5, group:'', status:'', query:'', current:''};
+  const review = {k:5, order:'after', group:'', status:'', query:'', current:''};
   const docBy = id => state.catalog.documents.find(d => d.id === id);
   const pct = value => (100 * value).toFixed(2) + '%';
   const chip = (text, cls) => el('span', 'eval-chip '+cls, text);
@@ -480,12 +500,26 @@
     Object.assign(review,{current:qid,status:'',group:'',query:''});
     selectTab('runs',false);
     renderRuns();
-    showDoc(state.questionDocId.get(qid),q.pages[0]);
+    previewQuestion(state.questionDocId.get(qid),q);
     byId('review-'+qid)?.scrollIntoView({block:'start'});
   }
 
   function score(q) {
     const doc=state.questionDocId.get(q.id), row=state.data.results[q.id];
+    if (isPoc) {
+      const ranked = review.order==='after' ? [...row.hits].sort((a,b)=>a.after-b.after) : row.hits;
+      const hits = ranked.slice(0, review.k);
+      const files = new Set(hits.map(h=>h.doc));
+      const tp = row.sources.filter(id=>files.has(id)).length;
+      const negative = q.mode==='negative';
+      // Coverage is frozen per ranking and K. A point may require several fragments together.
+      const covered = row[review.order][review.k];
+      const missing = row.points.filter((_,i)=>!covered.includes(i));
+      return {q, doc, row, ranked, hits, tp, negative, fp:files.size-tp,
+              recall:negative ? null : tp/row.sources.length, precision:tp/(files.size||1),
+              n:covered.length, missing, complete:!negative && !missing.length,
+              fraction:negative ? null : covered.length/row.points.length};
+    }
     const hits=row.hits.slice(0,review.k);
     const files=new Set(hits.map(h=>h.doc));
     const tp=Number(files.has(doc));
@@ -515,26 +549,77 @@
     meta.append(el('span','',q.number),el('span','',docBy(doc).title));
     if(q.embeddedFigure) meta.append(chip('插图','warn'));
     text.append(meta,el('span','',q.question));
-    const tag=complete ? chip('要点齐全','good') : tp ? chip('要点未齐','warn') : chip('未命中文档','bad');
+    const tag=s.negative ? (hits.length ? chip('有返回','warn') : chip('无返回','good')) : complete ? chip('要点齐全','good') : tp ? chip('要点未齐','warn') : chip('未命中文档','bad');
     head.append(text,tag,chevron());
     card.append(head);
     const body=el('div','eval-q-body');
     function expand() {
       if(body.childElementCount)return;
-      const ref=el('div','eval-reference');
-      ref.append(fieldBlock('参考答案',q.answer),fieldBlock('原文依据',q.evidence),pageLinks(doc,q.pages));
-      const rank=row.hits.findIndex(h=>h.doc===doc)+1;
-      const first=row.hits.findIndex(h=>h.matched.length)+1;
-      body.append(ref,el('strong','review-detail','Top '+review.k+' · 覆盖 '+s.n+'/'+row.total+' 个要点 · 文档查准率 '+pct(s.precision)+' · '+row.ms+' ms'),
-        el('p','review-sub','正确文件'+(rank?'排第 '+rank:'未召回')+'，相关依据'+(first?'首次出现在第 '+first+' 条':'未召回')+'。实际返回 '+row.hits.length+' 条。'));
-      if(s.n && s.missing.length) body.append(el('p','review-sub','未覆盖的要点　'+s.missing.join('、')));
+      if (isPoc) {
+        const total = row.hits.length;
+        if (s.negative) {
+          body.append(el('p','review-sub','未核实到作答依据，仅测误召回。实际返回 '+total+' 条。'));
+        } else {
+          const ref=el('div','eval-reference');
+          ref.append(fieldBlock('参考答案',q.answer),fieldBlock('原文依据',pocSources(q)));
+          body.append(ref,el('strong','review-detail','Top '+review.k+' · 命中文档 '+tp+'/'+row.sources.length+
+            ' · 覆盖要点 '+s.n+'/'+row.points.length+' · 文档查准率 '+pct(s.precision)+' · 实际返回 '+total+' 条'));
+          if (s.n) body.append(el('p','review-sub','已覆盖　'+row[review.order][review.k].map(i=>row.points[i]).join('、')));
+          if (s.missing.length) body.append(el('p','review-sub','未覆盖　'+s.missing.join('、')));
+        }
+      } else {
+        const ref=el('div','eval-reference');
+        ref.append(fieldBlock('参考答案',q.answer),fieldBlock('原文依据',q.evidence),pageLinks(doc,q.pages));
+        const rank=row.hits.findIndex(h=>h.doc===doc)+1;
+        const first=row.hits.findIndex(h=>h.matched.length)+1;
+        body.append(ref,el('strong','review-detail','Top '+review.k+' · 覆盖 '+s.n+'/'+row.total+' 个要点 · 文档查准率 '+pct(s.precision)+' · '+row.ms+' ms'),
+          el('p','review-sub','正确文件'+(rank?'排第 '+rank:'未召回')+'，相关依据'+(first?'首次出现在第 '+first+' 条':'未召回')+'。实际返回 '+row.hits.length+' 条。'));
+        if(s.n && s.missing.length) body.append(el('p','review-sub','未覆盖的要点　'+s.missing.join('、')));
+      }
       const list=el('div','review-hits');
       function renderHits(all) {
         list.replaceChildren();
-        for (const [i,h] of (all?row.hits:hits).entries()) {
+        for (const [i,h] of (all?(s.ranked || row.hits):hits).entries()) {
           if(i===review.k) list.append(el('div','review-sub','以下结果不计入当前 Top '+review.k));
           const item=el('article','review-hit');
           const title=el('div','review-meta');
+          if (isPoc) {
+            title.append(el('strong','','#'+(i+1)), el('span','',
+              (review.order==='after' ? '原第 '+h.before+' 名' : '重排后第 '+h.after+' 名')+
+              ' · 向量分 '+h.score.toFixed(4)+' · 重排分 '+h.rerank.toFixed(4)));
+            if (!s.negative) title.append(h.matched.length ? chip('关联依据','good')
+              : row.sources.includes(h.doc) ? chip('同文件其他位置','warn') : chip('非目标文件','bad'));
+            const loc=h.units.length ? ' · 分块 '+h.units.join('、') : '';
+            item.append(title,el('strong','review-title',state.data.documents[h.doc]+loc));
+            const excerpt=el('p','poc-text',h.excerpt);
+            if (h.excerpt.length>260) {
+              excerpt.textContent=h.excerpt.slice(0,260)+'…';
+              const more=control('展开原文',()=>{
+                const expand=more.textContent==='展开原文';
+                excerpt.textContent=expand ? h.excerpt : h.excerpt.slice(0,260)+'…';
+                more.textContent=expand ? '收起原文' : '展开原文';
+              });
+              item.append(excerpt,more);
+            } else item.append(excerpt);
+            if (h.matched.length) item.append(el('p','review-sub','关联要点　'+h.matched.map(m=>row.points[m]).join('、')));
+            const preview=state.previewManifest?.documents[h.doc];
+            if (preview) {
+              const links=el('div','review-pages');
+              for (const page of h.pages.length ? h.pages : [1]) {
+                links.append(control(h.pages.length ? '第 '+page+' 页' : '查看该文档',()=>{
+                  if (!state.previewTargets.some(t=>t.id===h.doc && t.page===page)) {
+                    previewQuestion(doc,q);
+                    state.previewTargets.push({id:h.doc,title:state.data.documents[h.doc],page});
+                  }
+                  showTarget({id:h.doc,page});
+                  if (matchMedia('(max-width:1000px)').matches) byId('evalPreview').scrollIntoView();
+                }));
+              }
+              item.append(links);
+            }
+            list.append(item);
+            continue;
+          }
           title.append(el('strong','','#'+(i+1)),el('span','',h.score.toFixed(4)),
             h.matched.length ? chip('命中依据','good') : h.doc===doc ? chip('同文件其他位置','warn') : chip('非目标文件','bad'));
           item.append(title,el('strong','review-title',docBy(h.doc).title+' · '+h.location),el('p','',h.excerpt));
@@ -555,7 +640,7 @@
       if(card.open) {
         expand();
         review.current=q.id;
-        showDoc(doc,q.pages[0]);
+        previewQuestion(doc,q);
         history.replaceState(null,'','#results/'+q.id);
       } else if(review.current===q.id){
         review.current='';
@@ -574,11 +659,22 @@
       return;
     }
     const bar=el('div','review-bar');
-    const groups=[['','全部题目'],['embeddedFigure','文档+插图题目'],
+    const groups=isPoc ? [['','全部题目'],['unlinked','仅测误召回'],
+      ...Object.entries(state.data.documents).filter(([id])=>Object.values(state.data.results).some(row=>row.sources.includes(id)))]
+      : [['','全部题目'],['embeddedFigure','文档+插图题目'],
       ...state.catalog.documents.map(d=>[d.id,d.title])];
     const scope=el('div','review-scope');
-    scope.append(options('评测范围',groups,review.group,v=>{review.group=v;review.current='';renderRuns()}),chevron());
+    scope.append(options('评测范围',groups,review.group,v=>{review.group=v;review.current='';if(isPoc){review.status='';review.query='';history.replaceState(null,'','#results')}renderRuns()}),chevron());
     bar.append(scope);
+    if (isPoc) {
+      const order=el('div','review-levels');
+      for (const [key,label] of [['before','原始检索'],['after','重排后']]) {
+        const button=control(label,()=>{review.order=key;renderRuns()},'level');
+        button.setAttribute('aria-pressed',String(review.order===key));
+        order.append(button);
+      }
+      bar.append(order);
+    }
     const levels=el('div','review-levels');
     for(const k of [1,5,20]){
       const b=control('Top '+k,()=>{review.k=k;renderRuns()},'level');
@@ -586,17 +682,28 @@
       levels.append(b);
     }
     bar.append(levels);
-    const rows=state.questions.filter(q=>!review.group || (review.group==='embeddedFigure'
-      ? q.embeddedFigure : state.questionDocId.get(q.id)===review.group)).map(score);
-    const sum=key=>rows.reduce((n,x)=>n+Number(x[key]),0);
-    const n=rows.length, found=sum('tp'), fp=sum('fp'), negatives=n*(state.catalog.documents.length-1);
+    const rows=state.questions.filter(q=>{
+      if (!review.group) return true;
+      if (isPoc) return review.group==='unlinked' ? q.mode==='negative'
+        : state.data.results[q.id].sources.includes(review.group);
+      return review.group==='embeddedFigure' ? q.embeddedFigure : state.questionDocId.get(q.id)===review.group;
+    }).map(score);
+    const positives=rows.filter(s=>!s.negative), unlinked=rows.filter(s=>s.negative);
+    const sum=key=>positives.reduce((n,x)=>n+Number(x[key]),0);
+    const n=positives.length, found=positives.filter(s=>s.tp>0).length, fp=sum('fp');
+    const negatives=isPoc ? positives.reduce((n,s)=>n+state.catalog.documentCount-s.row.sources.length,0)
+      : n*(state.catalog.documents.length-1);
     const grid=el('div','review-grid');
-    for(const [name,value,desc] of [
-      ['召回率 / 查全率',found/n,found+' / '+n+' 题找对文件'],
+    const returned=unlinked.filter(s=>s.hits.length).length;
+    const metrics=n ? [
+      [isPoc?'文档召回率 / 查全率':'召回率 / 查全率',isPoc?sum('recall')/n:found/n,
+       isPoc?'逐题平均 · '+n+' 题':found+' / '+n+' 题找对文件'],
       ['文档查准率',sum('precision')/n,'逐题去重后取平均'],
-      ['假阳性率',fp/negatives,fp+' / '+negatives+' 个负例'],
+      ['假阳性率',fp/negatives,fp+' / '+negatives+(isPoc?' 对无关文档':' 个负例')],
       ['要点召回率',sum('fraction')/n,sum('complete')+' / '+n+' 题要点齐全']
-    ]) {
+    ] : [['仅测误召回题有返回的比例',returned/unlinked.length,returned+' / '+unlinked.length+' 题有返回']];
+    if(!n) grid.style.gridTemplateColumns='1fr';
+    for(const [name,value,desc] of metrics) {
       const tile=el('div','review-tile');
       tile.append(el('span','',name),el('strong','',pct(value)),el('small','',desc));
       grid.append(tile);
@@ -610,14 +717,34 @@
     function update() {
       review.query=search.value;
       const query=normalize(review.query);
-      const visible=rows.filter(s=>(!review.status || (review.status==='miss'?!s.tp:review.status==='incomplete'?!s.complete:review.status==='false'?s.fp>0:s.complete)) &&
-        (!query || questionMatches(docBy(s.doc),s.q,query) || s.hits.some(h=>normalize(h.excerpt).includes(query))));
-      count.textContent='明细 '+visible.length+' / '+n;
+      const visible=rows.filter(s=>{
+        if (review.status==='miss' && (s.negative || s.tp)) return false;
+        if (review.status==='incomplete' && (s.negative || s.complete)) return false;
+        if (review.status==='false' && !s.fp) return false;
+        if (review.status==='complete' && !s.complete) return false;
+        return !query || questionMatches(docBy(s.doc),s.q,query) ||
+          s.hits.some(h=>normalize(h.excerpt).includes(query) ||
+            (isPoc && normalize(state.data.documents[h.doc]).includes(query)));
+      });
+      count.textContent='明细 '+visible.length+' / '+rows.length+
+        (n && unlinked.length ? ' · 仅测误召回 '+returned+'/'+unlinked.length+' 题有返回' : '');
+      if (isPoc) {
+        const active=visible.find(s=>s.q.id===review.current);
+        if (review.current && !active) {
+          review.current='';
+          if (state.tab==='runs') history.replaceState(null,'','#results');
+        }
+        const first=active || visible[0];
+        if(state.tab==='runs') previewQuestion(first?.doc,first?.q);
+      }
       list.replaceChildren(...visible.map(reviewEntry));
       if(!visible.length) list.append(el('p','empty','没有符合条件的题目'));
     }
     search.oninput=update;
-    tools.append(search,options('筛选明细',[['','全部明细'],['incomplete','要点未齐（含漏召回）'],['miss','未命中文档'],['false','有误召回'],['complete','要点齐全']],review.status,v=>{review.status=v;update()}),count);
+    const statuses=[['','全部明细'],['incomplete','要点未齐（含漏召回）'],['miss','未命中文档'],['false','有误召回'],['complete','要点齐全']];
+    tools.append(search);
+    if(n) tools.append(options('筛选明细',statuses,review.status,v=>{review.status=v;update()}));
+    tools.append(count);
     root.append(bar,grid,tools,list);
     update();
   }
@@ -739,6 +866,13 @@
 
   function selectTab(tab, focus) {
     state.tab = tab;
+    if (isPoc && state.data) {
+      const target = tab==='runs' ? byId('evalRuns').querySelector('.review-item') : null;
+      if (tab==='runs') {
+        const qid=review.current || target?.id.slice(7);
+        previewQuestion(state.questionDocId.get(qid),state.questionById.get(qid));
+      } else if (review.current || review.group || review.query || review.status) renderCatalog();
+    }
     history.replaceState(null,'',tab==='runs'?'#results'+(review.current?'/'+review.current:''):'#catalog');
     for (const name of ['catalog', 'runs']) {
       const button = byId(name === 'catalog' ? 'evalTabCatalog' : 'evalTabRuns');
