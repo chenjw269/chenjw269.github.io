@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tIENQSXQgyrlMNDE0swCVZ+DZzd81n5CewDWBeCpkc4=' 'sha256-+H6DDDAgY9DcL2JEEViTGPmyjPSHR48FSO83BRkaWFw=' 'sha256-mBsNPb5J0LIivswItMJ1ljmjRmsCsMuYrLUYyU2VeDY='; style-src 'unsafe-inline'; frame-src 'self'; connect-src https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/cmtoken-trace-route/route.json https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/refs/heads/cmtoken-trace-route/route.json https://api.github.com/repos/chenjw269/chenjw269.github.io/contents/route.json https://*.lhr.life/view https://*.lhr.rocks/view https://chenjw269.github.io/cmtoken-trace/data/ https://chenjw269.github.io/cmtoken-trace/latest.bin; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-F7Rui05m7dkDqszkm0rK8zNvz1cLF0IrgMPL0Ztf4og=' 'sha256-+H6DDDAgY9DcL2JEEViTGPmyjPSHR48FSO83BRkaWFw=' 'sha256-mBsNPb5J0LIivswItMJ1ljmjRmsCsMuYrLUYyU2VeDY='; style-src 'unsafe-inline'; frame-src 'self'; connect-src https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/cmtoken-trace-route/route.json https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/refs/heads/cmtoken-trace-route/route.json https://api.github.com/repos/chenjw269/chenjw269.github.io/contents/route.json https://*.lhr.life/view https://*.lhr.rocks/view https://chenjw269.github.io/cmtoken-trace/data/ https://chenjw269.github.io/cmtoken-trace/latest.bin; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>CMToken 分析台</title>
 <link rel="canonical" href="https://chenjw269.github.io/cmtoken-trace/">
 <style id="detail-css">
@@ -714,6 +714,8 @@ a.trace-row:focus-visible { outline: 2px solid #4074cd; outline-offset: -3px; }
 .pf-level.l1 { color:#09684b; background:#e0f5ed; }
 .pf-level.l2 { color:#1d5390; background:#e8f1ff; }
 .pf-level.l3 { color:#665297; background:#f1edfb; }
+.pf-employee { color:#8a4b08; background:#fff1d8; }
+.pf-table .pf-employee { margin-left:5px; }
 .pf-topic { color:#374e69; background:#f0f4f9; margin:2px 5px 2px 0; font-size:13px; }
 .pf-none { text-align:center; padding:24px; color:var(--dim); }
 .pf-back { display:inline-block; margin-bottom:12px; font-weight:600; }
@@ -1783,23 +1785,17 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
   const levels = ['回访用户','持续活跃','多次回访','初步回访'];
   const ranges = ['至少 3 天','8 天及以上','4 至 7 天','3 天'];
   const level = u => u.days >= 8 ? 1 : u.days >= 4 ? 2 : 3;
-  function attributes(u) {
-    return u.internalEmployee ? ['内部员工', ...u.attributes] : u.attributes;
-  }
   function opening(text) {
     const chars = Array.from(text.trim().replace(/\s+/g,' '));
     return chars.length > 24 ? chars.slice(0,24).join('')+'…' : chars.join('');
   }
-  const purpose = name => ({
-    '演示文稿制作':'演示文稿（PPT）',
-    '技能与工具配置':'技能与工具使用',
-    '代码与开发':'代码与网页'
-  })[name] || name;
+  const purpose = name => name==='代码与开发' ? '代码与网页' : name;
   let group = 0, query = '', listY = 0, detailY = 0, lastUser = '';
 
   function badge(root,u) {
     const i = level(u);
     add(root,'span','pf-level l'+i,levels[i]).title = ranges[i];
+    if (u.internalEmployee) add(root,'span','pf-level pf-employee','内部员工');
   }
   function listing(root,data) {
     const bar = add(root,'div','pf-bar');
@@ -1852,7 +1848,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
         const link = add(who,'a','pf-id',u.id);
         link.href = '#production/users/'+u.id;
         badge(who,u);
-        cell(1).textContent = attributes(u).slice(0,2).join('、');
+        cell(1).textContent = u.attributes.slice(0,2).join('、');
         const tasks = cell(2);
         const recurring = u.purposes.filter(p=>p.turns>=2);
         if (!recurring.length) tasks.textContent = '用途待确认';
@@ -1899,7 +1895,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
       return link;
     }
     const attr = section('用户属性','pf-attributes');
-    add(attr,'strong','',attributes(u).join(' · '));
+    add(attr,'strong','',u.attributes.join(' · '));
     if (!u.internalEmployee) add(attr,'p','pf-sub','依据对话行为归纳，职业和账号归属待核实。');
     const tasks = section('主要用途','pf-purposes');
     if (u.purposes.length) {
@@ -1909,7 +1905,10 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
         add(line,'span','pf-sub',p.days+' 天 · '+p.turns+' 轮');
         if (p.link) trace(line,p.link,p.link+' →');
       }
-      add(tasks,'p','pf-sub','按输入关键词归纳，同一轮可涉及多种用途。单次提及仅作线索。');
+      const basis = u.purposes.some(p=>p.name==='专家技能使用')
+        ? '专家技能使用按成功加载技能的轮次统计，其他用途按输入关键词归纳。'
+        : '按输入关键词归纳。';
+      add(tasks,'p','pf-sub',basis+'同一轮每类只计一次，单次提及仅作线索。');
     } else add(tasks,'p','','可辨识的任务线索不足，主要用途待确认。');
     const habits = section('使用习惯');
     add(habits,'p','','共在 '+u.days+' 天发起对话。排除仅含“你好”“hi”“测试”的输入和固定模板后，仍有 '+
