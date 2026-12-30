@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9ZKYxy5+RmxPSXyEwCIzGK9KLekRCAy0PAfbF3BKNF4=' 'sha256-+H6DDDAgY9DcL2JEEViTGPmyjPSHR48FSO83BRkaWFw=' 'sha256-mBsNPb5J0LIivswItMJ1ljmjRmsCsMuYrLUYyU2VeDY='; style-src 'unsafe-inline'; frame-src 'self'; connect-src https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/cmtoken-trace-route/route.json https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/refs/heads/cmtoken-trace-route/route.json https://api.github.com/repos/chenjw269/chenjw269.github.io/contents/route.json https://*.lhr.life/view https://*.lhr.rocks/view https://chenjw269.github.io/cmtoken-trace/data/ https://chenjw269.github.io/cmtoken-trace/latest.bin; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uLwiPmcTpHHK8eSxH3eUx2KZwTeBZNOC+tkuQfBRl88=' 'sha256-+H6DDDAgY9DcL2JEEViTGPmyjPSHR48FSO83BRkaWFw=' 'sha256-mBsNPb5J0LIivswItMJ1ljmjRmsCsMuYrLUYyU2VeDY='; style-src 'unsafe-inline'; frame-src 'self'; connect-src https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/cmtoken-trace-route/route.json https://raw.githubusercontent.com/chenjw269/chenjw269.github.io/refs/heads/cmtoken-trace-route/route.json https://api.github.com/repos/chenjw269/chenjw269.github.io/contents/route.json https://*.lhr.life/view https://*.lhr.rocks/view https://chenjw269.github.io/cmtoken-trace/data/ https://chenjw269.github.io/cmtoken-trace/latest.bin; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>CMToken 分析台</title>
 <link rel="canonical" href="https://chenjw269.github.io/cmtoken-trace/">
 <style id="detail-css">
@@ -716,6 +716,7 @@ a.trace-row:focus-visible { outline: 2px solid #4074cd; outline-offset: -3px; }
 .pf-level.l3 { color:#665297; background:#f1edfb; }
 .pf-employee { color:#8a4b08; background:#fff1d8; }
 .pf-developer { color:#4d3b9e; background:#edeaff; }
+.pf-test-account { color:#8b3554; background:#fce7ef; }
 .pf-table .pf-level + .pf-level { margin-left:5px; }
 .pf-topic { color:#374e69; background:#f0f4f9; margin:2px 5px 2px 0; font-size:13px; }
 .pf-none { text-align:center; padding:24px; color:var(--dim); }
@@ -1797,6 +1798,7 @@ body.signin{background:radial-gradient(ellipse at top,#e1ecfc,transparent 70%),#
     add(root,'span','pf-level l'+i,levels[i]).title = ranges[i];
     if (u.internalEmployee) add(root,'span','pf-level pf-employee','内部员工');
     if (u.developer) add(root,'span','pf-level pf-developer','开发人员');
+    if (u.testAccount) add(root,'span','pf-level pf-test-account','测试账号');
   }
   function listing(root,data) {
     const bar = add(root,'div','pf-bar');
